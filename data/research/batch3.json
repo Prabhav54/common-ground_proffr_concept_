@@ -1,0 +1,278 @@
+[
+ {
+  "id": "zaperon",
+  "domain": "zaperon.com",
+  "city": "New Delhi",
+  "people": [
+   {
+    "name": "Vineet Gupta",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://startuptalky.com/news/zaperon-raises-7-cr-seed-led-by-inflection-point-ventures/"
+    ]
+   },
+   {
+    "name": "Sachin Aggarwal",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://startuptalky.com/news/zaperon-raises-7-cr-seed-led-by-inflection-point-ventures/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 7 Cr seed led by Inflection Point Ventures (Oct 2026)",
+   "Identity security for the agentic AI era; founders met as MBA classmates"
+  ],
+  "companySrc": [
+   "https://cxotoday.com/media-coverage/cybersecurity-startup-zaperon-raises-%E2%82%B97-cr-in-seed-round-led-by-inflection-point-ventures/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "timbuckdo",
+  "domain": "timbuckdo.com",
+  "people": [
+   {
+    "name": "Mythri Kumar",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://dealroom.co/news/155330-bengaluru-s-timbuckdo-raises-bridge-round-ahead-of-series-a-push/"
+    ]
+   },
+   {
+    "name": "Apoorv Sharma Prasad",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://dealroom.co/news/155330-bengaluru-s-timbuckdo-raises-bridge-round-ahead-of-series-a-push/"
+    ]
+   }
+  ],
+  "notes": [
+   "Bridge round from Trasa Ventures ahead of a planned $5M Series A",
+   "Gig and part-time work platform for college students"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2025/06/timbuckdo-empowering-college-students-earn-save-grow"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "kiddo",
+  "domain": "kiddo.co.in",
+  "city": "Delhi NCR",
+  "people": [
+   {
+    "name": "Ankit Kawatra",
+    "role": "Founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.tribuneindia.com/news/business/baby-care-quick-commerce-startup-kiddo-raises-pre-seed-round-of-12-5-cr-led-by-campus-fund/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 12.5 Cr pre-seed led by Campus Fund (Sep 2026)",
+   "30-minute delivery of baby and kids products in Delhi NCR, 30,000+ SKUs"
+  ],
+  "companySrc": [
+   "https://www.tribuneindia.com/news/business/baby-care-quick-commerce-startup-kiddo-raises-pre-seed-round-of-12-5-cr-led-by-campus-fund/"
+  ],
+  "domainVerified": false
+ },
+ {
+  "id": "myrx",
+  "domain": "myrx.in",
+  "city": "Hyderabad",
+  "people": [
+   {
+    "name": "Sourav Das",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://lapaasvoice.com/startup/myrx/people/"
+    ]
+   }
+  ],
+  "notes": [
+   "Seed round led by SteerX VC (Sep 2026)",
+   "Doctor network with teleconsultation and e-prescriptions for primary care"
+  ],
+  "companySrc": [
+   "https://dealroom.co/news/156195-myrx-lands-steerx-led-seed-round-to-scale-doctor-led-primary-care/"
+  ],
+  "domainVerified": false
+ },
+ {
+  "id": "dialflo",
+  "domain": "dialflo.ai",
+  "city": "Bengaluru",
+  "people": [
+   {
+    "name": "Abhishek Kumar",
+    "role": "Founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://startuptalky.com/dialflo-success-story"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 1.7 Cr seed led by AJVC (Sep 2026)",
+   "Voice AI agents for D2C and logistics calls in 12+ Indian languages"
+  ],
+  "companySrc": [
+   "https://inc42.com/company/dialflo/funding/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "curvetai",
+  "domain": "curvet.ai",
+  "city": "Pune",
+  "people": [
+   {
+    "name": "Vivek Dubey",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [
+     "Infosys",
+     "Microsoft",
+     "Google"
+    ],
+    "src": [
+     "https://cxotoday.com/media-coverage/unified-ai-workspace-curvetai-raises-rs-6-crore-in-pre-seed-round-led-by-merak-ventures/"
+    ]
+   },
+   {
+    "name": "Utkarsh Gupta",
+    "role": "Co-founder & CTO",
+    "education": [],
+    "prior": [
+     "Samsung"
+    ],
+    "src": [
+     "https://cxotoday.com/media-coverage/unified-ai-workspace-curvetai-raises-rs-6-crore-in-pre-seed-round-led-by-merak-ventures/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 6 Cr pre-seed led by Merak Ventures (Oct 2026)",
+   "Unified AI workspace with 100,000+ monthly users, mostly India and US"
+  ],
+  "companySrc": [
+   "https://cxotoday.com/media-coverage/unified-ai-workspace-curvetai-raises-rs-6-crore-in-pre-seed-round-led-by-merak-ventures/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "unveilrai",
+  "domain": "unveilrai.com",
+  "city": "Mumbai",
+  "people": [
+   {
+    "name": "Sanditya Srivastava",
+    "role": "Founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://startuptalky.com/news/unveilr-ai-raises-pre-seed-from-ajvc-at-16-7-cr-valuation/"
+    ]
+   }
+  ],
+  "notes": [
+   "Pre-seed from AJVC at Rs 16.7 Cr valuation (Oct 2026)",
+   "Answer Engine Optimization: getting brands cited by ChatGPT, Perplexity and Gemini"
+  ],
+  "companySrc": [
+   "https://startuptalky.com/news/unveilr-ai-raises-pre-seed-from-ajvc-at-16-7-cr-valuation/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "demoverse",
+  "domain": "demoverse.ai",
+  "city": "Bengaluru",
+  "people": [
+   {
+    "name": "Akshay Mehta",
+    "role": "Founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://cxotoday.com/media-coverage/lumikai-leads-600k-pre-seed-round-in-demoverse-an-ai-platform-turning-consumers-into-product-co-creators/"
+    ]
+   }
+  ],
+  "notes": [
+   "$600K pre-seed led by Lumikai (Sep 2026)",
+   "Consumers co-create products with brands; about seven closed brand trials, fashion first"
+  ],
+  "companySrc": [
+   "https://cxotoday.com/media-coverage/lumikai-leads-600k-pre-seed-round-in-demoverse-an-ai-platform-turning-consumers-into-product-co-creators/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "iztri",
+  "domain": "iztri.com",
+  "city": "Bengaluru",
+  "people": [],
+  "notes": [
+   "Rs 10 Cr seed led by All In Capital and Suashish Group",
+   "On-demand ironing and fabric care through a hub network in Bengaluru"
+  ],
+  "companySrc": [
+   "https://indianstartupnews.com/funding/fabric-care-startup-iztri-raises-rs-10-crore-from-all-in-capital-anupam-mittal-kunal-shah-others-12506971"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "ecosys",
+  "domain": "ecosyscleaners.com",
+  "city": "Mumbai",
+  "people": [
+   {
+    "name": "Sumit Goyal",
+    "role": "Co-founder",
+    "education": [
+     "Chartered Accountant"
+    ],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/ecosys/",
+     "https://pulse.d2cinsider.com/ecosys-raises-%e2%82%b95-cr-to-scale-laundry-pods-and-home-cleaning-business/"
+    ]
+   },
+   {
+    "name": "Chirag Dangi",
+    "role": "Co-founder",
+    "education": [
+     "Chartered Accountant"
+    ],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/ecosys/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 5 Cr pre-Series A led by GVFL Prarambh Fund (Sep 2026)",
+   "Water-soluble cleaning refills and laundry pods sold via quick commerce"
+  ],
+  "companySrc": [
+   "https://www.indianstartuptimes.com/investment/ecosys-raises-%E2%82%B95-crore-in-pre-series-a-round-led-by-gvfl-prarambh-fund/"
+  ],
+  "domainVerified": true
+ }
+]

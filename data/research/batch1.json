@@ -1,0 +1,376 @@
+[
+ {
+  "id": "inrisk",
+  "domain": "inrisklabs.com",
+  "people": [
+   {
+    "name": "Siddesh Ramasubramanian",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://yourstory.com/2026/08/insurtech-startup-inrisk-labs-raises-27-million-in-series-a",
+     "https://inc42.com/company/inrisk-labs/people/"
+    ]
+   },
+   {
+    "name": "Malay Kumar Poddar",
+    "role": "Co-founder & MD",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/buzz/inrisk-labs-raises-27-mn-to-scale-ai-led-reinsurance-platform-earthre/"
+    ]
+   },
+   {
+    "name": "Aavrit Singhal",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://app.dealroom.co/companies/inrisk_labs_1"
+    ]
+   }
+  ],
+  "notes": [
+   "Runs EarthRe, a licensed reinsurance subsidiary in GIFT City",
+   "$27M Series A co-led by Bessemer Venture Partners and Northpoint Capital (Aug 2026)"
+  ],
+  "companySrc": [
+   "https://www.bvp.com/news/why-we-invested-in-inrisk-labs"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "peeko",
+  "domain": "peekobaby.com",
+  "people": [
+   {
+    "name": "Chetan Sharma",
+    "role": "Co-founder",
+    "education": [
+     "IIT"
+    ],
+    "prior": [
+     "Leap Finance"
+    ],
+    "src": [
+     "https://inc42.com/?p=529072",
+     "https://dealroom.co/companies/peeko/"
+    ]
+   },
+   {
+    "name": "Vivek Khetan",
+    "role": "Co-founder",
+    "education": [
+     "IIT"
+    ],
+    "prior": [
+     "OYO"
+    ],
+    "src": [
+     "https://inc42.com/?p=529072",
+     "https://dealroom.co/companies/peeko/"
+    ]
+   },
+   {
+    "name": "Abhijit Gairola",
+    "role": "Co-founder",
+    "education": [
+     "IIT"
+    ],
+    "prior": [
+     "Leap Finance"
+    ],
+    "src": [
+     "https://inc42.com/?p=529072",
+     "https://dealroom.co/companies/peeko/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 67.4 Cr Series A led by Chiratae Ventures (Aug 2026)",
+   "$3.2M seed led by Stellaris Venture Partners (2025)"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/08/quick-commerce-babycare-platform-peeko-series-a-chiratae-ventures"
+  ],
+  "domainVerified": false
+ },
+ {
+  "id": "rezolv",
+  "domain": "rezolv.com",
+  "people": [
+   {
+    "name": "Karan Mehta",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Kissht (co-founder & CTO)"
+    ],
+    "src": [
+     "https://inc42.com/?p=503294",
+     "https://www.crunchbase.com/organization/rezolv-8b44"
+    ]
+   },
+   {
+    "name": "Sonali Jindal",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Kissht (co-founder & COO)"
+    ],
+    "src": [
+     "https://inc42.com/?p=503294"
+    ]
+   }
+  ],
+  "notes": [
+   "$12.5M Series A led by Norwest (Aug 2026)",
+   "Automates debt-collection workflows for banks and NBFCs"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/08/lend-tech-firm-rezolv-raises-12-million-funding-round-led-by-norwest"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "firstclub",
+  "domain": "firstclub.co.in",
+  "people": [
+   {
+    "name": "Ayyappan R",
+    "role": "Founder & CEO",
+    "education": [],
+    "prior": [
+     "Cleartrip (CEO)",
+     "Myntra (Chief Business Officer)",
+     "Flipkart"
+    ],
+    "src": [
+     "https://techcrunch.com/2025/09/03/firstclub-bucks-indias-speed-obsession-quickly-triples-valuation-to-120m-with-premium-approach",
+     "https://yourstory.com/2024/12/former-flipkart-exec-ayyappans-venture-accel-firstclub"
+    ]
+   }
+  ],
+  "notes": [
+   "Quality-first quick commerce for premium households",
+   "Series B led by Peak XV and Sofina"
+  ],
+  "companySrc": [
+   "https://india.entrepreneur.com/business-news/firstclub-raises-usd-55-mn-in-series-b-led-by-peak-xv-sofina"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "fixxly",
+  "domain": "fixxly.in",
+  "people": [
+   {
+    "name": "Shezan Bhojani",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "DesignCafe (co-founder)"
+    ],
+    "src": [
+     "https://inc42.com/buzz/building-materials-quick-commerce-startup-fixxly-raises-5-5-mn/"
+    ]
+   },
+   {
+    "name": "Sachith Varma",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Zepto",
+     "Flipkart"
+    ],
+    "src": [
+     "https://yourstory.com/2026/07/building-materials-quick-commerce-startup-fixxly-seed-round"
+    ]
+   }
+  ],
+  "notes": [
+   "$5.5M seed from Accel, Fireside Ventures and Lightspeed (Jul 2026)",
+   "Building materials delivered in about 30 minutes"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/07/building-materials-quick-commerce-startup-fixxly-seed-round"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "definedge",
+  "domain": "definedge.com",
+  "people": [
+   {
+    "name": "Prashant Shah",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.punekarnews.in/?p=245435",
+     "https://inc42.com/company/definedge/people/"
+    ]
+   },
+   {
+    "name": "Rajesh Badiye",
+    "role": "Co-founder & CIO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.punekarnews.in/?p=245435"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 22 Cr Pre-Series A (Sep 2026)",
+   "Began as a research-led trader education platform, later full-service broking"
+  ],
+  "companySrc": [
+   "https://startuptalky.com/news/definedge-raises-22-crore-pre-series-a/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "ynos",
+  "domain": "ynos.in",
+  "people": [
+   {
+    "name": "Thillai Rajan A",
+    "role": "Founder & Chairman",
+    "education": [
+     "IIT Madras (faculty)"
+    ],
+    "prior": [
+     "IIT Madras, Department of Management Studies (professor)"
+    ],
+    "src": [
+     "https://respark.iitm.ac.in/YNOS-Venture-Engine",
+     "https://inc42.com/company/ynos-venture-engine/captable/"
+    ]
+   },
+   {
+    "name": "Pradeep KV",
+    "role": "Co-founder & CTO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://app.dealroom.co/companies/ynos_venture_engine/team"
+    ]
+   }
+  ],
+  "notes": [
+   "Incubated at IIT Madras Incubation Cell (2020)",
+   "Venture-intelligence data platform for startups, investors and incubators"
+  ],
+  "companySrc": [
+   "https://www.ynos.in/about"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "oorjaa",
+  "domain": "oorjaa.tech",
+  "people": [
+   {
+    "name": "Sandeep Patil",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://indianstartupnews.com/funding/logistics-tech-startup-oorjaa-raises-rs-97-crore-from-equentis-angel-fund-12451642"
+    ]
+   },
+   {
+    "name": "Umesh Singh",
+    "role": "Co-founder & CIO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://indianstartupnews.com/funding/logistics-tech-startup-oorjaa-raises-rs-97-crore-from-equentis-angel-fund-12451642"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 9.7 Cr Series A first close led by Equentis Angel Fund (Aug 2026)",
+   "Founded 2019; co-founders also include Prashant Mohite and Yogesh Parab"
+  ],
+  "companySrc": [
+   "https://startuptalky.com/news/oorjaa-raises-9-7-crore-series-a-led-by-equentis-angel-fund-2/",
+   "https://theprint.in/ani-press-releases/oorjaa-logistics-crosses-3-million-daily-products-in-intra-city-movement-expands-saas-stack-datashastra-to-gcc/2935214/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "digitalpaani",
+  "domain": "digitalpaani.com",
+  "people": [
+   {
+    "name": "Mansi Jain",
+    "role": "Founder & CEO",
+    "education": [
+     "Stanford University"
+    ],
+    "prior": [],
+    "src": [
+     "https://yourstory.com/herstory/2024/07/100-emerging-women-leaders-how-mansi-jains-water-sustainability-startup",
+     "https://cartierwomensinitiative.com/fellow/mansi-jain"
+    ]
+   },
+   {
+    "name": "Rajesh Jain",
+    "role": "Co-founder",
+    "education": [
+     "IIT Delhi"
+    ],
+    "prior": [],
+    "src": [
+     "https://thebetterindia.com/352664/water-treatment-plants-digital-paani-startup-standford-university-mansi-jain-tata-britannia-leela-hotel"
+    ]
+   }
+  ],
+  "notes": [
+   "INR 22 Cr round led by Navam Capital",
+   "AI + IoT platform running 95+ water and wastewater facilities treating 150M+ litres a day"
+  ],
+  "companySrc": [
+   "https://india.entrepreneur.com/business-news/digitalpaani-taps-inr-22-crore-in-navam-capital-led-funding-round"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "aignosis",
+  "domain": "aignosis.in",
+  "people": [
+   {
+    "name": "Raksheet Jain",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/aignosis/people/",
+     "https://www.zeebiz.com/startups/photo-gallery-aignosis-secures-rs-10000000-on-shark-tank-india-season-4-for-affordable-autism-detection-earning-praise-for-healthcare-innovation-341740"
+    ]
+   },
+   {
+    "name": "Divyansh Mangal",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/aignosis/people/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 4 Cr seed led by Antler and Nikhil Kamath (Oct 2026)",
+   "Deployed in 20+ government PHCs in Rajasthan; CDSCO Class B certified",
+   "Appeared on Shark Tank India Season 4"
+  ],
+  "companySrc": [
+   "https://www.digitalhealthnews.com/jaipur-based-aignosis-raises-inr-4-cr-in-seed-round-led-by-antler-nikhil-kamath-others"
+  ],
+  "domainVerified": true
+ }
+]

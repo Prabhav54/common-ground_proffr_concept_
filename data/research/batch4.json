@@ -1,0 +1,389 @@
+[
+ {
+  "id": "smallest",
+  "domain": "smallest.ai",
+  "people": [
+   {
+    "name": "Sudarshan Kamath",
+    "role": "Co-founder & CEO",
+    "education": [
+     "IIT Guwahati"
+    ],
+    "prior": [
+     "Bosch"
+    ],
+    "src": [
+     "https://www.crunchbase.com/person/sudarshan-kamath",
+     "https://analyticsindiamag.com/ai-startups/why-smallest-ai-took-a-us-first-approach-and-not-india"
+    ]
+   },
+   {
+    "name": "Akshat Mandloi",
+    "role": "Co-founder & CTO",
+    "education": [
+     "IIT Guwahati"
+    ],
+    "prior": [
+     "Bosch"
+    ],
+    "src": [
+     "https://analyticsindiamag.com/ai-startups/why-smallest-ai-took-a-us-first-approach-and-not-india"
+    ]
+   }
+  ],
+  "notes": [
+   "$13M Series A led by Seligman Ventures (Jul 2026)",
+   "Small, low-latency voice models; US-first go-to-market"
+  ],
+  "companySrc": [
+   "https://techcrunch.com/2026/07/31/smallest-ai-raises-13m-to-build-ultra-fast-voice-ai-that"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "snabbit",
+  "domain": "snabbit.com",
+  "people": [
+   {
+    "name": "Aayush Agarwal",
+    "role": "Founder & CEO",
+    "education": [
+     "IMT Ghaziabad"
+    ],
+    "prior": [
+     "Zepto (VP, Chief of Staff)"
+    ],
+    "src": [
+     "https://inc42.com/person/aayushagarwal2111/",
+     "https://india.entrepreneur.com/entrepreneurs/the-10-minute-disruptor"
+    ]
+   }
+  ],
+  "notes": [
+   "$56M Series D (2026)",
+   "15-minute home services from trained, verified professionals"
+  ],
+  "companySrc": [
+   "https://entrackr.com/news/snabbit-raises-56-mn-in-series-d-round-11773254"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "homerun",
+  "domain": "home-run.co",
+  "people": [
+   {
+    "name": "Pukhraj Grewal",
+    "role": "Founder & CEO",
+    "education": [],
+    "prior": [
+     "ProjectHero (co-founder)",
+     "Tornado (co-founder)"
+    ],
+    "src": [
+     "https://yourstory.com/2026/08/quick-commerce-startup-homerun-raises-12m-series-a",
+     "https://www.techtimes.com/articles/323381/20260806/nexus-leads-12m-bet-homerun-construction-quick-commerce-race-begins.htm",
+     "https://therealtytoday.com/news/construction-material/ankur-capital-titan-capital-backed-projecthero-launches-homerun-60-minute-construction-material-delivery-service-in-bengaluru/"
+    ]
+   }
+  ],
+  "notes": [
+   "$12M Series A+ led by Nexus Venture Partners (Aug 2026)",
+   "Quick commerce for construction materials, aimed at small contractors"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/08/quick-commerce-startup-homerun-raises-12m-series-a"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "firi",
+  "domain": "shopfiri.com",
+  "people": [
+   {
+    "name": "Vivek Madani",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Uber India (early team)",
+     "Flipkart Labs",
+     "Honestly (co-founder)"
+    ],
+    "src": [
+     "https://knowstartup.com/news/firi-raises-3-million-360-one-asset-kunal-shah/",
+     "https://inc42.com/buzz/firi-bags-3-mn-to-expand-beauty-quick-commerce-platform/"
+    ]
+   },
+   {
+    "name": "Karishma Rathaur",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Uber India (early team)",
+     "Honestly (co-founder)"
+    ],
+    "src": [
+     "https://knowstartup.com/news/firi-raises-3-million-360-one-asset-kunal-shah/"
+    ]
+   }
+  ],
+  "notes": [
+   "$3M seed led by 360 ONE Asset with Kunal Shah (Sep 2026)",
+   "Beauty Studio in Gurugram; deliveries in as little as nine minutes"
+  ],
+  "companySrc": [
+   "https://inc42.com/buzz/firi-bags-3-mn-to-expand-beauty-quick-commerce-platform/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "reodev",
+  "domain": "reo.dev",
+  "people": [
+   {
+    "name": "Achintya Gupta",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [
+     "Phyllo (co-founder)"
+    ],
+    "src": [
+     "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/reo.dev-crosses-100m-developer-profiles-launches-worlds-largest-1186373"
+    ]
+   },
+   {
+    "name": "Gaurav Jain",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.cbinsights.com/company/reodev/people"
+    ]
+   },
+   {
+    "name": "Piyush Agarwal",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.cbinsights.com/company/reodev/people"
+    ]
+   }
+  ],
+  "notes": [
+   "$11.3M Series A led by Elevation Capital (Jul 2026)",
+   "Developer knowledge graph with 100M+ technical profiles for devtool GTM"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "ringg",
+  "domain": "ringg.ai",
+  "people": [
+   {
+    "name": "Siddharth Shankar Tripathi",
+    "role": "Co-founder & CEO",
+    "education": [
+     "BITS Pilani"
+    ],
+    "prior": [
+     "DesiVocal (co-founder)"
+    ],
+    "src": [
+     "https://www.ringg.ai/author/siddharth-shankar-tripathi.md",
+     "https://techcrunch.com/2026/08/25/indias-ringg-gets-backing-from-peak-xv-as-it-pushes-voice-ai-past-the-phone-call"
+    ]
+   },
+   {
+    "name": "Utkarsh Shukla",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "DesiVocal (co-founder)"
+    ],
+    "src": [
+     "https://techcrunch.com/2026/08/25/indias-ringg-gets-backing-from-peak-xv-as-it-pushes-voice-ai-past-the-phone-call"
+    ]
+   },
+   {
+    "name": "Kali Charan Vemuru",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://techcrunch.com/2026/08/25/indias-ringg-gets-backing-from-peak-xv-as-it-pushes-voice-ai-past-the-phone-call"
+    ]
+   }
+  ],
+  "notes": [
+   "Series A extended to $15.5M with $10M led by Peak XV (Aug 2026)",
+   "Pivoted from DesiVocal text-to-speech to voice AI agents"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/08/voice-ai-startup-ringg-ai-raises-10m-series-a-peak-xv-partners"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "superleap",
+  "domain": "superleap.com",
+  "people": [
+   {
+    "name": "Subham Kumar Boundia",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Unacademy"
+    ],
+    "src": [
+     "https://inc42.com/buzz/ai-native-crm-startup-superleap-bags-₹36-cr-led-by-peak-xvs-surge/"
+    ]
+   },
+   {
+    "name": "Alok Maurya",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Unacademy"
+    ],
+    "src": [
+     "https://inc42.com/buzz/ai-native-crm-startup-superleap-bags-₹36-cr-led-by-peak-xvs-surge/"
+    ]
+   },
+   {
+    "name": "Saurabh Maheshwari",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Unacademy"
+    ],
+    "src": [
+     "https://inc42.com/buzz/ai-native-crm-startup-superleap-bags-₹36-cr-led-by-peak-xvs-surge/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 36 Cr pre-Series A led by Peak XV's Surge",
+   "AI-native CRM with voice bots and a migration tool off legacy CRMs"
+  ],
+  "companySrc": [
+   "https://inc42.com/buzz/ai-native-crm-startup-superleap-bags-₹36-cr-led-by-peak-xvs-surge/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "revspot",
+  "domain": "revspot.ai",
+  "people": [
+   {
+    "name": "Chirag Wadhera",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/revspot/people/",
+     "https://www.dealstreetasia.com/stories/revspot-fixxly-funding-490541/"
+    ]
+   },
+   {
+    "name": "Darshan Subash",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/revspot/people/"
+    ]
+   },
+   {
+    "name": "Varun Garg",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/revspot/people/"
+    ]
+   }
+  ],
+  "notes": [
+   "$4.8M Series A co-led by Inflexor and Info Edge Ventures (Jul 2026)",
+   "AI-native qualified pipeline generation"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/07/ai-startup-revspot-raises-funding-series-a-round"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "carpl",
+  "domain": "carpl.ai",
+  "people": [
+   {
+    "name": "Vidur Mahajan",
+    "role": "Founder & CEO",
+    "education": [
+     "LTMMC Sion (MBBS)",
+     "Wharton (MBA)"
+    ],
+    "prior": [
+     "CARING / Mahajan Imaging"
+    ],
+    "src": [
+     "https://www.cbinsights.com/company/carpl/people",
+     "https://me.sh/profile/vidur-mahajan"
+    ]
+   }
+  ],
+  "notes": [
+   "$10M Series A (Jul 2026); YourStory Tech30 alum",
+   "Platform for testing, deploying and monitoring radiology AI"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/07/tech30-startup-carplai-raises-10-million-in-series-a-led-by-"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "ultrahuman",
+  "domain": "ultrahuman.com",
+  "people": [
+   {
+    "name": "Mohit Kumar",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [
+     "Runnr (founder; merged with Zomato)",
+     "Zomato (led global delivery)"
+    ],
+    "src": [
+     "https://en.wikipedia.org/wiki/Ultrahuman",
+     "https://inc42.com/company/ultrahuman/people/"
+    ]
+   },
+   {
+    "name": "Vatsal Singhal",
+    "role": "Co-founder & CTO",
+    "education": [],
+    "prior": [
+     "Ola (Senior Product Manager)",
+     "HolidayIQ",
+     "Roadrunnr (co-founder)"
+    ],
+    "src": [
+     "https://tryterra.co/authors/vatsal-singhal",
+     "https://en.wikipedia.org/wiki/Ultrahuman"
+    ]
+   }
+  ],
+  "notes": [
+   "Growth round reported Sep 2026",
+   "Ultrahuman Ring AIR and M1 glucose monitoring"
+  ],
+  "companySrc": [
+   "https://en.wikipedia.org/wiki/Ultrahuman"
+  ],
+  "domainVerified": true
+ }
+]

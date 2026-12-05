@@ -1,0 +1,386 @@
+[
+ {
+  "id": "keploy",
+  "domain": "keploy.io",
+  "people": [
+   {
+    "name": "Shubham Jain",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [
+     "FarEye (Principal Engineer)",
+     "Lenskart",
+     "Amazon Web Services"
+    ],
+    "src": [
+     "https://keploy.io/about/",
+     "https://www.cbinsights.com/company/keploy/people"
+    ]
+   },
+   {
+    "name": "Neha Gupta",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "FarEye (Platform Product Manager)",
+     "Lenskart"
+    ],
+    "src": [
+     "https://keploy.io/about/",
+     "https://osseu2024.sched.com/speaker/neha65"
+    ]
+   }
+  ],
+  "notes": [
+   "Open-source API test generation from real traffic using eBPF",
+   "Fresh funding reported Oct 2026"
+  ],
+  "companySrc": [
+   "https://keploy.io/about/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "pixxel",
+  "domain": "pixxel.space",
+  "people": [
+   {
+    "name": "Awais Ahmed",
+    "role": "Co-founder & CEO",
+    "education": [
+     "BITS Pilani"
+    ],
+    "prior": [
+     "Hyperloop India team"
+    ],
+    "notable": [
+     "BITS Pilani student nanosatellite team (Team Anant)"
+    ],
+    "src": [
+     "https://lsvp.com/stories/pixxel-earths-honest-mirror/",
+     "https://yourstory.com/2019/05/startup-space-tech-pixxel-nanosatellites-student-entrepreneurs"
+    ]
+   },
+   {
+    "name": "Kshitij Khandelwal",
+    "role": "Co-founder & CTO",
+    "education": [
+     "BITS Pilani"
+    ],
+    "prior": [
+     "Hyperloop India team",
+     "DRDO"
+    ],
+    "src": [
+     "https://lsvp.com/stories/pixxel-earths-honest-mirror/",
+     "https://india.entrepreneur.com/en-in/entrepreneurs/the-satellite-heroes/469719"
+    ]
+   }
+  ],
+  "notes": [
+   "Series C reported Sep 2026",
+   "Hyperspectral earth-imaging satellites (Firefly constellation)"
+  ],
+  "companySrc": [
+   "https://inc42.com/?p=567410"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "simpleenergy",
+  "domain": "simpleenergy.in",
+  "people": [
+   {
+    "name": "Suhas Rajkumar",
+    "role": "Founder & CEO",
+    "education": [
+     "Siddaganga Institute of Technology"
+    ],
+    "prior": [
+     "Robotics (lithium-ion battery work)"
+    ],
+    "src": [
+     "https://dealroom.co/companies/simple-energy-1/",
+     "https://thebetterindia.com/250194/electric-scooter-startup-bengaluru-simple-energy-mark2-founder-battery-range-make-in-india-nor41"
+    ]
+   }
+  ],
+  "notes": [
+   "Series C reported Oct 2026",
+   "Electric scooters built in Hosur; Simple One"
+  ],
+  "companySrc": [
+   "https://en.wikipedia.org/wiki/Simple_Energy_(vehicle_company)"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "ultraviolette",
+  "domain": "ultraviolette.com",
+  "people": [
+   {
+    "name": "Narayan Subramaniam",
+    "role": "Co-founder & CEO",
+    "education": [
+     "BMS College of Engineering",
+     "National Institute of Design",
+     "Umea University"
+    ],
+    "prior": [
+     "Mahindra",
+     "Volkswagen",
+     "Ferrari"
+    ],
+    "src": [
+     "https://www.evoindia.com/top-news/electric-is-the-way-forward-says-narayan-subramaniam-ultraviolette-ceo-and-head-of-design-on-the-future-of-mobility",
+     "https://yourstory.com/2016/12/ultraviolette-2/"
+    ]
+   },
+   {
+    "name": "Niraj Rajmohan",
+    "role": "Co-founder & CTO",
+    "education": [
+     "BMS College of Engineering",
+     "Asian Institute of Management"
+    ],
+    "prior": [
+     "Yahoo",
+     "NetApp"
+    ],
+    "src": [
+     "https://yourstory.com/2016/12/ultraviolette-2/",
+     "https://www.crunchbase.com/person/niraj-rajmohan"
+    ]
+   }
+  ],
+  "notes": [
+   "Series E reported Oct 2026",
+   "F77 electric performance motorcycle"
+  ],
+  "companySrc": [
+   "https://en.wikipedia.org/wiki/Ultraviolette_Automotive"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "mokobara",
+  "domain": "mokobara.com",
+  "people": [
+   {
+    "name": "Sangeet Agrawal",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.cbinsights.com/company/mokobara",
+     "https://inc42.com/company/mokobara/captable/"
+    ]
+   },
+   {
+    "name": "Navin Parwal",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.cbinsights.com/company/mokobara"
+    ]
+   }
+  ],
+  "notes": [
+   "Series C reported Sep 2026",
+   "Rs 117 Cr revenue in FY24 after 33 investor rejections (Startuppedia)"
+  ],
+  "companySrc": [
+   "https://startuppedia.in/case-study/33-rejections-18-months-of-field-testing-later-this-duo-built-mokobara-an-indian-luggage-brand-that-clocked-rs-117-cr-in-revenue-in-fy24-9383902"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "darwinbox",
+  "domain": "darwinbox.com",
+  "people": [
+   {
+    "name": "Jayant Paleti",
+    "role": "Co-founder",
+    "education": [
+     "IIT Madras",
+     "IIM Lucknow"
+    ],
+    "prior": [],
+    "src": [
+     "https://darwinbox.com/author/jayant-paleti"
+    ]
+   },
+   {
+    "name": "Rohit Chennamaneni",
+    "role": "Co-founder",
+    "education": [
+     "VIT",
+     "IIM Lucknow"
+    ],
+    "prior": [
+     "McKinsey",
+     "Google"
+    ],
+    "src": [
+     "https://www.globalindian.com/story/cover-story/darwinbox-pioneering-the-next-chapter-in-indian-hr-tech-evolution/"
+    ]
+   },
+   {
+    "name": "Chaitanya Peddi",
+    "role": "Co-founder",
+    "education": [
+     "XLRI Jamshedpur"
+    ],
+    "prior": [],
+    "src": [
+     "https://www.globalindian.com/story/cover-story/darwinbox-pioneering-the-next-chapter-in-indian-hr-tech-evolution/"
+    ]
+   }
+  ],
+  "notes": [
+   "Growth round reported Sep 2026",
+   "HR platform used by large enterprises across Asia"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2016/09/darwinbox/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "ema",
+  "domain": "ema.co",
+  "people": [
+   {
+    "name": "Surojit Chatterjee",
+    "role": "Co-founder & CEO",
+    "education": [
+     "IIT Kharagpur",
+     "MIT"
+    ],
+    "prior": [
+     "Coinbase (CPO)",
+     "Google (VP)"
+    ],
+    "src": [
+     "https://www.unite.ai/surojit-chatterjee-founder-and-ceo-at-ema-interview-series",
+     "https://yespress.io/surojit-chatterjee"
+    ]
+   },
+   {
+    "name": "Souvik Sen",
+    "role": "Co-founder & CTO",
+    "education": [],
+    "prior": [
+     "Okta (VP Engineering)",
+     "Google"
+    ],
+    "src": [
+     "https://yourstory.com/2024/03/ai-startup-ema-secures-usd-25m-funding-from-accel-others"
+    ]
+   }
+  ],
+  "notes": [
+   "$77M Series B led by Creaegis (Sep 2026)",
+   "'Universal AI employee' platform for enterprises"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/09/enterprise-ai-startup-ema-raises-series-b-round-led-by-creaegis"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "stockgro",
+  "domain": "stockgro.club",
+  "people": [
+   {
+    "name": "Ajay Lakhotia",
+    "role": "Founder & CEO",
+    "education": [
+     "Indian School of Business"
+    ],
+    "prior": [
+     "Vertex Management (VC)"
+    ],
+    "src": [
+     "https://www.outlookindia.com/hub4business/stockgro-building-a-vibrant-community-for-investment-enthusiasts"
+    ]
+   }
+  ],
+  "notes": [
+   "Series B reported Oct 2026",
+   "Social investing and market-learning app"
+  ],
+  "companySrc": [
+   "https://inc42.com/buzz/from-dailyobjects-to-stockgro-indian-startups-raised-about-123-mn-t"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "blissclub",
+  "domain": "blissclub.com",
+  "people": [
+   {
+    "name": "Minu Margeret",
+    "role": "Founder & CEO",
+    "education": [
+     "Indian School of Business"
+    ],
+    "prior": [
+     "Goldman Sachs",
+     "Unilever",
+     "PhonePe"
+    ],
+    "src": [
+     "https://yourstory.com/herstory/2021/07/100-emerging-women-leaders-minu-margeret-d2c-brand-startup",
+     "https://dnaindia.com/business/report-meet-minu-margeret-frisbee-player-who-built-rs-100-crore-firm-in-18-months-after-2-failed-startups-3043298"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 160 Cr Series B (2026)",
+   "Women's activewear brand built community-first"
+  ],
+  "companySrc": [
+   "https://indianstartupnews.com/funding/scoop-confirmed-blissclub-raises-rs-160-crore-from-s"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "mojro",
+  "domain": "mojro.com",
+  "city": "Bengaluru",
+  "people": [
+   {
+    "name": "Kishan Ashwath",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [
+     "Happiest Minds Technologies",
+     "Publicis Sapient"
+    ],
+    "src": [
+     "https://www.crunchbase.com/organization/mojro-technologies",
+     "https://inc42.com/company/mojro/people/"
+    ]
+   },
+   {
+    "name": "Amit Kulkarni",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/mojro/people/"
+    ]
+   }
+  ],
+  "notes": [
+   "$5.5M Series A with IAN Alpha Fund and Dallas Venture Capital (Apr 2026)",
+   "AI route and load optimisation for logistics fleets"
+  ],
+  "companySrc": [
+   "https://startuptalky.com/news/mojro-raises-5-5-million-in-series-a-to-expand-ai-driven-logistics-platform-globally/"
+  ],
+  "domainVerified": true
+ }
+]

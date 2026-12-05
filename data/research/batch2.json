@@ -1,0 +1,405 @@
+[
+ {
+  "id": "swish",
+  "domain": "justswish.in",
+  "people": [
+   {
+    "name": "Ujjwal Sukheja",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Pillow (founding team)"
+    ],
+    "src": [
+     "https://inc42.com/?p=474889",
+     "https://inc42.com/buzz/swish-raises-24-mn-to-expand-quick-food-delivery-network/"
+    ]
+   },
+   {
+    "name": "Aniket Shah",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Pillow (founding team)"
+    ],
+    "src": [
+     "https://inc42.com/?p=474889",
+     "https://www.outlookbusiness.com/start-up/news/10-minute-food-delivery-is-complex-but-weve-optimised-it-says-swishs-aniket-shah"
+    ]
+   },
+   {
+    "name": "Saran S",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Polygon Labs (software engineer)"
+    ],
+    "src": [
+     "https://inc42.com/?p=474889"
+    ]
+   }
+  ],
+  "notes": [
+   "$24M led by Bertelsmann India (Sep 2026), after a $38M Series B",
+   "Runs its own neighbourhood kitchens and last-mile fleet; live in Bengaluru, Gurugram, Noida, Delhi and Ghaziabad"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/09/swish-raises-usd-24m-led-by-bertelsmann-india"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "plazza",
+  "domain": "plazza.in",
+  "people": [
+   {
+    "name": "Aman Priyadarshi",
+    "role": "Founder",
+    "education": [],
+    "prior": [
+     "Zomato",
+     "Kenko"
+    ],
+    "src": [
+     "https://www.outlookbusiness.com/corporate/medicine-delivery-startup-plazza-raises-15-mn-led-by-accel-elevation-nexus",
+     "https://inc42.com/startups/can-plazza-become-the-blinkit-of-15-minute-medicine-delivery-in-india/"
+    ]
+   }
+  ],
+  "notes": [
+   "$15M Series A co-led by Accel, Elevation Capital and Nexus (Jul 2026)",
+   "15-30 minute medicine delivery with AI inventory planning"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/07/funding-plazza-15-million-series-a-expand-pharmacy-network"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "graphai",
+  "domain": "graphsafety.ai",
+  "people": [
+   {
+    "name": "Raghavendra Parvataraju",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [
+     "LTIMindtree",
+     "Infosys"
+    ],
+    "src": [
+     "https://www.bvp.com/news/when-life-sciences-meets-ai-how-graph-ai-is-redefining-global-drug-safety"
+    ]
+   },
+   {
+    "name": "Vijay Ponukumati",
+    "role": "Co-founder & CTO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.bvp.com/news/when-life-sciences-meets-ai-how-graph-ai-is-redefining-global-drug-safety"
+    ]
+   },
+   {
+    "name": "Mohan Konyala",
+    "role": "Co-founder & CPO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://www.bvp.com/news/when-life-sciences-meets-ai-how-graph-ai-is-redefining-global-drug-safety"
+    ]
+   }
+  ],
+  "notes": [
+   "$13.3M Series A led by Insight Partners with Bessemer (Sep 2026)",
+   "Graph Safety: AI pharmacovigilance with audit trails for regulated teams"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/09/graph-ai-raises-133-million-in-series-a"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "neuralkart",
+  "domain": "neuralkart.com",
+  "people": [
+   {
+    "name": "Manoj Raju",
+    "role": "Co-founder & CEO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://startuptalky.com/news/neuralkart-raises-inr-2-35-cr-in-seed-round-funding/"
+    ]
+   },
+   {
+    "name": "Shreyas R. Halageri",
+    "role": "Co-founder & CTO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://startuptalky.com/news/neuralkart-raises-inr-2-35-cr-in-seed-round-funding/"
+    ]
+   },
+   {
+    "name": "Vidvath Kamireddy",
+    "role": "Co-founder & CPO",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://startuptalky.com/news/neuralkart-raises-inr-2-35-cr-in-seed-round-funding/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 2.35 Cr seed led by Inflection Point Ventures (Jul 2026)",
+   "Two products: InsureMind (claims, underwriting) and FieldSense (computer-vision industrial safety)"
+  ],
+  "companySrc": [
+   "https://startuptalky.com/news/neuralkart-raises-inr-2-35-cr-in-seed-round-funding/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "matiks",
+  "domain": "matiks.com",
+  "people": [
+   {
+    "name": "Sudhanshu Bhatia",
+    "role": "Co-founder",
+    "education": [
+     "IIT Guwahati"
+    ],
+    "prior": [],
+    "notable": [
+     "Mental calculation world champion"
+    ],
+    "src": [
+     "https://www.ciol.com/funding-acquistion-merger/matiks-secures-314m-funding-to-gamify-mental-math-and-memory-skills-10461984",
+     "https://techcrunch.com/2026/10/26/matiks-raises-10m-to-expand-its-math-and-puzzle-gaming-platform/"
+    ]
+   },
+   {
+    "name": "Mohan Kumar",
+    "role": "Co-founder",
+    "education": [
+     "IIT Guwahati"
+    ],
+    "prior": [
+     "Sprinklr (lead developer)"
+    ],
+    "src": [
+     "https://www.ciol.com/funding-acquistion-merger/matiks-secures-314m-funding-to-gamify-mental-math-and-memory-skills-10461984"
+    ]
+   },
+   {
+    "name": "Sushant Timmapur",
+    "role": "Co-founder",
+    "education": [
+     "IIT Guwahati"
+    ],
+    "prior": [
+     "Flipkart"
+    ],
+    "src": [
+     "https://www.ciol.com/funding-acquistion-merger/matiks-secures-314m-funding-to-gamify-mental-math-and-memory-skills-10461984"
+    ]
+   }
+  ],
+  "notes": [
+   "$10M round backed by General Catalyst (Oct 2026)",
+   "Daily users grew from 22,000 to 300,000+ by Sep 2026 (TechCrunch)"
+  ],
+  "companySrc": [
+   "https://techcrunch.com/2026/10/26/matiks-raises-10m-to-expand-its-math-and-puzzle-gaming-platform/"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "trucksup",
+  "domain": "trucksup.com",
+  "city": "Gurugram",
+  "people": [
+   {
+    "name": "Sarthak Shah Elwadhi",
+    "role": "Co-founder",
+    "education": [
+     "RMIT University"
+    ],
+    "prior": [],
+    "src": [
+     "https://yourstory.com/2025/03/uber-for-logistics-ai-trucksup-gurugram-startup-cargo-matching-trucks"
+    ]
+   },
+   {
+    "name": "Aviraj Singh Chadha",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://yourstory.com/2025/03/uber-for-logistics-ai-trucksup-gurugram-startup-cargo-matching-trucks"
+    ]
+   }
+  ],
+  "notes": [
+   "$8.2M growth round (Aug 2026)",
+   "AI freight matching to cut empty miles for small truck owners"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/08/logistics-tech-startup-trucksup-raises-82-million-in-growth-funding"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "getvantage",
+  "domain": "getvantage.co",
+  "people": [
+   {
+    "name": "Bhavik Vasa",
+    "role": "Founder & CEO",
+    "education": [
+     "Northwood University"
+    ],
+    "prior": [
+     "ItzCash / EbixCash (Chief Growth Officer)",
+     "Radical Payments (co-founder)"
+    ],
+    "src": [
+     "https://kr-asia.com/we-are-the-first-to-bring-revenue-based-financing-to-india-qa-with-bhavik-vasa-of-getvantage",
+     "https://yourstory.com/2021/07/mumbai-startup-getvantage-revenue-based-financing-vc-firm"
+    ]
+   },
+   {
+    "name": "Amit Srivastava",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [
+     "Startupbootcamp (CTO)"
+    ],
+    "src": [
+     "https://yourstory.com/2021/07/mumbai-startup-getvantage-revenue-based-financing-vc-firm"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 63 Cr Series A1 (Aug 2026)",
+   "Revenue-based financing; 650+ ventures funded (Business Today, 2024)"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/08/fintech-platform-getvantage-raises-rs-63-cr-in-series-a1-rou"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "cradlewise",
+  "domain": "cradlewise.com",
+  "people": [
+   {
+    "name": "Radhika Patil",
+    "role": "Co-founder & CEO",
+    "education": [
+     "IISc Bangalore"
+    ],
+    "prior": [
+     "Qualcomm"
+    ],
+    "src": [
+     "https://e27.co/cradlewise-the-smart-crib-that-caught-sam-altmans-eye-20250428/",
+     "https://cradlewise.com/en-US/about-us"
+    ]
+   },
+   {
+    "name": "Bharath Patil",
+    "role": "Co-founder & CTO",
+    "education": [
+     "IISc Bangalore"
+    ],
+    "prior": [
+     "Texas Instruments"
+    ],
+    "src": [
+     "https://e27.co/cradlewise-the-smart-crib-that-caught-sam-altmans-eye-20250428/"
+    ]
+   }
+  ],
+  "notes": [
+   "$12M Series A led by 3one4 Capital and Prudent (Sep 2026)",
+   "TIME Best Inventions 2020; manufacturing unit in Pune"
+  ],
+  "companySrc": [
+   "https://yourstory.com/2026/09/cradlewise-funding-3one4-capital-prudent-investment-management"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "vaaree",
+  "domain": "vaaree.com",
+  "people": [
+   {
+    "name": "Garima Luthra",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://sugermint.com/garima-luthra/",
+     "https://inc42.com/company/vaaree/people/"
+    ]
+   },
+   {
+    "name": "Pranav Arora",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/vaaree/people/"
+    ]
+   },
+   {
+    "name": "Varun Vohra",
+    "role": "Co-founder",
+    "education": [],
+    "prior": [],
+    "src": [
+     "https://inc42.com/company/vaaree/people/"
+    ]
+   }
+  ],
+  "notes": [
+   "Rs 65 Cr Series A led by Hero Enterprise and Cap Alpha Ventures",
+   "Factory-to-home furnishings marketplace"
+  ],
+  "companySrc": [
+   "https://india.entrepreneur.com/?p=98402"
+  ],
+  "domainVerified": true
+ },
+ {
+  "id": "pronto",
+  "domain": "withpronto.com",
+  "people": [
+   {
+    "name": "Anjali Sardana",
+    "role": "Founder & CEO",
+    "education": [
+     "Georgetown University"
+    ],
+    "prior": [
+     "Bain Capital",
+     "8VC"
+    ],
+    "src": [
+     "https://techcrunch.com/2026/03/02/indias-pronto-formalizes-house-help-as-its-valuation-jumps-8x-in-under-a-year/",
+     "https://www.businesstoday.in/india/story/prontos-rapid-rise-how-a-23-year-old-anjali-sardana-turned-an-idea-into-a-rs2000-crore-home-help-startup-559610-2026-10-06"
+    ]
+   }
+  ],
+  "notes": [
+   "Series B extended to $45M at $200M valuation (May 2026)",
+   "About 18,000 bookings a day (TechCrunch)"
+  ],
+  "companySrc": [
+   "https://techcrunch.com/2026/05/06/a-20-minute-pitch-wins-indian-startup-pronto-backing-from-lachy-groom"
+  ],
+  "domainVerified": true
+ }
+]
