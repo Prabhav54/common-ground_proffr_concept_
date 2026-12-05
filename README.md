@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Founder Outreach
 
-## Getting Started
+A small tool for finding Indian startup founders you have a real connection with, and writing them a short, specific cold email. Built for the Proofr take-home.
 
-First, run the development server:
+You add your resume and say what you want. The app ranks founders by actual overlap with you, and every score comes with the evidence behind it. You can open a founder's profile, look at how their email address would be found, then write, edit and test-send a draft. **Test sends go only to your own inbox.** No founder is ever emailed from this app.
+
+- Live: `[ME: add Vercel URL]`
+- Methodology doc: `[ME: add public Google Doc link]`
+
+## What's in it
+
+| Screen | What it does |
+| --- | --- |
+| Your background | Upload a PDF (or paste text) and answer five questions. A rule-based parser pulls out education, experience, projects and skills, and you can edit every fact before saving. |
+| People | Every founder ranked against you. The score is the sum of the reasons shown, for example a shared school (+25), a shared employer (+20) or work in their sector (+15), and hovering a reason shows its evidence. |
+| Profile | The founder's background and the company's last round, with source links, plus the email finder: DNS/MX status, mail provider, catch-all risk and scored address guesses. |
+| Draft | A grounded draft in one of three tones, written only from listed facts. A live check flags any name or number in your edits that the facts don't support. Send a test to yourself. |
+| Outreach | Drafts and test sends, status, follow-up date (five days after sending by default) and notes. |
+| Startup database | All 153 companies, with founders researched for 49 of them (96 people). |
+
+## Running it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run setup        # migrate + seed a local SQLite file (local.db)
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No keys are needed. Without SMTP settings, test sends go to an [Ethereal](https://ethereal.email) inbox, which captures mail without delivering it, and the app shows a preview link. To get the test email in your real inbox, copy `.env.example` to `.env.local` and fill in the `SMTP_*` values (a Gmail app password works).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional: run [Ollama](https://ollama.com) locally (`ollama pull qwen2.5:7b-instruct`) and set `OLLAMA_BASE_URL`. The app will then ask the local model to rewrite the template draft. A rewrite is kept only if it passes the grounding check and stays under the word limit; otherwise the template is used and the reason is shown.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Other scripts:
 
-## Learn More
+```bash
+npm test                 # vitest: parser, matching, verifier, generator, send guard
+npm run typecheck
+npm run data:build       # rebuild data/startups.json from data/source + data/research
+npm run verify:sample    # DNS-check every researched founder -> data/email-verification-report.json
+npx tsx scripts/smtp-probe.ts name@domain.com   # mailbox probe; needs outbound port 25 (VPS only)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## How it's built
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js (App Router) with TypeScript, Tailwind, Drizzle ORM and libSQL. It uses SQLite locally and Turso when deployed. There are no paid APIs and no hosted LLM.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  modules/            pure logic, unit-tested, no React
+    profile/          PDF text (unpdf) -> rule-based fact parser -> profile store
+    matching/         TF-IDF + weighted overlaps -> score with reasons
+    email-verifier/   name patterns, MX lookup (system DNS, DoH fallback), provider + risk, SMTP probe
+    email-generator/  grounded template, optional Ollama rewrite, grounding check
+    outreach/         send guard, mailer (SMTP or Ethereal), tracker
+    directory/        reads companies/people, ranks them, caches DNS checks
+  app/                pages and route handlers (thin: validate, call a module, respond)
+  features/           client components per screen
+  components/         layout and small UI primitives
+data/
+  source/             raw rows from my three target lists
+  research/           founder research batches, every fact with a source URL
+  startups.json       merged, validated dataset that gets seeded
+scripts/              migrate, seed, build dataset, verify sample, smtp probe
+```
 
-## Deploy on Vercel
+The send guard (`src/modules/outreach/guard.ts`) is the one piece that must not fail. A test send is refused unless the recipient is the test address saved in your profile, isn't on any startup domain in the database (subdomains included), and isn't one of the generated founder guesses. It has its own tests.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## The data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The 153 companies come from three target lists I built earlier, each row with its round, investors, product and a teardown idea. For 49 of them I researched the founders by hand from public pages: company sites, funding news, and incubator and investor pages. Only facts with a source URL were recorded, and anything I couldn't find is left blank. Company domains were checked with DNS-over-HTTPS, and three that I couldn't confirm are flagged in the UI.
+
+`data/email-verification-report.json` is the result of running the finder over all 96 founders: 46 of 49 domains have MX records (39 Google Workspace, 6 Microsoft 365), one publishes a null MX, and 90 founders get a best guess on a domain that accepts mail. That is a DNS-level result, not a mailbox-level one. The methodology doc explains the difference and what it would cost to close the gap.
+
+## Limits I know about
+
+- The resume parser is rule-based and tuned to common one-page layouts. It will miss things on unusual layouts, which is why every fact is editable.
+- "MX verified" means the domain accepts mail, not that the mailbox exists. A mailbox check needs port 25, which Vercel and most home connections block.
+- Sessions are anonymous cookies, with no login. Clearing cookies starts fresh.
+- Founder research covers 49 of 153 companies. The rest show as "Founder not researched" rather than guessed.
