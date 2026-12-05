@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Card, CardHeader, Chip, Input, Notice } from "@/components/ui";
+import { AtSign, Check, Globe, Lock, Mail, RefreshCw, Server, X } from "lucide-react";
+import { Button, Chip, Input, Notice, type Tone } from "@/components/ui";
 import type { PersonVerification, VerificationStatus } from "@/modules/email-verifier";
 
 type Result = PersonVerification & { domainVerified: boolean };
+export type EmailFinderResult = Result;
 
-const STATUS: Record<VerificationStatus, { label: string; tone: "good" | "accent" | "warn" | "bad" }> = {
+const STATUS: Record<VerificationStatus, { label: string; tone: Tone }> = {
   pattern_matched: { label: "Pattern matched", tone: "good" },
   mx_verified: { label: "MX verified", tone: "accent" },
   unverified: { label: "Unverified", tone: "warn" },
@@ -14,14 +16,40 @@ const STATUS: Record<VerificationStatus, { label: string; tone: "good" | "accent
 };
 
 const LOOKUP_TEXT: Record<string, string> = {
-  mx: "MX records found",
-  a_only: "No MX; A record only",
-  null_mx: "Null MX: accepts no mail",
+  mx: "Accepts mail",
+  a_only: "No MX, A record only",
+  null_mx: "Null MX: takes no mail",
   nxdomain: "Domain does not resolve",
   error: "Lookup failed",
 };
 
-export type EmailFinderResult = Result;
+type StepState = "done" | "warn" | "fail" | "locked";
+
+const STEP_STYLE: Record<StepState, string> = {
+  done: "border-accent/40 bg-accent-soft text-accent",
+  warn: "border-warn/40 bg-warn-soft text-warn",
+  fail: "border-bad/40 bg-bad-soft text-bad",
+  locked: "border-line-strong bg-raised text-faint",
+};
+
+/** One rung of the ladder: what was checked, what came back. */
+function Step({ state, icon, title, detail, last }: { state: StepState; icon: React.ReactNode; title: string; detail: React.ReactNode; last?: boolean }) {
+  return (
+    <li className="relative flex gap-3 pb-4 last:pb-0">
+      {!last && <span className="absolute left-[13px] top-7 h-[calc(100%-20px)] w-px bg-line-strong" />}
+      <span className={`z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${STEP_STYLE[state]}`}>
+        {state === "done" ? <Check size={13} /> : state === "fail" ? <X size={13} /> : state === "locked" ? <Lock size={12} /> : icon}
+      </span>
+      <div className="min-w-0 pt-0.5">
+        <div className="flex items-center gap-1.5 text-[13px] font-medium">
+          <span className="text-faint">{icon}</span>
+          {title}
+        </div>
+        <div className="text-xs leading-relaxed text-muted">{detail}</div>
+      </div>
+    </li>
+  );
+}
 
 /** The first check runs on the server (cached per domain); re-checks run from here. */
 export function EmailFinder({ personId, domain, initial }: { personId: string; domain: string | null; initial: Result | null }) {
@@ -49,115 +77,111 @@ export function EmailFinder({ personId, domain, initial }: { personId: string; d
   }
 
   const d = result?.domain;
+  const best = result?.candidates[0];
+  const mailOk = d?.lookup === "mx";
 
   return (
-    <Card>
-      <CardHeader
-        title="Email finder"
-        meta="Pattern guesses checked against DNS. Shown for the method; nothing is sent to these addresses."
-        action={
-          domain && (
-            <Button variant="ghost" onClick={() => run({ fresh: true })} disabled={loading}>
-              {loading ? "Checking…" : "Re-check"}
-            </Button>
-          )
-        }
-      />
-      <div className="grid gap-3 p-4">
-        {!domain && <Notice tone="warn">No verified company domain on file, so there is nothing to check.</Notice>}
+    <section className="rounded-lg border border-line bg-card">
+      <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
+        <div>
+          <h2 className="flex items-center gap-2 text-[13px] font-semibold">
+            <Mail size={14} className="text-accent" />
+            Email finder
+          </h2>
+          <p className="mt-0.5 text-xs text-muted">How the address would be found. Nothing is ever sent to it.</p>
+        </div>
+        {domain && (
+          <Button variant="ghost" onClick={() => run({ fresh: true })} disabled={loading} aria-label="Re-check">
+            <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
+          </Button>
+        )}
+      </div>
+
+      <div className="grid gap-4 p-4">
+        {!domain && <Notice tone="warn">No company domain on file, so there is nothing to check.</Notice>}
         {error && <Notice tone="bad">{error}</Notice>}
+
+        {best && d && (
+          <div className="rounded-lg border border-line bg-panel p-3">
+            <div className="text-[11px] uppercase tracking-wide text-faint">Best guess</div>
+            <div className="mt-1 break-all font-mono text-[15px]">{best.address}</div>
+            <div className="mt-2 flex items-center gap-2">
+              <Chip tone={STATUS[best.status].tone}>{STATUS[best.status].label}</Chip>
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
+                <div className="h-full bg-accent" style={{ width: `${best.confidence}%` }} />
+              </div>
+              <span className="font-mono text-xs text-muted">{best.confidence}</span>
+            </div>
+          </div>
+        )}
+
         {d && (
-          <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-1 text-[13px]">
-            <dt className="text-muted">Domain</dt>
-            <dd className="font-mono">
-              {d.domain} {!result.domainVerified && <Chip tone="warn">domain not confirmed</Chip>}
-            </dd>
-            <dt className="text-muted">DNS</dt>
-            <dd className="font-mono">
-              {LOOKUP_TEXT[d.lookup]} <span className="text-faint">via {d.resolver === "doh" ? "DNS-over-HTTPS" : "system DNS"}</span>
-            </dd>
-            {d.mxHosts.length > 0 && (
-              <>
-                <dt className="text-muted">MX</dt>
-                <dd className="truncate font-mono text-xs leading-5">{d.mxHosts.slice(0, 2).join(", ")}</dd>
-              </>
-            )}
-            {d.providerLabel && (
-              <>
-                <dt className="text-muted">Provider</dt>
-                <dd>
-                  {d.providerLabel} <span className="text-xs text-muted">· catch-all risk {d.catchAllRisk}</span>
-                </dd>
-              </>
-            )}
-            <dt className="text-muted">Checked</dt>
-            <dd className="font-mono text-xs leading-5">{new Date(d.checkedAt).toLocaleString("en-IN")}</dd>
-          </dl>
+          <ol>
+            <Step
+              state="done"
+              icon={<AtSign size={12} />}
+              title="Name patterns"
+              detail={result.evidencePattern ? `Pinned to ${result.evidencePattern} by a real address you gave.` : `${result.candidates.length} guesses, ranked by how common each pattern is.`}
+            />
+            <Step
+              state={mailOk ? "done" : d.lookup === "a_only" ? "warn" : "fail"}
+              icon={<Globe size={12} />}
+              title={`${d.domain}${result.domainVerified ? "" : " (unconfirmed)"}`}
+              detail={<>{LOOKUP_TEXT[d.lookup]} · via {d.resolver === "doh" ? "DNS-over-HTTPS" : "system DNS"}</>}
+            />
+            <Step
+              state={!d.provider ? "locked" : d.catchAllRisk === "high" ? "warn" : "done"}
+              icon={<Server size={12} />}
+              title={d.providerLabel ?? "Mail provider"}
+              detail={d.provider ? <>Catch-all risk {d.catchAllRisk} · <span className="font-mono">{d.mxHosts[0]}</span></> : "Unknown without MX records."}
+            />
+            <Step
+              state="locked"
+              icon={<Lock size={12} />}
+              title="Mailbox check"
+              detail="Needs outbound port 25, which this host blocks. Runs from the SMTP probe script on a small server."
+              last
+            />
+          </ol>
         )}
 
         {result?.warnings.map((w) => (
-          <Notice key={w} tone="warn">
-            {w}
-          </Notice>
+          <Notice key={w} tone="warn">{w}</Notice>
         ))}
 
-        {result && result.candidates.length > 0 && (
-          <table className="w-full text-left text-[13px]">
-            <thead className="text-xs text-muted">
-              <tr>
-                <th className="py-1 font-normal">Address</th>
-                <th className="py-1 font-normal">Pattern</th>
-                <th className="py-1 text-right font-normal">Conf.</th>
-                <th className="py-1 pl-3 font-normal">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {result.candidates.slice(0, 6).map((c) => (
-                <tr key={c.address}>
-                  <td className="break-all py-1.5 pr-2 font-mono text-xs">{c.address}</td>
-                  <td className="py-1.5 font-mono text-xs text-muted">{c.pattern}</td>
-                  <td className="py-1.5 text-right font-mono text-xs tabular-nums">{c.confidence}</td>
-                  <td className="py-1.5 pl-3">
-                    <Chip tone={STATUS[c.status].tone}>{STATUS[c.status].label}</Chip>
-                  </td>
-                </tr>
+        {result && result.candidates.length > 1 && (
+          <div>
+            <div className="mb-1.5 text-xs font-medium text-muted">Other guesses</div>
+            <ul className="divide-y divide-line rounded-md border border-line">
+              {result.candidates.slice(1, 6).map((c) => (
+                <li key={c.address} className="flex items-center gap-2 px-2.5 py-1.5">
+                  <span className="min-w-0 flex-1 truncate font-mono text-xs" title={c.address}>{c.address}</span>
+                  <span className="font-mono text-[11px] text-faint">{c.pattern}</span>
+                  <span className="w-6 text-right font-mono text-xs tabular-nums text-muted">{c.confidence}</span>
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          </div>
         )}
 
         {domain && (
           <details className="text-[13px]">
             <summary className="cursor-pointer text-muted hover:text-ink">Know a real address at this company?</summary>
             <p className="mt-2 text-xs text-muted">
-              One public address (from a blog post, GitHub commit or press release) tells you the pattern the company uses. It is used for
-              this check only and is not saved.
+              One public address (a blog post, GitHub commit or press release) shows the pattern the company uses. It&apos;s used for this check only and not saved.
             </p>
-            <div className="mt-2 flex gap-2">
-              <Input
-                className="w-36"
-                placeholder="Their name"
-                value={evidence.name}
-                onChange={(e) => setEvidence({ ...evidence, name: e.target.value })}
-              />
-              <Input
-                className="flex-1"
-                placeholder={`name@${domain}`}
-                value={evidence.email}
-                onChange={(e) => setEvidence({ ...evidence, email: e.target.value })}
-              />
-              <Button onClick={() => run({ withEvidence: true })} disabled={loading || !evidence.email || !evidence.name}>
-                Apply
-              </Button>
+            <div className="mt-2 grid gap-2">
+              <Input placeholder="Their name" value={evidence.name} onChange={(e) => setEvidence({ ...evidence, name: e.target.value })} />
+              <div className="flex gap-2">
+                <Input className="min-w-0 flex-1" placeholder={`name@${domain}`} value={evidence.email} onChange={(e) => setEvidence({ ...evidence, email: e.target.value })} />
+                <Button onClick={() => run({ withEvidence: true })} disabled={loading || !evidence.email || !evidence.name}>Apply</Button>
+              </div>
             </div>
           </details>
         )}
 
-        <p className="text-xs leading-relaxed text-muted">
-          A mailbox-level check (SMTP RCPT) needs outbound port 25, which this host blocks. It runs from the local script described in the
-          README.
-        </p>
+        {d && <p className="font-mono text-[11px] text-faint">Checked {new Date(d.checkedAt).toLocaleString("en-IN")}</p>}
       </div>
-    </Card>
+    </section>
   );
 }

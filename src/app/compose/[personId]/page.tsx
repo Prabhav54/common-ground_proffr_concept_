@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ButtonLink, Notice, PageHeader } from "@/components/ui";
+import { ButtonLink, Crumbs, Monogram, Notice, TopBar } from "@/components/ui";
 import { getSessionId } from "@/lib/session";
 import { getProfile } from "@/modules/profile";
 import { getPersonWithCompany } from "@/modules/directory";
@@ -25,13 +24,21 @@ export default async function ComposePage({ params }: PageProps<"/compose/[perso
   if (!found) notFound();
   const { person, company } = found;
 
+  const bar = (
+    <TopBar>
+      <Crumbs items={[{ label: "People", href: "/discover" }, { label: person.name, href: `/people/${person.id}` }, { label: "Draft" }]} />
+    </TopBar>
+  );
+
   if (!profile) {
     return (
       <>
-        <PageHeader title={`Email to ${person.name}`} />
-        <Notice tone="warn">
-          Add your background first; the draft is built only from your facts. <ButtonLink href="/onboarding" className="ml-2">Add background</ButtonLink>
-        </Notice>
+        {bar}
+        <div className="p-8">
+          <Notice tone="warn">
+            Add your background first. The draft is built only from your facts. <ButtonLink href="/onboarding" className="ml-2">Add background</ButtonLink>
+          </Notice>
+        </div>
       </>
     );
   }
@@ -66,22 +73,26 @@ export default async function ComposePage({ params }: PageProps<"/compose/[perso
 
   return (
     <>
-      <div className="mb-1 text-xs text-muted">
-        <Link href="/discover" className="hover:text-accent">People</Link> /{" "}
-        <Link href={`/people/${person.id}`} className="hover:text-accent">{person.name}</Link> / Draft
+      {bar}
+      <div className="px-8 pb-10 pt-6">
+        <div className="mb-5 flex items-center gap-3">
+          <Monogram name={company.name} size={40} rounded="rounded-lg" />
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight">Email to {person.name}</h1>
+            <p className="text-[13px] text-muted">
+              {person.role} at {company.name}. Edit freely: the strip under the body flags any name or number your facts don&apos;t back.
+            </p>
+          </div>
+        </div>
+        <Composer
+          personId={person.id}
+          personName={person.name}
+          companyName={company.name}
+          testEmail={profile.testEmail}
+          allowedExtra={allowedExtra}
+          initial={initial}
+        />
       </div>
-      <PageHeader
-        title={`Email to ${person.name}`}
-        description={`${person.role} at ${company.name}. Edit freely; the check under the body flags any name or number your facts don't support.`}
-      />
-      <Composer
-        personId={person.id}
-        personName={person.name}
-        companyName={company.name}
-        testEmail={profile.testEmail}
-        allowedExtra={allowedExtra}
-        initial={initial}
-      />
     </>
   );
 }

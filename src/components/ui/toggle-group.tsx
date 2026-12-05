@@ -20,8 +20,8 @@ export function ToggleGroup({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(on ? value.filter((v) => v !== opt) : [...value, opt])}
-            className={`rounded-md border px-2 py-1 text-xs ${
-              on ? "border-accent bg-accent-soft text-accent" : "border-line-strong bg-card text-ink hover:bg-page"
+            className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
+              on ? "border-accent bg-accent-soft text-accent" : "border-line-strong bg-panel text-muted hover:border-faint hover:text-ink"
             }`}
           >
             {opt}

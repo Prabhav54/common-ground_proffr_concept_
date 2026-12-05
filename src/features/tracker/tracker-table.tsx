@@ -3,23 +3,24 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Card, Chip, Empty, Input, Select } from "@/components/ui";
+import { CalendarClock, ExternalLink, Inbox, PenLine, Trash2 } from "lucide-react";
+import { Chip, Empty, Monogram, Select, type Tone } from "@/components/ui";
 import type { OutreachListItem } from "@/modules/outreach/tracker";
 import { OUTREACH_STATUSES, STATUS_LABELS, type OutreachStatus } from "@/types/outreach";
 
-const TONE: Record<OutreachStatus, "neutral" | "accent" | "warn" | "good"> = {
-  draft: "neutral",
-  test_sent: "accent",
-  replied: "good",
-  follow_up_due: "warn",
-  archived: "neutral",
+const STYLE: Record<OutreachStatus, { tone: Tone; bar: string }> = {
+  draft: { tone: "neutral", bar: "bg-muted" },
+  test_sent: { tone: "accent", bar: "bg-accent" },
+  follow_up_due: { tone: "warn", bar: "bg-warn" },
+  replied: { tone: "good", bar: "bg-good" },
+  archived: { tone: "neutral", bar: "bg-faint" },
 };
 
 /** Statuses a person can set by hand; "follow-up due" is derived from the date. */
 const SETTABLE = OUTREACH_STATUSES.filter((s) => s !== "follow_up_due");
 
 function fmt(iso: string | null) {
-  if (!iso) return "—";
+  if (!iso) return "not yet";
   return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
 }
 
@@ -40,96 +41,121 @@ export function TrackerTable({ items }: { items: OutreachListItem[] }) {
     router.refresh();
   }
 
-  const counts = Object.fromEntries(OUTREACH_STATUSES.map((s) => [s, items.filter((i) => i.status === s).length]));
-  const shown = filter ? items.filter((i) => i.status === filter) : items;
-
   if (items.length === 0) {
     return (
-      <Card>
-        <Empty title="Nothing here yet">
-          Draft an email from <Link href="/discover" className="text-accent underline">People</Link>; it shows up here once saved or test-sent.
+      <div className="rounded-lg border border-dashed border-line-strong bg-card">
+        <Empty title="Nothing here yet" icon={<Inbox size={28} />}>
+          Draft an email from <Link href="/discover" className="text-accent underline">People</Link>. It shows up here once saved or test-sent.
         </Empty>
-      </Card>
+      </div>
     );
   }
 
+  const counts = Object.fromEntries(OUTREACH_STATUSES.map((s) => [s, items.filter((i) => i.status === s).length])) as Record<OutreachStatus, number>;
+  const shown = filter ? items.filter((i) => i.status === filter) : items;
+
   return (
-    <Card>
-      <div className="flex flex-wrap items-center gap-1 border-b border-line px-3 py-2">
-        <button onClick={() => setFilter("")} className={`rounded-md px-2.5 py-1 text-xs ${filter === "" ? "bg-accent-soft text-accent" : "hover:bg-page"}`}>
-          All <span className="font-mono">{items.length}</span>
-        </button>
-        {OUTREACH_STATUSES.map((s) => (
-          <button key={s} onClick={() => setFilter(s)} className={`rounded-md px-2.5 py-1 text-xs ${filter === s ? "bg-accent-soft text-accent" : "hover:bg-page"}`}>
-            {STATUS_LABELS[s]} <span className="font-mono">{counts[s]}</span>
-          </button>
-        ))}
-        {error && <span className="ml-auto text-xs text-bad">{error}</span>}
-      </div>
-      <table className="w-full text-left">
-        <thead className="border-b border-line text-xs text-muted">
-          <tr>
-            <th className="px-3 py-2 font-normal">Person</th>
-            <th className="py-2 font-normal">Subject</th>
-            <th className="py-2 font-normal">Status</th>
-            <th className="py-2 font-normal">Test sent</th>
-            <th className="py-2 font-normal">Follow up</th>
-            <th className="py-2 font-normal">Notes</th>
-            <th className="py-2 pr-3" />
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line">
-          {shown.map((i) => (
-            <tr key={i.id} className="align-top">
-              <td className="px-3 py-2.5">
-                <Link href={`/people/${i.personId}`} className="font-medium hover:text-accent">{i.personName}</Link>
-                <div className="text-xs text-muted">{i.companyName}</div>
-              </td>
-              <td className="max-w-64 py-2.5 pr-3">
-                <Link href={`/compose/${i.personId}`} className="line-clamp-2 hover:text-accent">{i.subject}</Link>
-                {i.previewUrl && (
-                  <a href={i.previewUrl} target="_blank" rel="noreferrer" className="text-xs text-muted underline">test preview</a>
-                )}
-              </td>
-              <td className="py-2.5 pr-3">
-                <div className="flex flex-col items-start gap-1">
-                  <Chip tone={TONE[i.status]}>{STATUS_LABELS[i.status]}</Chip>
-                  <Select
-                    aria-label="Change status"
-                    className="py-0.5 text-xs"
-                    value=""
-                    onChange={(e) => e.target.value && patch(i.id, { status: e.target.value })}
-                  >
-                    <option value="">Mark as…</option>
-                    {SETTABLE.filter((s) => s !== i.status).map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
-                  </Select>
-                </div>
-              </td>
-              <td className="py-2.5 pr-3 font-mono text-xs">{fmt(i.sentAt)}</td>
-              <td className="py-2.5 pr-3">
-                <input
-                  type="date"
-                  defaultValue={i.followUpOn ?? ""}
-                  onBlur={(e) => e.target.value !== (i.followUpOn ?? "") && patch(i.id, { followUpOn: e.target.value || null })}
-                  className="rounded-md border border-line bg-card px-1.5 py-0.5 font-mono text-xs"
-                  aria-label="Follow-up date"
-                />
-              </td>
-              <td className="py-2.5 pr-3">
-                <Input
-                  defaultValue={i.notes}
-                  placeholder="Add a note"
-                  className="w-48 py-1 text-xs"
-                  onBlur={(e) => e.target.value !== i.notes && patch(i.id, { notes: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5 pr-3 text-right">
-                <button onClick={() => remove(i.id)} className="text-xs text-faint hover:text-bad">Delete</button>
-              </td>
-            </tr>
+    <div className="grid gap-4">
+      {/* Pipeline: one segment per status, sized by count. Click to filter. */}
+      <section className="rounded-lg border border-line bg-card p-4">
+        <div className="flex h-2.5 overflow-hidden rounded-full bg-line">
+          {OUTREACH_STATUSES.filter((s) => counts[s]).map((s) => (
+            <div key={s} className={STYLE[s].bar} style={{ width: `${(counts[s] / items.length) * 100}%` }} title={`${STATUS_LABELS[s]}: ${counts[s]}`} />
           ))}
-        </tbody>
-      </table>
-    </Card>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <button
+            onClick={() => setFilter("")}
+            className={`rounded-md border px-3 py-2 text-left transition-colors ${filter === "" ? "border-line-strong bg-raised" : "border-transparent hover:bg-panel"}`}
+          >
+            <div className="text-2xl font-semibold tabular-nums">{items.length}</div>
+            <div className="text-xs text-muted">All</div>
+          </button>
+          {OUTREACH_STATUSES.map((s) => (
+            <button
+              key={s}
+              onClick={() => setFilter(s)}
+              className={`rounded-md border px-3 py-2 text-left transition-colors ${filter === s ? "border-line-strong bg-raised" : "border-transparent hover:bg-panel"}`}
+            >
+              <div className={`text-2xl font-semibold tabular-nums ${counts[s] ? "" : "text-faint"}`}>{counts[s]}</div>
+              <div className="flex items-center gap-1.5 text-xs text-muted">
+                <span className={`h-1.5 w-1.5 rounded-full ${STYLE[s].bar}`} />
+                {STATUS_LABELS[s]}
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {error && <div className="text-xs text-bad">{error}</div>}
+
+      <section className="overflow-hidden rounded-lg border border-line bg-card">
+        {shown.length === 0 && <Empty title={`Nothing marked ${filter ? STATUS_LABELS[filter].toLowerCase() : ""}`} />}
+        <ul className="divide-y divide-line">
+          {shown.map((i) => (
+            <li key={i.id} className="grid gap-3 px-4 py-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_auto]">
+              <div className="flex min-w-0 items-start gap-3">
+                <Monogram name={i.companyName} size={36} />
+                <div className="min-w-0">
+                  <Link href={`/people/${i.personId}`} className="block truncate font-medium hover:text-accent">{i.personName}</Link>
+                  <div className="truncate text-xs text-muted">{i.companyName}</div>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <Chip tone={STYLE[i.status].tone}>{STATUS_LABELS[i.status]}</Chip>
+                    <Select
+                      aria-label="Change status"
+                      className="py-0.5 text-xs"
+                      value=""
+                      onChange={(e) => e.target.value && patch(i.id, { status: e.target.value })}
+                    >
+                      <option value="">Mark as…</option>
+                      {SETTABLE.filter((s) => s !== i.status).map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
+                    </Select>
+                  </div>
+                </div>
+              </div>
+
+              <div className="min-w-0">
+                <Link href={`/compose/${i.personId}`} className="group flex items-start gap-1.5 hover:text-accent">
+                  <PenLine size={13} className="mt-1 shrink-0 text-faint group-hover:text-accent" />
+                  <span className="line-clamp-2 text-[13px]">{i.subject}</span>
+                </Link>
+                <input
+                  defaultValue={i.notes}
+                  placeholder="Add a note…"
+                  className="mt-2 w-full rounded-md border border-transparent bg-transparent px-1.5 py-1 text-xs text-muted placeholder:text-faint hover:border-line focus:border-accent focus:text-ink focus:outline-none"
+                  onBlur={(e) => e.target.value !== i.notes && patch(i.id, { notes: e.target.value })}
+                  aria-label="Notes"
+                />
+              </div>
+
+              <div className="flex items-start gap-4 text-xs">
+                <div>
+                  <div className="text-faint">Test sent</div>
+                  <div className="mt-0.5 font-mono">{fmt(i.sentAt)}</div>
+                  {i.previewUrl && (
+                    <a href={i.previewUrl} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-0.5 text-muted underline hover:text-accent">
+                      preview <ExternalLink size={10} />
+                    </a>
+                  )}
+                </div>
+                <label>
+                  <div className="flex items-center gap-1 text-faint"><CalendarClock size={11} /> Follow up</div>
+                  <input
+                    type="date"
+                    defaultValue={i.followUpOn ?? ""}
+                    onBlur={(e) => e.target.value !== (i.followUpOn ?? "") && patch(i.id, { followUpOn: e.target.value || null })}
+                    className={`mt-0.5 rounded-md border bg-panel px-1.5 py-0.5 font-mono text-xs ${i.status === "follow_up_due" ? "border-warn/50 text-warn" : "border-line-strong"}`}
+                    aria-label="Follow-up date"
+                  />
+                </label>
+                <button onClick={() => remove(i.id)} className="mt-1 text-faint hover:text-bad" aria-label="Delete">
+                  <Trash2 size={14} />
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, Card, CardHeader, Field, Input, Notice, Textarea } from "@/components/ui";
+import { FileText, UploadCloud } from "lucide-react";
+import { Button, Field, Input, Notice, Textarea } from "@/components/ui";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { RowsEditor } from "@/components/ui/rows-editor";
 import { CITY_OPTIONS, ROLE_OPTIONS, SECTORS, STAGE_BUCKETS } from "@/lib/options";
@@ -24,6 +25,26 @@ function answersFrom(f: ProfileFacts | null): OnboardingAnswers {
     hometown: f?.hometown ?? "",
     interests: [],
   };
+}
+
+/** A numbered step: the number is the progress indicator, filled once the step is done. */
+function Step({ n, done, title, meta, id, children, footer }: { n: number; done?: boolean; title: string; meta: string; id?: string; children: React.ReactNode; footer?: React.ReactNode }) {
+  return (
+    <section id={id} className="grid scroll-mt-16 grid-cols-[40px_minmax(0,1fr)] gap-4">
+      <div className="flex flex-col items-center">
+        <span className={`flex h-8 w-8 items-center justify-center rounded-full border font-mono text-[13px] ${done ? "border-accent bg-accent text-accent-ink" : "border-accent/50 text-accent"}`}>{n}</span>
+        <span className="mt-2 w-px flex-1 bg-line-strong" />
+      </div>
+      <div className="mb-6 rounded-lg border border-line bg-card">
+        <div className="border-b border-line px-4 py-3">
+          <h2 className="text-[15px] font-semibold">{title}</h2>
+          <p className="text-xs text-muted">{meta}</p>
+        </div>
+        {children}
+        {footer && <div className="flex items-center justify-end gap-3 border-t border-line px-4 py-2.5">{footer}</div>}
+      </div>
+    </section>
+  );
 }
 
 const splitList = (s: string) => s.split(/\n|,/).map((x) => x.trim()).filter(Boolean);
@@ -89,26 +110,35 @@ export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail 
   }
 
   return (
-    <div className="grid max-w-5xl gap-4">
-      <Card>
-        <CardHeader title="Resume" meta="PDF up to 5 MB, or paste the text. The file is read once and not stored." />
-        <div className="grid gap-4 p-4 md:grid-cols-2">
-          <Field label="Upload PDF" hint={file ? `${file.name} · ${(file.size / 1024).toFixed(0)} KB` : undefined}>
-            <input
-              type="file"
-              accept="application/pdf"
-              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="text-[13px] file:mr-3 file:rounded-md file:border file:border-line-strong file:bg-card file:px-3 file:py-1.5 file:text-[13px] file:font-medium hover:file:bg-page"
-            />
-          </Field>
+    <div className="max-w-5xl">
+      <Step n={1} done={!!file || !!facts} title="Your resume" meta="PDF up to 5 MB, or paste the text. The file is read once and never stored.">
+        <div className="grid gap-4 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <label className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-6 text-center transition-colors ${file ? "border-accent/50 bg-accent-soft" : "border-line-strong bg-panel hover:border-faint"}`}>
+            {file ? <FileText size={24} className="text-accent" /> : <UploadCloud size={24} className="text-faint" />}
+            <span className="text-[13px] font-medium">{file ? file.name : "Choose a PDF"}</span>
+            <span className="text-xs text-muted">{file ? `${(file.size / 1024).toFixed(0)} KB · click to swap` : "or drop it here"}</span>
+            <input type="file" accept="application/pdf" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          </label>
           <Field label="Or paste resume text">
-            <Textarea rows={3} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="Education, experience, projects…" />
+            <Textarea rows={5} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="Education, experience, projects…" />
           </Field>
         </div>
-      </Card>
+      </Step>
 
-      <Card>
-        <CardHeader title="What you're looking for" meta="Used for ranking. Leave anything blank that doesn't matter to you." />
+      <Step
+        n={2}
+        done={!!facts}
+        title="What you're looking for"
+        meta="Used for ranking. Skip anything that doesn't matter to you."
+        footer={
+          <>
+            {facts && <span className="text-xs text-muted">Re-extracting replaces the facts in step 3.</span>}
+            <Button variant="primary" onClick={extract} disabled={busy !== null || (!file && pasted.trim().length < 40)}>
+              {busy === "extract" ? "Reading…" : facts ? "Re-extract facts" : "Extract facts"}
+            </Button>
+          </>
+        }
+      >
         <div className="grid gap-4 p-4">
           <Field label="Roles">
             <ToggleGroup options={ROLE_OPTIONS} value={answers.targetRoles} onChange={(v) => setAnswer("targetRoles", v)} />
@@ -132,20 +162,13 @@ export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail 
             </label>
           </div>
         </div>
-        <div className="flex items-center justify-end gap-3 border-t border-line px-4 py-2.5">
-          {facts && <span className="text-xs text-muted">Re-extracting replaces the facts below.</span>}
-          <Button variant="primary" onClick={extract} disabled={busy !== null || (!file && pasted.trim().length < 40)}>
-            {busy === "extract" ? "Reading…" : facts ? "Re-extract facts" : "Extract facts"}
-          </Button>
-        </div>
-      </Card>
+      </Step>
 
-      {error && <Notice tone="bad">{error}</Notice>}
+      {error && <div className="mb-6 ml-14"><Notice tone="bad">{error}</Notice></div>}
 
       {facts && (
         <>
-          <Card>
-            <CardHeader title="Extracted facts" meta="Check these. Emails only use what is here, so fix anything wrong." />
+          <Step n={3} done title="Check what was read" meta="Emails only use what's here, so fix anything wrong.">
             <div className="grid gap-5 p-4">
               <div className="grid gap-4 md:grid-cols-2">
                 <Field label="Name">
@@ -203,10 +226,9 @@ export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail 
                 </Field>
               </div>
             </div>
-          </Card>
+          </Step>
 
-          <Card>
-            <CardHeader title="Test inbox" meta="Every test send goes here and nowhere else. Startup domains are refused." />
+          <Step id="test-inbox" n={4} done={!!testEmail.trim()} title="Your test inbox" meta="Every test send goes here and nowhere else. Startup domains are refused.">
             <div className="flex items-end gap-3 p-4">
               <div className="w-80">
                 <Field label="Your email">
@@ -219,7 +241,7 @@ export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail 
                 </Button>
               </div>
             </div>
-          </Card>
+          </Step>
         </>
       )}
     </div>

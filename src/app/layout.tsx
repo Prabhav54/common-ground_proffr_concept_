@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen">
         <div className="flex min-h-screen">
           <Sidebar />
-          <main className="min-w-0 flex-1 px-8 py-6">{children}</main>
+          <main className="min-w-0 flex-1">{children}</main>
         </div>
       </body>
     </html>

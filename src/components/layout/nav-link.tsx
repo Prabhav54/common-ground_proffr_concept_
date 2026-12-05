@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NavLink({ href, step, children }: { href: string; step: string; children: React.ReactNode }) {
+export function NavLink({ href, icon, count, children }: { href: string; icon: React.ReactNode; count?: number; children: React.ReactNode }) {
   const pathname = usePathname();
   const active =
     pathname === href ||
@@ -12,12 +12,13 @@ export function NavLink({ href, step, children }: { href: string; step: string; 
   return (
     <Link
       href={href}
-      className={`flex items-center gap-2.5 rounded-md px-3 py-1.5 ${
-        active ? "bg-accent-soft font-medium text-accent" : "text-ink hover:bg-page"
+      className={`flex items-center gap-2.5 rounded-md px-3 py-1.5 text-[13px] transition-colors ${
+        active ? "bg-raised font-medium text-ink" : "text-muted hover:bg-card hover:text-ink"
       }`}
     >
-      <span className={`w-3 font-mono text-xs ${active ? "text-accent" : "text-faint"}`}>{step}</span>
-      {children}
+      <span className={active ? "text-accent" : "text-faint"}>{icon}</span>
+      <span className="flex-1">{children}</span>
+      {count !== undefined && <span className="font-mono text-[11px] text-faint">{count}</span>}
     </Link>
   );
 }
