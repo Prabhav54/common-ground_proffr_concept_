@@ -40,6 +40,10 @@ npm run verify:sample    # DNS-check every researched founder -> data/email-veri
 npx tsx scripts/smtp-probe.ts name@domain.com   # mailbox probe; needs outbound port 25 (VPS only)
 ```
 
+## Deploying
+
+On Vercel, add the Turso integration (it sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`). The `vercel-build` script runs migrations and the seed before `next build`; the seed is an upsert, so running it on every deploy is safe.
+
 ## How it's built
 
 Next.js (App Router) with TypeScript, Tailwind, Drizzle ORM and libSQL. It uses SQLite locally and Turso when deployed. There are no paid APIs and no hosted LLM.

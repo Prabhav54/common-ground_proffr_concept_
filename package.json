@@ -14,7 +14,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "data:build": "tsx scripts/build-startups.ts",
     "verify:sample": "tsx scripts/verify-sample.ts",
-    "setup": "npm run db:migrate && npm run db:seed"
+    "setup": "npm run db:migrate && npm run db:seed",
+    "vercel-build": "npm run db:migrate && npm run db:seed && next build"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
