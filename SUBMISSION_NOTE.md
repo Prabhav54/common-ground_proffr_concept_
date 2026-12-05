@@ -1,6 +1,6 @@
 # Submission note
 
-**Links:** app `[ME: Vercel URL]` · code `[ME: GitHub URL]` · methodology `[ME: Google Doc URL]`
+**Links:** app https://founder-outreach-one.vercel.app · code https://github.com/Prabhav54/founder-outreach · methodology `[ME: Google Doc URL]`
 
 **Database.** 153 Indian startups that raised mostly between April and October 2026, taken from three target lists I made for my own job search. For 49 of them I researched the founders by hand: 96 people, with education, prior companies and notable facts, and every fact linked to a public source. Domains were confirmed with DNS. Nothing was scraped from sites that forbid it; LinkedIn was not used.
 

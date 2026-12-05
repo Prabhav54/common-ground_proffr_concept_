@@ -4,7 +4,8 @@ A small tool for finding Indian startup founders you have a real connection with
 
 You add your resume and say what you want. The app ranks founders by actual overlap with you, and every score comes with the evidence behind it. You can open a founder's profile, look at how their email address would be found, then write, edit and test-send a draft. **Test sends go only to your own inbox.** No founder is ever emailed from this app.
 
-- Live: `[ME: add Vercel URL]`
+- Live: https://founder-outreach-one.vercel.app
+- Code: https://github.com/Prabhav54/founder-outreach
 - Methodology doc: `[ME: add public Google Doc link]`
 
 ## What's in it
