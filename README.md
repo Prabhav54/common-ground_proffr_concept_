@@ -1,8 +1,8 @@
 # Common Ground
 
-A small tool for finding Indian startup founders you have a real connection with, and writing them a short, specific cold email. Built for the Proofr take-home.
+Find Indian startup founders you have a real connection with, and write them a short, specific cold email.
 
-You add your resume and say what you want. The app ranks founders by actual overlap with you, and every score comes with the evidence behind it. You can open a founder's profile, look at how their email address would be found, then write, edit and test-send a draft. **Test sends go only to your own inbox.** No founder is ever emailed from this app.
+You add your resume and say what you want. The app ranks founders of recently funded startups by actual overlap with you, with the evidence behind every score. You open a founder, write or edit a draft, and send it from your own Gmail after confirming the address. Drafts only say what your profile backs up: a checker flags any name, number or offered piece of work that isn't in your profile, and an open role is named only when the company actually lists it.
 
 - Live: https://founder-outreach-one.vercel.app
 - Code: https://github.com/Prabhav54/founder-outreach
@@ -12,15 +12,14 @@ You add your resume and say what you want. The app ranks founders by actual over
 
 | Screen | What it does |
 | --- | --- |
-| Landing (`/`) | What the tool does, a live example ranked from the real database for a made-up student, the database and email method in numbers, and an FAQ. |
-| Your background | Upload a PDF (or paste text) and answer five questions. A rule-based parser pulls out education, experience, projects and skills, and you can edit every fact before saving. |
+| Landing (`/`) | What the tool does, a live example ranked from the real database for a sample profile, and an FAQ. |
+| Your background | Upload a PDF (or paste text), pick roles (or type your own), sectors, stages and cities. A rule-based parser pulls out education, experience, projects and skills, and every fact is editable. Connect Gmail to send. Every other screen redirects here until a profile exists. |
 | People | Every founder ranked against you. The score is the sum of the reasons shown, for example a shared school (+25), a shared employer (+20), work in their sector (+15) or an open role that fits (+10), shown as a five-bar fit meter. Tabs for shared ties and "Hiring now". Tick founders (or "Select top 10") and draft all their emails at once. |
-| Review queue | The drafts from a batch, one after another: edit in place, send a test to yourself, skip or discard, with the founder's background and open roles beside the email. Keyboard: J/K, S, Ctrl+Enter. |
-| Profile | The founder's background and the company's last round, with source links, open roles from the careers page, plus the email finder: DNS/MX status, mail provider, catch-all risk and scored address guesses. |
-| Draft | A grounded draft in one of three tones, written only from listed facts. A live check flags any name or number in your edits that the facts don't support. Send a test to yourself. |
-| Outreach | Drafts and test sends, status, follow-up date (five days after sending by default) and notes. |
-| Startups | 250 companies, with founders researched for 226 of them (428 people). Search, sector and stage filters, sort by newest round. |
-| How emails are found | The email-finding method step by step, results on the real sample, and the cost per 1,000 founders. |
+| Review queue | The drafts from a batch, one after another: edit the address and the email in place, send a test to yourself or send for real, skip or discard. Keyboard: J/K, S. |
+| Profile | The founder's background, the company's last round, open roles from the careers page, and the email finder: DNS/MX status, mail provider, catch-all risk and ranked address guesses. |
+| Draft | A draft in one of three tones, written only from your facts. Send a test to yourself, or send to the founder from your Gmail after a confirmation. |
+| Outreach | Every real send with recipient, date, a link to the Gmail thread, a follow-up date five days out, status and notes. |
+| Startups | Every startup with founders on file and a 2026 round. Search, sector chips, stage filter, "Hiring now", sorting and pagination. |
 
 ## Running it locally
 
@@ -30,7 +29,7 @@ npm run setup        # migrate + seed a local SQLite file (local.db)
 npm run dev          # http://localhost:3000
 ```
 
-No keys are needed. Without SMTP settings, test sends go to an [Ethereal](https://ethereal.email) inbox, which captures mail without delivering it, and the app shows a preview link. To get the test email in your real inbox, copy `.env.example` to `.env.local` and fill in the `SMTP_*` values (a Gmail app password works).
+Everything except sending works with no keys. To sign in and send, create a Google OAuth client (Web application, Gmail API enabled, redirect URI `http://localhost:3000/api/auth/callback/google`), then copy `.env.example` to `.env.local` and set `AUTH_SECRET`, `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`. The app asks only for `gmail.send`: it can send as you, never read your mail.
 
 Optional: run [Ollama](https://ollama.com) locally (`ollama pull qwen2.5:7b-instruct`) and set `OLLAMA_BASE_URL`. The app will then ask the local model to rewrite the template draft. A rewrite is kept only if it passes the grounding check and stays under the word limit; otherwise the template is used and the reason is shown.
 
@@ -47,11 +46,11 @@ npx tsx scripts/smtp-probe.ts name@domain.com   # mailbox probe; needs outbound 
 
 ## Deploying
 
-On Vercel, add the Turso integration (it sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`). The `vercel-build` script runs migrations and the seed before `next build`; the seed is an upsert, so running it on every deploy is safe.
+On Vercel, add the Turso integration (it sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`) and the three `AUTH_*` variables, and add the production callback URL to the OAuth client. The `vercel-build` script runs migrations and the seed before `next build`; the seed is an upsert, so running it on every deploy is safe.
 
 ## How it's built
 
-Next.js (App Router) with TypeScript, Tailwind, Drizzle ORM and libSQL. It uses SQLite locally and Turso when deployed. There are no paid APIs and no hosted LLM.
+Next.js (App Router) with TypeScript, Tailwind, Drizzle ORM and libSQL. It uses SQLite locally and Turso when deployed. Google sign-in and Gmail sending are implemented directly against Google's OAuth 2.0 (PKCE) and Gmail REST endpoints with Web Crypto, so there is no auth or mail library; refresh tokens are encrypted (AES-GCM) before they are stored. There are no paid APIs and no hosted LLM.
 
 ```
 src/
@@ -60,7 +59,9 @@ src/
     matching/         TF-IDF + weighted overlaps -> score with reasons
     email-verifier/   name patterns, MX lookup (system DNS, DoH fallback), provider + risk, SMTP probe
     email-generator/  grounded template, optional Ollama rewrite, grounding check
-    outreach/         send guard, mailer (SMTP or Ethereal), tracker
+    outreach/         send guard, tracker
+    accounts/         Google users, encrypted tokens, moving pre-sign-in data to the account
+    gmail/            RFC 2822 message building and sending through the Gmail API
     directory/        reads companies/people, ranks them, caches DNS checks
     hiring/           open roles from data/hiring.json, matched to the roles you want
     queue/            batch drafting and the review queue
@@ -68,25 +69,23 @@ src/
   features/           client components per screen
   components/         layout and small UI primitives
 data/
-  source/             raw rows from my three target lists
+  source/             raw company rows
   research/           founder research batches, every fact with a source URL
   startups.json       merged, validated dataset that gets seeded
 scripts/              migrate, seed, build dataset, verify sample, careers pages, smtp probe
 ```
 
-The send guard (`src/modules/outreach/guard.ts`) is the one piece that must not fail. A test send is refused unless the recipient is the test address saved in your profile, isn't on any startup domain in the database (subdomains included), and isn't one of the generated founder guesses. It has its own tests.
+The send guard (`src/modules/outreach/guard.ts`) runs before every send: nothing goes out without a connected Gmail; a test always goes to your own address, whatever was typed; a real send needs a well-formed address and an explicit confirmation. Data cleaning lives in `src/modules/directory/clean.ts`: only startups with founders on file and a 2026 round are listed, stages map to one enum, amounts are shown in ₹ crore (USD converted at ₹88 per $1), sectors map to nine categories, and descriptions are one clean line.
 
 ## The data
 
-153 companies come from three target lists I built earlier, each row with its round, investors, product and a teardown idea; 8 more come from my outreach dashboard (`data/source/dashboard-additions.json`); 89 more come from October–November 2026 funding roundups (`scripts/data/nov-2026-roundups.mjs`, expanded by `scripts/add-roundups.mjs`). For 226 of them I researched the founders by hand from public pages: company sites, funding news, and incubator and investor pages. Only facts with a source URL were recorded, and anything I couldn't find is left blank. Company domains were checked with DNS-over-HTTPS. Domains that resolve but that I haven't matched to the company's own site are flagged "unconfirmed" in the UI.
+Companies come from Indian funding coverage from April to November 2026, plus company sites, merged and de-duplicated by `scripts/build-startups.ts`. Founders were researched from public pages: company sites, funding announcements, and incubator and investor pages. Anything that couldn't be found is left blank rather than guessed. The build keeps only startups with founders on file and a 2026 round, and every count in the UI is computed from the seeded data.
 
-`data/email-verification-report.json` is the result of running the finder over all 428 founders: 214 of 223 domains have MX records (170 Google Workspace, 26 Microsoft 365, 8 Zoho), one publishes a null MX, and 404 founders get a best guess on a domain that accepts mail. That is a DNS-level result, not a mailbox-level one. The methodology doc explains the difference and what it would cost to close the gap.
+`data/hiring.json` comes from `npm run hiring:fetch`, which reads each company's homepage and careers page (after checking robots.txt) and, where a job board with a public postings API is linked (Lever, Greenhouse, Ashby, Workable), lists the roles from it. Email addresses, LinkedIn pages and form links are not treated as careers pages.
 
-`data/hiring.json` comes from `npm run hiring:fetch`, which reads each researched company's homepage and careers page (after checking robots.txt) and, where a job board with a public postings API is linked (Lever, Greenhouse, Ashby, Workable), lists the roles from it. Of 70 domains: 12 list roles in a readable way (89 roles: 2 from a job-board API, 10 read from the careers page itself), 21 more have a careers page whose roles need JavaScript, 5 disallow crawling in robots.txt, and 31 have no careers link. A board with hundreds of roles is treated as a hiring marketplace, not the company's own openings.
-
-## Limits I know about
+## Limits
 
 - The resume parser is rule-based and tuned to common one-page layouts. It will miss things on unusual layouts, which is why every fact is editable.
-- "MX verified" means the domain accepts mail, not that the mailbox exists. A mailbox check needs port 25, which Vercel and most home connections block.
-- Sessions are anonymous cookies, with no login. Clearing cookies starts fresh.
-- Founder research covers 226 of 250 companies. The rest show as "Founder not researched" rather than guessed.
+- Suggested founder addresses come from the company's likely email format and a DNS check that the domain accepts mail. They are not verified mailboxes.
+- While the Google OAuth app is in testing mode, only accounts added as test users can sign in and send.
+- Replies aren't read automatically (the app has no inbox access); mark a thread as replied in Outreach.
