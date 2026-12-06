@@ -238,7 +238,11 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
                 <a href="/api/auth/google?next=/onboarding%23send" className="press inline-flex items-center gap-2 rounded-md border border-line-strong bg-card px-3 py-1.5 text-[13px] font-medium shadow-card hover:bg-raised">
                   <Mail size={14} /> Continue with Google
                 </a>
-              ) : (
+              ) : null}
+              {!sender && authEnabled && (
+                <span className="text-xs text-muted">Optional. Skip it and each email opens in Gmail, ready to send.</span>
+              )}
+              {!sender && !authEnabled && (
                 <span className="flex items-center gap-2 text-[13px] text-muted">
                   <Check size={15} className="text-good" /> Nothing to set up: each email opens in Gmail, ready to send.
                 </span>

@@ -39,7 +39,8 @@ export function SendControls({
   const [opened, setOpened] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  if (!sender && !canConnect) {
+  // Not connected: Gmail's compose window works for everyone; connecting is offered on top when sign-in is set up.
+  if (!sender) {
     const compose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to.trim())}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     async function markSent() {
       setBusy("founder");
@@ -66,7 +67,16 @@ export function SendControls({
       );
     }
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        {canConnect && (
+          <a
+            href={`/api/auth/google?next=${encodeURIComponent(pathname)}`}
+            title="Send and track from inside the app"
+            className="press inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] text-muted hover:bg-raised hover:text-ink"
+          >
+            <Mail size={13} /> Connect Gmail
+          </a>
+        )}
         <Button
           onClick={async () => {
             await navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`);
@@ -89,14 +99,6 @@ export function SendControls({
           <Send size={13} /> Open in Gmail <ExternalLink size={11} />
         </a>
       </div>
-    );
-  }
-
-  if (!sender) {
-    return (
-      <a href={`/api/auth/google?next=${encodeURIComponent(pathname)}`} className="press inline-flex items-center gap-1.5 rounded-md border border-accent bg-accent px-3 py-1.5 text-[13px] font-semibold text-accent-ink hover:bg-accent-hover">
-        <Mail size={13} /> Connect Gmail to send
-      </a>
     );
   }
 
