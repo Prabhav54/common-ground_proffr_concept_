@@ -121,7 +121,7 @@ export function WorkflowDemo({ rows, draft }: { rows: DemoRow[]; draft: DemoDraf
                     <span key={i} className="h-3 w-3 rounded-[3px] bg-accent transition-opacity duration-200" style={{ opacity: (Math.floor(local / 120) + i) % 9 < 5 ? 1 : 0.25 }} />
                   ))}
                 </div>
-                <div className="text-[14px] font-semibold">Finding people for you</div>
+                <div className="text-[14px] font-semibold">Ranking founders against your profile</div>
                 <div className="text-xs text-muted">Matching your college, work and roles against every founder</div>
                 <div className="mt-1 h-1 w-48 overflow-hidden rounded-full bg-raised">
                   <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, (local / 1800) * 100)}%` }} />
