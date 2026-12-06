@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
-import { Chip, Crumbs, Monogram, SourceLink, TopBar } from "@/components/ui";
+import { Crumbs, TopBar } from "@/components/ui";
+import { StartupTable, type StartupRow } from "@/features/database/startup-table";
 import { loadDirectory } from "@/modules/directory";
 import { hiringFor } from "@/modules/hiring";
 
@@ -19,13 +19,34 @@ function Stat({ value, label, of }: { value: number; label: string; of?: number 
   );
 }
 
-export default async function DatabasePage() {
+export default async function DatabasePage({ searchParams }: PageProps<"/database">) {
+  const { q } = (await searchParams) as { q?: string };
   // Read at request time so a reseed shows up without a redeploy.
   await connection();
   const { companies, people } = await loadDirectory();
   const peopleByCompany = new Map<string, typeof people>();
   for (const p of people) peopleByCompany.set(p.companyId, [...(peopleByCompany.get(p.companyId) ?? []), p]);
   const sorted = [...companies].sort((a, b) => Number(b.researchStatus === "researched") - Number(a.researchStatus === "researched") || a.name.localeCompare(b.name));
+  const rows: StartupRow[] = sorted.map((c) => {
+    const h = hiringFor(c.id);
+    return {
+      id: c.id,
+      name: c.name,
+      product: c.product,
+      sector: c.sector,
+      stage: c.stage,
+      stageRaw: c.stageRaw,
+      raise: c.raise,
+      roundDate: c.roundDate,
+      city: c.city,
+      domain: c.domain,
+      domainVerified: c.domainVerified,
+      researched: c.researchStatus === "researched",
+      source: c.sources[0] ?? null,
+      founders: (peopleByCompany.get(c.id) ?? []).map((p) => ({ id: p.id, name: p.name })),
+      careers: h?.careersUrl ? { url: h.careersUrl, roles: h.roles.length } : null,
+    };
+  });
   const researched = companies.filter((c) => c.researchStatus === "researched").length;
   const withDomain = companies.filter((c) => c.domain).length;
 
@@ -69,74 +90,8 @@ export default async function DatabasePage() {
           </div>
         </section>
 
-        <section className="mt-4 overflow-hidden rounded-lg border border-line bg-card shadow-card">
-          <table className="w-full text-left">
-            <thead className="border-b border-line bg-panel text-xs text-muted">
-              <tr>
-                <th className="px-4 py-2 font-normal">Company</th>
-                <th className="py-2 font-normal">Sector</th>
-                <th className="py-2 font-normal">Round</th>
-                <th className="py-2 font-normal">City</th>
-                <th className="py-2 font-normal">Domain</th>
-                <th className="py-2 font-normal">Founders</th>
-                <th className="py-2 font-normal">Open roles</th>
-                <th className="py-2 pr-4 font-normal">Source</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {sorted.map((c) => {
-                const founders = peopleByCompany.get(c.id) ?? [];
-                return (
-                  <tr key={c.id} className="align-top hover:bg-panel/70">
-                    <td className="px-4 py-2.5">
-                      <div className="flex items-start gap-2.5">
-                        <Monogram name={c.name} size={28} />
-                        <div className="min-w-0">
-                          <div className="font-medium">{c.name}</div>
-                          <div className="line-clamp-1 max-w-72 text-xs text-muted">{c.product}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-2.5 pr-3"><Chip>{c.sector}</Chip></td>
-                    <td className="py-2.5 pr-3 text-xs">
-                      <span className="font-mono">{c.raise}</span>
-                      <div className="text-muted">{c.stageRaw} · {c.roundDate}</div>
-                    </td>
-                    <td className="py-2.5 pr-3 text-xs">{c.city ?? <span className="text-faint">—</span>}</td>
-                    <td className="py-2.5 pr-3 font-mono text-xs">
-                      {c.domain ?? <span className="text-faint">—</span>}
-                      {c.domain && !c.domainVerified && <Chip tone="warn" className="ml-1">?</Chip>}
-                    </td>
-                    <td className="py-2.5 pr-3 text-xs">
-                      {founders.length === 0 ? (
-                        <span className="text-faint">{c.researchStatus === "researched" ? "None found" : "Not researched"}</span>
-                      ) : (
-                        founders.map((p) => (
-                          <Link key={p.id} href={`/people/${p.id}`} className="block hover:text-accent">{p.name}</Link>
-                        ))
-                      )}
-                    </td>
-                    <td className="py-2.5 pr-3 text-xs">
-                      <OpenRoles companyId={c.id} />
-                    </td>
-                    <td className="py-2.5 pr-4">{c.sources[0] && <SourceLink href={c.sources[0]} />}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </section>
+        <StartupTable rows={rows} initialQuery={q ?? ""} />
       </div>
     </>
-  );
-}
-
-function OpenRoles({ companyId }: { companyId: string }) {
-  const h = hiringFor(companyId);
-  if (!h?.careersUrl) return <span className="text-faint">—</span>;
-  return (
-    <a href={h.careersUrl} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">
-      {h.roles.length ? `${h.roles.length} listed` : "Careers page"}
-    </a>
   );
 }

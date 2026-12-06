@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -96,6 +96,33 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
   const pickTop = (n: number) =>
     setPicked(new Set(filtered.filter((r) => r.person && !r.outreachStatus).slice(0, n).map((r) => r.person!.id)));
 
+  // Keyboard: j/k or arrows move, x picks for the batch, Enter opens the draft.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+      const list = filtered.slice(0, limit);
+      const at = selected ? list.findIndex((r) => keyOf(r) === keyOf(selected)) : -1;
+      const move = (d: number) => {
+        const next = list[Math.max(0, Math.min(list.length - 1, at + d))];
+        if (!next) return;
+        e.preventDefault();
+        setSelectedKey(keyOf(next));
+        document.querySelector(`[data-row="${keyOf(next)}"]`)?.scrollIntoView({ block: "nearest" });
+      };
+      if (e.key === "j" || e.key === "ArrowDown") move(1);
+      else if (e.key === "k" || e.key === "ArrowUp") move(-1);
+      else if (e.key === "x" && selected?.person && hasProfile) {
+        e.preventDefault();
+        togglePick(selected.person.id);
+      } else if (e.key === "Enter" && selected?.person) {
+        e.preventDefault();
+        router.push(`/compose/${selected.person.id}`);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   async function draftPicked() {
     setDrafting(true);
     setBatchError(null);
@@ -157,6 +184,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
               <option value="">Any city</option>
               {CITY_OPTIONS.map((s) => <option key={s}>{s}</option>)}
             </Select>
+            <span className="hidden shrink-0 items-center gap-1 text-[11px] text-faint 2xl:flex"><kbd>j</kbd><kbd>k</kbd> move <kbd>x</kbd> pick <kbd>↵</kbd> draft</span>
             <span className="shrink-0 font-mono text-xs text-faint">{filtered.length}</span>
           </div>
 
@@ -176,6 +204,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
                   return (
                     <li
                       key={key}
+                      data-row={key}
                       className={`group grid cursor-pointer grid-cols-[28px_minmax(0,1.2fr)_minmax(0,1fr)_88px] items-center gap-3 px-6 py-3 transition-colors ${
                         active ? "bg-card shadow-[inset_2px_0_0_var(--color-accent)]" : isPicked ? "bg-accent-soft/50" : "hover:bg-card"
                       }`}

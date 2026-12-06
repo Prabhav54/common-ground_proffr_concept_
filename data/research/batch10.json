@@ -1,0 +1,1663 @@
+[
+  {
+    "id": "docpharma",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Saquib Ali",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.docpharma.in/about"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "enlight",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Vedant Goel",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/enlight-metals/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "ayati",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Nishant Kathpal",
+        "role": "Founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.ayatidevices.com/our-team"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "staywell",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Mumbai",
+    "people": [
+      {
+        "name": "Arun Ramamurthy",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://staywellhealth.in/about"
+        ]
+      },
+      {
+        "name": "Arup Chatterjee",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://staywellhealth.in/about"
+        ]
+      },
+      {
+        "name": "Atul Mehta",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://staywellhealth.in/about"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "asaya",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Eeti Sharma",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/asaya/people/"
+        ]
+      },
+      {
+        "name": "Mandeep Singh Bhatia",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/asaya/people/"
+        ]
+      },
+      {
+        "name": "Neeraj Biyani",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/asaya/people/"
+        ]
+      },
+      {
+        "name": "Vikash Singhal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/asaya/people/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "curaa",
+    "domain": null,
+    "domainVerified": false,
+    "city": "New Delhi",
+    "people": [
+      {
+        "name": "Sanjyot Keer",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [
+          "Your Food Lab"
+        ],
+        "src": [
+          "https://curaahome.com/about-us"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "scrubsy",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Gurugram",
+    "people": [
+      {
+        "name": "Kartik Sibal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/scrubsy/people/"
+        ]
+      },
+      {
+        "name": "Ishan Suri",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/scrubsy/people/"
+        ]
+      },
+      {
+        "name": "Nitin Jain",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/scrubsy/people/"
+        ]
+      },
+      {
+        "name": "Aditya Bhasin",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/scrubsy/people/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "utsav",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Kolkata",
+    "people": [
+      {
+        "name": "Sourajit Basu",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://utsavapp.in/about-us"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "navana",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Raoul Nanavati",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.antler.co/blog/navana-ai"
+        ]
+      },
+      {
+        "name": "Jai Nanavati",
+        "role": "Co-founder & CTO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.antler.co/blog/navana-ai"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "carrum",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Karan Jain",
+        "role": "CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://carrum.co.in/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "street72",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Mumbai",
+    "people": [
+      {
+        "name": "Rohit Agarwal",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.72street.ai/about"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "speakx",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Arpit Mittal",
+        "role": "Founder & CEO",
+        "education": [],
+        "prior": [
+          "CoCubes"
+        ],
+        "src": [
+          "https://speakx.ai/business/about"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "wippi",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Rishabh Singhi",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://entrackr.com/snippets/wippi-raises-12-mn-in-seed-round-led-by-12-flags-12252576"
+        ]
+      },
+      {
+        "name": "Siddhartha Jain",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://entrackr.com/snippets/wippi-raises-12-mn-in-seed-round-led-by-12-flags-12252576"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "hulp",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Gurugram",
+    "people": [
+      {
+        "name": "Vishal Singh Khutel",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.moneycontrol.com/news/business/funding/ai-concierge-startup-hulp-raises-2-6-million-seed-funding-led-by-bitkraft-sparrow-capital-13995166.html"
+        ]
+      },
+      {
+        "name": "Neha Kulwal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.moneycontrol.com/news/business/funding/ai-concierge-startup-hulp-raises-2-6-million-seed-funding-led-by-bitkraft-sparrow-capital-13995166.html"
+        ]
+      },
+      {
+        "name": "Tarun Mathur",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.moneycontrol.com/news/business/funding/ai-concierge-startup-hulp-raises-2-6-million-seed-funding-led-by-bitkraft-sparrow-capital-13995166.html"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "profound",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Anuj Rathi",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.business-standard.com/companies/start-ups/ex-swiggy-zomato-executives-launch-ai-startup-profound-raise-1-5-mn-126080301101_1.html"
+        ]
+      },
+      {
+        "name": "Prashant Parashar",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.business-standard.com/companies/start-ups/ex-swiggy-zomato-executives-launch-ai-startup-profound-raise-1-5-mn-126080301101_1.html"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "lightfury",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Karan Shroff",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "http://prnewswire.com/news-releases/lightfury-games-raises-11mn-in-pre-series-a-indian-cricketers-back-ecricket-as-strategic-investors-302752052.html"
+        ]
+      },
+      {
+        "name": "Anurag Banerjee",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "http://prnewswire.com/news-releases/lightfury-games-raises-11mn-in-pre-series-a-indian-cricketers-back-ecricket-as-strategic-investors-302752052.html"
+        ]
+      },
+      {
+        "name": "Tina Balachandran",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "http://prnewswire.com/news-releases/lightfury-games-raises-11mn-in-pre-series-a-indian-cricketers-back-ecricket-as-strategic-investors-302752052.html"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "spillgames",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Tapan Ranjan",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [
+          "PlaySimple"
+        ],
+        "src": [
+          "https://www.elevationcapital.com/spill-games"
+        ]
+      },
+      {
+        "name": "Om Misra",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [
+          "PlaySimple"
+        ],
+        "src": [
+          "https://www.elevationcapital.com/spill-games"
+        ]
+      },
+      {
+        "name": "Harsh Garg",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [
+          "PlaySimple"
+        ],
+        "src": [
+          "https://www.elevationcapital.com/spill-games"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "riohealth",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Delhi NCR",
+    "people": [
+      {
+        "name": "Ankur Agrawal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/?p=573637"
+        ]
+      },
+      {
+        "name": "Amit Ahuja",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/?p=573637"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "zomint",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Aman Mittal",
+        "role": "Co-founder & CEO",
+        "education": [
+          "IIT Delhi"
+        ],
+        "prior": [],
+        "src": [
+          "https://zomint.com/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "quikapp",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Shanmugam",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.thesaasnews.com/news/quikapp-raises-seed-funding/"
+        ]
+      },
+      {
+        "name": "Hemanth Gowda",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.thesaasnews.com/news/quikapp-raises-seed-funding/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "rivet",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Taru Kapoor",
+        "role": "Founder & CEO",
+        "education": [],
+        "prior": [
+          "Tinder",
+          "Match Group"
+        ],
+        "src": [
+          "https://www.prnewswire.com/news-releases/rivet-launches-nationwide-introducing-a-new-approach-to-dating-social-matching-302888326.html"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "dextr",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Sajid Shariff",
+        "role": "Founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.dextr.ai/blogs/what-is-dextr-ai"
+        ]
+      },
+      {
+        "name": "Scott Arnold",
+        "role": "CTO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.dextr.ai/blogs/what-is-dextr-ai"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "credfix",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Ranjan Agarwal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/credfix/people"
+        ]
+      },
+      {
+        "name": "Neeraj Kulkarni",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/credfix/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "s1312",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Deepak Gurijala",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.ptinews.com/press-release/1312-interactive-raises-usd-1-million-to-expand-indie-game-publishing-across-emerging-markets/4074547"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "desible",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Uttam Tiwari",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://indianstartupnews.com/funding/voice-ai-is-our-entry-point-desibleai-raises-rs-32-crore-to-automate-bfsi-workflows-12804358"
+        ]
+      },
+      {
+        "name": "Omkar Raikar",
+        "role": "Co-founder & CTO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://indianstartupnews.com/funding/voice-ai-is-our-entry-point-desibleai-raises-rs-32-crore-to-automate-bfsi-workflows-12804358"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "sunfox",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Dehradun",
+    "people": [
+      {
+        "name": "Rajat Jain",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://economictimes.indiatimes.com/small-biz/entrepreneurship/detecting-heart-attacks-beyond-hospitals-sunfox-is-making-ecgs-more-accessible/articleshow/135224901.cms"
+        ]
+      },
+      {
+        "name": "Arpit Jain",
+        "role": "Co-founder & Director",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://economictimes.indiatimes.com/small-biz/entrepreneurship/detecting-heart-attacks-beyond-hospitals-sunfox-is-making-ecgs-more-accessible/articleshow/135224901.cms"
+        ]
+      },
+      {
+        "name": "Sabit Rawat",
+        "role": "Co-founder (marketing & business)",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://economictimes.indiatimes.com/small-biz/entrepreneurship/detecting-heart-attacks-beyond-hospitals-sunfox-is-making-ecgs-more-accessible/articleshow/135224901.cms"
+        ]
+      },
+      {
+        "name": "Nitin Chandola",
+        "role": "Co-founder (hardware)",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://economictimes.indiatimes.com/small-biz/entrepreneurship/detecting-heart-attacks-beyond-hospitals-sunfox-is-making-ecgs-more-accessible/articleshow/135224901.cms"
+        ]
+      },
+      {
+        "name": "Saurabh Badola",
+        "role": "Co-founder (software)",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://economictimes.indiatimes.com/small-biz/entrepreneurship/detecting-heart-attacks-beyond-hospitals-sunfox-is-making-ecgs-more-accessible/articleshow/135224901.cms"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "alive",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Vivek Kumar",
+        "role": "Founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.prnewswire.com/in/news-releases/alive-app-raises-1-million-from-powerhouse-ventures-and-flipkart-ventures-to-accelerate-indias-experience-economy-302891202.html"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "lumio",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Raghu Reddy",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://lumio.co.in/about"
+        ]
+      },
+      {
+        "name": "Kailash S",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://lumio.co.in/about"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "beyondapp",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Eshwar K Vikas",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.etvbharat.com/en/!technology/interview-beyond-appliances-ceo-kitchen-tech-smart-chimney-cooktops-enn25050203942"
+        ]
+      },
+      {
+        "name": "Rakesh Patil",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.etvbharat.com/en/!technology/interview-beyond-appliances-ceo-kitchen-tech-smart-chimney-cooktops-enn25050203942"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "gramiyaa",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Sibi Manivannan",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://app.fundz.net/fundings/gramiyaa-funding-round-series-a-41339e"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "seedsfincap",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Subhash Chandra Acharya",
+        "role": "Co-founder, MD & CEO",
+        "education": [
+          "Institute of Rural Management, Jaipur"
+        ],
+        "prior": [],
+        "src": [
+          "http://seedsfincap.com/ManagementTeam.html"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "byteask",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Anirudha Kulkarni",
+        "role": "Co-founder & CEO",
+        "education": [
+          "IIT Delhi"
+        ],
+        "prior": [
+          "Quantbox"
+        ],
+        "src": [
+          "https://byteask.ai/team"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "solfoundry",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Anish Karan",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://solfoundry.co/"
+        ]
+      },
+      {
+        "name": "Ranjith Nair",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://solfoundry.co/"
+        ]
+      },
+      {
+        "name": "Prateek Srivastava",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://solfoundry.co/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "ionage",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Vimal Kumar V",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.ionage.in/about-us"
+        ]
+      },
+      {
+        "name": "Varun Chandran",
+        "role": "Co-founder & COO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.ionage.in/about-us"
+        ]
+      },
+      {
+        "name": "Vijith Kumar V",
+        "role": "Co-founder & CTO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.ionage.in/about-us"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "factrika",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Kshitij Puri",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://factrika.com/our-team"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "balwaan",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Rohit Bajaj",
+        "role": "Co-founder & Director",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://balwaan.com/about-us"
+        ]
+      },
+      {
+        "name": "Shubham Bajaj",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://balwaan.com/about-us"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "trueartis",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Ankit Joshi",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.expresspharma.in/true-artis-raises-%e2%82%b911-4-crore-to-expand-network-of-premium-aesthetic-surgery-centres"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "vytalyou",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Chirantan Bose",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/vytalyou/people"
+        ]
+      },
+      {
+        "name": "Dr Preetesh Bhandari",
+        "role": "Co-founder",
+        "education": [
+          "GMC Aurangabad"
+        ],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/vytalyou/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "physioplus",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Samit Saxena",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/physioplus-healthcare/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "arc",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Jobin Joseph",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/arc/people"
+        ]
+      },
+      {
+        "name": "Kaustubh Jadhav",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/arc/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "moneytruva",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Jigish Sonagara",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://moneytruva.com/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "arivihan",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Ritesh Singh",
+        "role": "CEO",
+        "education": [
+          "IIT Roorkee"
+        ],
+        "prior": [
+          "Fidelity Investments",
+          "Groww"
+        ],
+        "src": [
+          "https://arivihan.com/about/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "freehand",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Nitin Jayakrishnan",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.freehand.ai/about-us"
+        ]
+      },
+      {
+        "name": "Abhijeet Manohar",
+        "role": "Co-founder & CPTO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.freehand.ai/about-us"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "verifaix",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Madhulima Tewari",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://verifaix.com/verifaix-raises-5m-seed-funding-co-led-by-bluehill-vc-and-endiya-partners"
+        ]
+      },
+      {
+        "name": "Avner Landver",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://verifaix.com/verifaix-raises-5m-seed-funding-co-led-by-bluehill-vc-and-endiya-partners"
+        ]
+      },
+      {
+        "name": "Kenneth Roe",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://verifaix.com/verifaix-raises-5m-seed-funding-co-led-by-bluehill-vc-and-endiya-partners"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "dheyatech",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Abhinav Alva",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://dheyatech.com/about-us"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "arboreal",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Swati Pandey",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/arboreal-stevia/people"
+        ]
+      },
+      {
+        "name": "Manish Chauhan",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/arboreal-stevia/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "yaanendriya",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Vamshi Bharadwaj M V",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yaanendriya.com/team"
+        ]
+      },
+      {
+        "name": "Vyshak Y",
+        "role": "Co-founder & COO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yaanendriya.com/team"
+        ]
+      },
+      {
+        "name": "Vijay HP",
+        "role": "Co-founder & CDO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yaanendriya.com/team"
+        ]
+      },
+      {
+        "name": "Aravind Thumbur",
+        "role": "Co-founder & Chief of Staff",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yaanendriya.com/team"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "omegaseiki",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Uday Narang",
+        "role": "Founder",
+        "education": [
+          "Stony Brook University (MBA)"
+        ],
+        "prior": [],
+        "src": [
+          "https://omegaseikimobility.com/about/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "suind",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Kevin Kleber",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://suind.com/about-us/"
+        ]
+      },
+      {
+        "name": "Kunal Shrivastava",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://suind.com/about-us/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "bytexl",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Karun C Tadepalli",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "http://bytexl.ai/about-us"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "dailyobjects",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Pankaj Garg",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/dailyobjects/people/"
+        ]
+      },
+      {
+        "name": "Saurav Adlakha",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/dailyobjects/people/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "kisah",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Yashwi Ladsaria",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/buzz/menswear-brand-kisah-nets-%E2%82%B935-9-cr-to-scale-retail-footprint"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "lorazzo",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Jatin Luthra",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://linkedin.com/company/104123628"
+        ]
+      },
+      {
+        "name": "Saurabh Gupta",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://linkedin.com/company/104123628"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "edt",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Naiyya Saggi",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.cnbctv18.com/business/startup/edt-raises-usd-2-4-million-in-pre-series-a-enters-beauty-tech-with-suki-hair-dryer-20001484.htm"
+        ]
+      },
+      {
+        "name": "Vyasateja Rao",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.cnbctv18.com/business/startup/edt-raises-usd-2-4-million-in-pre-series-a-enters-beauty-tech-with-suki-hair-dryer-20001484.htm"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "betterhood",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Vikram Kadam",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/betterhood-/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "onya",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Himani Yadav",
+        "role": "Founder & CEO",
+        "education": [
+          "IIT Guwahati"
+        ],
+        "prior": [
+          "Ola",
+          "InMobi",
+          "xto10x",
+          "MyGate"
+        ],
+        "src": [
+          "https://onyadiamonds.com/pages/our-story"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "uniqyou",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Sneha Priya Reddy",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://tracxn.com/d/companies/uniqyou/__1VsoIC4gEZ07j6vczs04wwhMKD7ct9vydRk_jPGH40w"
+        ]
+      },
+      {
+        "name": "Nishanth Jois",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://tracxn.com/d/companies/uniqyou/__1VsoIC4gEZ07j6vczs04wwhMKD7ct9vydRk_jPGH40w"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "refit",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Saket Saurav",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://refitglobal.com/pages/about-us-refit-global"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "proteinpantry",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Disha Bhattacharya",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/protein-pantry/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "houseofstudent",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Vaibhav Verma",
+        "role": "Founder",
+        "education": [],
+        "prior": [
+          "Unilodgers"
+        ],
+        "src": [
+          "https://inc42.com/company/house-of-student/people/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "arovia",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Prashant Parameswaran",
+        "role": "Founder",
+        "education": [],
+        "prior": [
+          "Soulfull"
+        ],
+        "src": [
+          "https://inc42.com/buzz/ex-soulfull-md-prashant-parameswaran-launches-arovia-to-build-regional-food-brands-portfolio"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "bangalorewatch",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Nirupesh Joshi",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.bangalorewatchco.in/blogs/press-release/bangalore-watch-company-plans-to-expand-globally"
+        ]
+      },
+      {
+        "name": "Mercy Amalraj",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.bangalorewatchco.in/blogs/press-release/bangalore-watch-company-plans-to-expand-globally"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "slayd",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Harsh Porwal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/slayd/people/"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  },
+  {
+    "id": "truefan",
+    "domain": null,
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Devender Bindal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/truefan-ai/people"
+        ]
+      },
+      {
+        "name": "Nevaid Aggarwal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/truefan-ai/people"
+        ]
+      },
+      {
+        "name": "Nimish Goel",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/company/truefan-ai/people"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": []
+  }
+]

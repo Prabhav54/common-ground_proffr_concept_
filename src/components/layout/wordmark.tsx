@@ -1,14 +1,22 @@
 import Link from "next/link";
 
-/** Name in the display serif with a small orange mark: an open envelope flap drawn as one stroke. */
+/** Two overlapping circles: you, a founder, and the ground you share. */
+export function Mark({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden>
+      <rect width="22" height="22" rx="5" fill="var(--color-accent)" />
+      <circle cx="8.6" cy="11" r="4.6" fill="none" stroke="#fff" strokeWidth="1.6" />
+      <circle cx="13.4" cy="11" r="4.6" fill="none" stroke="#fff" strokeWidth="1.6" />
+      <path d="M11 7.1a4.6 4.6 0 0 1 0 7.8 4.6 4.6 0 0 1 0-7.8Z" fill="#fff" />
+    </svg>
+  );
+}
+
 export function Wordmark({ href = "/" }: { href?: string }) {
   return (
-    <Link href={href} className="flex items-center gap-2" aria-label="Founder Outreach home">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
-        <rect width="22" height="22" rx="5" fill="var(--color-accent)" />
-        <path d="M5.5 8 11 12.2 16.5 8M5.5 8v7h11V8" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" />
-      </svg>
-      <span className="font-display text-[19px] leading-none tracking-[-0.01em]">Founder Outreach</span>
+    <Link href={href} className="flex items-center gap-2" aria-label="Common Ground home">
+      <Mark />
+      <span className="font-display text-[20px] leading-none tracking-[-0.01em]">Common Ground</span>
     </Link>
   );
 }

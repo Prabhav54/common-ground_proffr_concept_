@@ -2,6 +2,7 @@
  * Builds data/startups.json from two hand-maintained inputs:
  *   data/source/target-lists.raw.json  companies from my three target lists
  *   data/source/dashboard-additions.json  companies only on my outreach dashboard
+ *   data/source/roundups-2026.json     Oct–Nov 2026 funding roundups (scripts/add-roundups.mjs)
  *   data/research/*.json               founder research, one source URL per fact
  * The output is validated with Zod so a bad edit fails loudly here, not at seed time.
  */
@@ -90,10 +91,12 @@ function readResearch(): Map<string, ResearchEntry> {
 
 function build(): CompanySeed[] {
   // My three target lists first, then companies only on my outreach dashboard.
-  const raw = ["target-lists.raw.json", "dashboard-additions.json"].flatMap(
+  const raw = ["target-lists.raw.json", "dashboard-additions.json", "roundups-2026.json"].flatMap(
     (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "data/source", f), "utf8")) as RawListItem[],
   );
   const research = readResearch();
+  // Official websites found later for companies whose research had none (see data/source/domains.json).
+  const domains = JSON.parse(fs.readFileSync(path.join(ROOT, "data/source/domains.json"), "utf8")) as Record<string, string>;
   const seen = new Set<string>();
   const out: CompanySeed[] = [];
 
@@ -118,8 +121,8 @@ function build(): CompanySeed[] {
       companySeedSchema.parse({
         id: item.id,
         name: item.name,
-        domain: r?.domain ?? null,
-        domainVerified: r?.domainVerified ?? false,
+        domain: r?.domain ?? domains[item.id] ?? null,
+        domainVerified: r?.domain ? r.domainVerified : Boolean(domains[item.id]),
         sector: item.sector,
         stage: stageBucket(item.stage),
         stageRaw: item.stage,

@@ -7,6 +7,7 @@ import { listOutreach } from "@/modules/outreach";
 import { mailMode } from "@/modules/outreach/mailer";
 import { NavLink } from "./nav-link";
 import { Wordmark } from "./wordmark";
+import { SearchButton } from "./command-palette";
 
 async function loadShellState() {
   try {
@@ -52,6 +53,7 @@ export async function Sidebar() {
         </Link>
       </div>
 
+      <SearchButton />
       <nav className="flex-1 overflow-y-auto px-2">
         <Group label="You">
           <NavLink href="/onboarding" icon={<UserRound size={15} />}>Your background</NavLink>

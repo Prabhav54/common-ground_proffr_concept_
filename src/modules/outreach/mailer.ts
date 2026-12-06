@@ -36,7 +36,7 @@ function ethereal(): Promise<Transport> {
       auth: { user: account.user, pass: account.pass },
     }),
     via: "ethereal" as const,
-    from: `Founder Outreach test <${account.user}>`,
+    from: `Common Ground test <${account.user}>`,
   }));
   etherealTransport.catch(() => {
     etherealTransport = undefined;
@@ -50,7 +50,7 @@ export async function sendMail(to: string, subject: string, text: string): Promi
     from: t.from,
     to,
     subject: `[Test] ${subject}`,
-    text: `${text}\n\n--\nTest send from Founder Outreach. The real founder was not emailed.`,
+    text: `${text}\n\n--\nTest send from Common Ground. The real founder was not emailed.`,
   });
   const preview = t.via === "ethereal" ? nodemailer.getTestMessageUrl(info) : false;
   return { messageId: info.messageId, previewUrl: preview || null, via: t.via };

@@ -12,7 +12,7 @@ import { hiringSummary } from "@/modules/hiring";
 import { renderTemplate } from "@/modules/email-generator";
 import { ReasonChips } from "@/features/discover/reason-chips";
 
-export const metadata: Metadata = { title: { absolute: "Founder Outreach: cold emails to Indian startup founders" } };
+export const metadata: Metadata = { title: { absolute: "Common Ground: cold emails to Indian startup founders, with a reason to reply" } };
 
 const SOURCES = ["YourStory", "Inc42", "Entrackr", "TechCrunch", "Investor portfolios", "Company sites"];
 
@@ -78,6 +78,11 @@ export default async function Landing() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 7);
   const maxSector = sectors[0]?.[1] ?? 1;
+  // Newest rounds first, for the ticker under the hero.
+  const recent = [...companies]
+    .filter((c) => c.raise && !Number.isNaN(Date.parse(`1 ${c.roundDate}`)))
+    .sort((a, b) => Date.parse(`1 ${b.roundDate}`) - Date.parse(`1 ${a.roundDate}`))
+    .slice(0, 24);
   const cta = profile ? { href: "/discover", label: "See your matches" } : { href: "/onboarding", label: "Upload your resume" };
 
   return (
@@ -97,7 +102,12 @@ export default async function Landing() {
       </header>
 
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-6 pb-10 pt-20 text-center">
+      <section className="stagger mx-auto max-w-6xl px-6 pb-10 pt-20 text-center">
+        <Link href="/database" className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs text-muted shadow-card hover:border-line-strong hover:text-ink">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          {companies.length} startups · {people.length} founders · updated Dec 2026
+          <ArrowRight size={12} />
+        </Link>
         <h1 className="mx-auto max-w-4xl font-display text-[64px] leading-[1.02] tracking-[-0.015em] md:text-[80px]">
           Cold emails to startup founders, <em className="text-accent">with a reason</em> to reply.
         </h1>
@@ -151,6 +161,22 @@ export default async function Landing() {
         </section>
       )}
 
+      {/* Recent rounds ticker: real rows from the database, pauses on hover */}
+      {recent.length > 0 && (
+        <section className="group mt-12 overflow-hidden border-y border-line bg-panel py-3 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+          <div className="flex w-max animate-[ticker_60s_linear_infinite] gap-8 group-hover:[animation-play-state:paused]">
+            {[...recent, ...recent].map((c, i) => (
+              <Link key={c.id + i} href={`/database?q=${encodeURIComponent(c.name)}`} className="flex shrink-0 items-center gap-2 text-[13px] hover:text-accent" aria-hidden={i >= recent.length}>
+                <Monogram name={c.name} size={20} />
+                <span className="font-medium">{c.name}</span>
+                <span className="font-mono text-xs text-muted">{c.raise}</span>
+                <span className="text-xs text-faint">{c.stageRaw} · {c.roundDate}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Sources strip */}
       <section className="mx-auto max-w-5xl px-6 py-14 text-center">
         <p className="font-display text-[17px] text-muted">Founders and funding rounds sourced from public reporting in</p>
@@ -169,7 +195,7 @@ export default async function Landing() {
             { t: "Review the drafts", d: "Pick ten, draft all ten, then read and edit them one after another. Anything a fact doesn't back gets flagged." },
             { t: "Send and follow up", d: "Send a test to yourself, and the tracker sets a follow-up date and keeps replies in one place." },
           ].map((s, i) => (
-            <li key={s.t} className="rounded-lg border border-line bg-card p-5 shadow-card">
+            <li key={s.t} className="lift rounded-lg border border-line bg-card p-5 shadow-card hover:border-line-strong">
               <span className="font-display text-[34px] leading-none text-accent">{i + 1}</span>
               <h3 className="mt-4 text-[15px] font-semibold">{s.t}</h3>
               <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{s.d}</p>
