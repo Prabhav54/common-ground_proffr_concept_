@@ -18,7 +18,7 @@ export default async function QueuePage() {
 
   return (
     <div className="flex h-screen flex-col">
-      <TopBar actions={<span className="text-xs text-muted">Drafts wait here until you send, skip or discard them</span>}>
+      <TopBar>
         <Crumbs items={[{ label: "Review queue" }]} />
       </TopBar>
       <QueueReview key={items.map((i) => i.id).join(",")} items={items} testEmail={profile?.testEmail ?? null} userAllowed={userAllowed} />

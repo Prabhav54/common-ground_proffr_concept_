@@ -12,7 +12,7 @@ const BUTTON: Record<Variant, string> = {
 };
 
 const BASE_BUTTON =
-  "inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap press disabled:cursor-not-allowed disabled:active:scale-100 disabled:opacity-45";
 
 export function Button({ variant = "secondary", className = "", ...props }: ComponentProps<"button"> & { variant?: Variant }) {
   return <button className={`${BASE_BUTTON} ${BUTTON[variant]} ${className}`} {...props} />;

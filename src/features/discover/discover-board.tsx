@@ -39,7 +39,17 @@ const STATUS_TEXT: Record<string, string> = {
 const isTie = (r: DiscoverRow) => r.reasons.some((x) => x.kind === "school" || x.kind === "school_network" || x.kind === "company");
 const isHiring = (r: DiscoverRow) => (r.hiring?.roles.length ?? 0) > 0;
 
-export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: DiscoverRow[]; profileName: string | null; hasProfile: boolean }) {
+export function DiscoverBoard({
+  rows,
+  profileName,
+  hasProfile,
+  exampleMode = false,
+}: {
+  rows: DiscoverRow[];
+  profileName: string | null;
+  hasProfile: boolean;
+  exampleMode?: boolean;
+}) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("all");
   const [q, setQ] = useState("");
@@ -147,7 +157,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
             </Button>
           ) : (
           <span className="hidden text-xs text-muted xl:inline">
-            {profileName ? <>Ranked for <span className="font-medium text-ink">{profileName}</span></> : <Link href="/onboarding" className="underline">Add your background to rank by overlap</Link>}
+            {profileName ? <>Ranked for <span className="font-medium text-ink">{profileName}</span></> : null}
           </span>
           )
         }
@@ -162,6 +172,15 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px]">
         {/* List */}
         <section className="relative flex min-h-0 flex-col">
+          {exampleMode && (
+            <div className="flex animate-[fade-up_.4s_ease-out] items-center gap-3 border-b border-accent/20 bg-accent-soft/70 px-6 py-2.5 text-[13px]">
+              <Sparkles size={14} className="shrink-0 text-accent" />
+              <span className="min-w-0 flex-1 truncate">
+                Ranked for an <b className="font-medium">example student</b> (B.Tech, IIT BHU · Product Analyst intern at Practo). Add your resume to rank for you.
+              </span>
+              <ButtonLink href="/onboarding" variant="primary" className="shrink-0 py-1">Add your resume</ButtonLink>
+            </div>
+          )}
           <div className="flex items-center gap-2 border-b border-line bg-page px-6 py-2.5">
             <div className="relative min-w-0 flex-1">
               <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-faint" />
@@ -205,7 +224,8 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
                     <li
                       key={key}
                       data-row={key}
-                      className={`group grid cursor-pointer grid-cols-[28px_minmax(0,1.2fr)_minmax(0,1fr)_88px] items-center gap-3 px-6 py-3 transition-colors ${
+                      style={i < 20 ? { animationDelay: `${i * 18}ms` } : undefined}
+                      className={`row-in group grid cursor-pointer grid-cols-[28px_minmax(0,1.2fr)_minmax(0,1fr)_88px] items-center gap-3 px-6 py-3 transition-colors ${
                         active ? "bg-card shadow-[inset_2px_0_0_var(--color-accent)]" : isPicked ? "bg-accent-soft/50" : "hover:bg-card"
                       }`}
                       onClick={() => setSelectedKey(key)}
@@ -254,7 +274,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
           {/* Batch bar */}
           {picked.size > 0 && (
             <div className="pointer-events-none absolute inset-x-0 bottom-5 flex justify-center">
-              <div className="pointer-events-auto flex items-center gap-3 rounded-lg border border-line-strong bg-card py-2 pl-4 pr-2 shadow-pop">
+              <div className="pointer-events-auto flex animate-[pop-in_.22s_cubic-bezier(.2,.9,.3,1.2)] items-center gap-3 rounded-lg border border-line-strong bg-card py-2 pl-4 pr-2 shadow-pop">
                 <span className="text-[13px]"><b>{picked.size}</b> selected</span>
                 <button onClick={() => setPicked(new Set())} className="text-muted hover:text-ink" aria-label="Clear selection"><X size={14} /></button>
                 {batchError && <span className="text-xs text-bad">{batchError}</span>}
@@ -268,7 +288,13 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
 
         {/* Detail */}
         <aside className="min-h-0 overflow-y-auto border-l border-line bg-card">
-          {selected ? <Detail row={selected} /> : <Empty title="Pick someone from the list" />}
+          {selected ? (
+            <div key={keyOf(selected)} className="animate-[fade-in_.22s_ease-out]">
+              <Detail row={selected} />
+            </div>
+          ) : (
+            <Empty title="Pick someone from the list" />
+          )}
         </aside>
       </div>
     </div>

@@ -159,8 +159,8 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {shown.map((c) => (
-                <tr key={c.id} className="group align-top transition-colors hover:bg-panel/70">
+              {shown.map((c, i) => (
+                <tr key={c.id} style={i < 20 ? { animationDelay: `${i * 15}ms` } : undefined} className="row-in group align-top transition-colors hover:bg-panel/70">
                   <td className="px-4 py-2.5">
                     <div className="flex items-start gap-2.5">
                       <Monogram name={c.name} size={28} />

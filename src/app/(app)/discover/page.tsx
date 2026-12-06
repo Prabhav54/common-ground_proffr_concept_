@@ -4,6 +4,7 @@ import { getProfile } from "@/modules/profile";
 import { rankDirectory } from "@/modules/directory";
 import { listOutreach } from "@/modules/outreach";
 import { hiringFor } from "@/modules/hiring";
+import { DEMO_PROFILE } from "@/modules/directory/demo-profile";
 import { DiscoverBoard } from "@/features/discover/discover-board";
 import type { DiscoverRow } from "@/features/discover/types";
 
@@ -12,7 +13,9 @@ export const metadata: Metadata = { title: "People" };
 export default async function DiscoverPage() {
   const sessionId = await getSessionId();
   const [profile, outreach] = await Promise.all([getProfile(sessionId), listOutreach(sessionId)]);
-  const ranked = await rankDirectory(profile?.facts ?? null);
+  // Until someone adds a resume, rank for the example student so the list shows real matches, not 428 blanks.
+  const exampleMode = !profile;
+  const ranked = await rankDirectory(profile?.facts ?? DEMO_PROFILE);
   const statusByPerson = new Map(outreach.map((o) => [o.personId, o.status]));
 
   const rows: DiscoverRow[] = ranked.map((r) => ({
@@ -47,5 +50,5 @@ export default async function DiscoverPage() {
     })(),
   }));
 
-  return <DiscoverBoard rows={rows} profileName={profile?.facts.name || null} hasProfile={!!profile} />;
+  return <DiscoverBoard rows={rows} profileName={profile?.facts.name || null} hasProfile={!!profile} exampleMode={exampleMode} />;
 }

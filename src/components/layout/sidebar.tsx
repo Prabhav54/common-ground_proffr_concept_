@@ -79,9 +79,7 @@ export async function Sidebar() {
             <span className="ml-auto h-1.5 w-1.5 rounded-full bg-good" aria-hidden />
           </div>
           <div className="mt-1 truncate font-mono text-[11px] text-muted">{s.testEmail ?? "not set yet"}</div>
-          <div className="mt-1.5 text-[11px] leading-snug text-faint">
-            {mode === "smtp" ? "Sends through your SMTP account." : "Caught by Ethereal, never delivered."} Founders are never emailed.
-          </div>
+          <div className="mt-1 text-[11px] text-faint">{mode === "smtp" ? "Via your SMTP account" : "Caught by Ethereal"} · founders never emailed</div>
         </Link>
       </div>
 

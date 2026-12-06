@@ -11,10 +11,10 @@ import { verificationSummary } from "@/modules/directory/report";
 import { hiringSummary } from "@/modules/hiring";
 import { renderTemplate } from "@/modules/email-generator";
 import { ReasonChips } from "@/features/discover/reason-chips";
+import { Reveal } from "@/components/motion/reveal";
+import { CountUp } from "@/components/motion/count-up";
 
 export const metadata: Metadata = { title: { absolute: "Common Ground: cold emails to Indian startup founders, with a reason to reply" } };
-
-const SOURCES = ["YourStory", "Inc42", "Entrackr", "TechCrunch", "Investor portfolios", "Company sites"];
 
 const FAQ = [
   {
@@ -102,14 +102,16 @@ export default async function Landing() {
       </header>
 
       {/* Hero */}
-      <section className="stagger mx-auto max-w-6xl px-6 pb-10 pt-20 text-center">
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-[-140px] -z-10 h-[520px] w-[900px] animate-[drift_14s_ease-in-out_infinite] rounded-full bg-[radial-gradient(closest-side,rgb(255_102_0/0.16),transparent)] blur-2xl" />
+      <div className="stagger mx-auto max-w-6xl px-6 pb-10 pt-20 text-center">
         <Link href="/database" className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs text-muted shadow-card hover:border-line-strong hover:text-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           {companies.length} startups · {people.length} founders · updated Dec 2026
           <ArrowRight size={12} />
         </Link>
         <h1 className="mx-auto max-w-4xl font-display text-[64px] leading-[1.02] tracking-[-0.015em] md:text-[80px]">
-          Cold emails to startup founders, <em className="text-accent">with a reason</em> to reply.
+          Cold emails to startup founders, <em className="underline-draw text-accent">with a reason</em> to reply.
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
           Upload your resume. Get founders of Indian startups that just raised, ranked by what you share with them, and a short email that says only what you can back up.
@@ -121,11 +123,12 @@ export default async function Landing() {
           <ButtonLink href="/method" className="px-5 py-2.5 text-[14px]">How emails are found</ButtonLink>
         </div>
         <p className="mt-4 text-xs text-faint">Free. No account. Test sends go to your own inbox only.</p>
+      </div>
       </section>
 
       {/* Product frame: real founders, ranked for an example student */}
       {top?.person && draft && (
-        <section className="mx-auto max-w-6xl px-6">
+        <section className="mx-auto max-w-6xl animate-[pop-in_.9s_.35s_var(--ease-out)_both] px-6">
           <div className="rounded-2xl border border-line bg-[linear-gradient(180deg,#fff7f0_0%,#f6f5f0_100%)] p-3 shadow-pop md:p-5">
             <div className="overflow-hidden rounded-xl border border-line bg-card">
               <div className="flex items-center gap-2 border-b border-line bg-panel px-4 py-2.5 text-xs text-muted">
@@ -135,7 +138,7 @@ export default async function Landing() {
               <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
                 <ul className="divide-y divide-line border-b border-line md:border-b-0 md:border-r">
                   {demoRows.map((r, i) => (
-                    <li key={r.person!.id} className={`flex items-center gap-3 px-4 py-3.5 text-left ${i === 0 ? "bg-accent-soft/60 shadow-[inset_2px_0_0_var(--color-accent)]" : ""}`}>
+                    <li key={r.person!.id} style={{ animationDelay: `${600 + i * 90}ms` }} className={`row-in flex items-center gap-3 px-4 py-3.5 text-left ${i === 0 ? "bg-accent-soft/60 shadow-[inset_2px_0_0_var(--color-accent)]" : ""}`}>
                       <Monogram name={r.person!.name} size={34} rounded="rounded-full" />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[13px] font-medium">{r.person!.name}</div>
@@ -177,15 +180,9 @@ export default async function Landing() {
         </section>
       )}
 
-      {/* Sources strip */}
-      <section className="mx-auto max-w-5xl px-6 py-14 text-center">
-        <p className="font-display text-[17px] text-muted">Founders and funding rounds sourced from public reporting in</p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 font-display text-[26px] text-faint">
-          {SOURCES.map((s) => <span key={s}>{s}</span>)}
-        </div>
-      </section>
 
       {/* How it works */}
+      <Reveal>
       <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12">
         <h2 className="font-display text-[48px] leading-tight">How it works</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-4">
@@ -203,14 +200,16 @@ export default async function Landing() {
           ))}
         </ol>
       </section>
+      </Reveal>
 
       {/* Database card */}
+      <Reveal className="group">
       <section className="mx-auto max-w-6xl px-6 py-12">
         <div className="grid items-center gap-10 rounded-2xl border border-line bg-card p-8 shadow-card md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-12">
           <div>
             <h2 className="font-display text-[44px] leading-[1.08]">Indian startups that raised this year, ranked against your background</h2>
             <div className="mt-8 flex items-baseline gap-3">
-              <span className="font-display text-[88px] leading-none tracking-tight">{companies.length}</span>
+              <span className="font-display text-[88px] leading-none tracking-tight"><CountUp value={companies.length} /></span>
               <span className="font-display text-[22px] text-muted">startups</span>
             </div>
             <p className="mt-3 text-[14px] text-muted">
@@ -219,11 +218,11 @@ export default async function Landing() {
             <ButtonLink href="/database" className="mt-6">Browse the database <ArrowRight size={14} /></ButtonLink>
           </div>
           <ul className="grid gap-2.5">
-            {sectors.map(([name, n]) => (
+            {sectors.map(([name, n], si) => (
               <li key={name} className="grid grid-cols-[150px_1fr_28px] items-center gap-3 text-[13px]">
                 <span className="truncate text-muted">{name}</span>
                 <span className="h-2.5 overflow-hidden rounded-sm bg-raised">
-                  <span className="block h-full rounded-sm bg-ink" style={{ width: `${(n / maxSector) * 100}%` }} />
+                  <span className="block h-full origin-left rounded-sm bg-ink transition-transform duration-1000 ease-[var(--ease-out)] [transform:scaleX(0)] group-data-[shown]:[transform:scaleX(var(--w))]" style={{ ["--w" as string]: n / maxSector, transitionDelay: `${300 + si * 80}ms` }} />
                 </span>
                 <span className="text-right font-mono text-xs">{n}</span>
               </li>
@@ -231,8 +230,10 @@ export default async function Landing() {
           </ul>
         </div>
       </section>
+      </Reveal>
 
       {/* Email method */}
+      <Reveal>
       <section className="mx-auto max-w-6xl px-6 py-12">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div>
@@ -259,8 +260,10 @@ export default async function Landing() {
           </dl>
         </div>
       </section>
+      </Reveal>
 
       {/* Difference */}
+      <Reveal>
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="font-display text-[44px] leading-tight">What it does that a mail-merge doesn&apos;t</h2>
         <div className="mt-8 overflow-hidden rounded-xl border border-line bg-card shadow-card">
@@ -278,8 +281,10 @@ export default async function Landing() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* FAQ */}
+      <Reveal>
       <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12">
         <div className="grid gap-10 rounded-2xl border border-line bg-card p-8 shadow-card md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:p-12">
           <h2 className="font-display text-[52px] leading-none">Questions</h2>
@@ -296,14 +301,17 @@ export default async function Landing() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Closing CTA */}
+      <Reveal>
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-8 text-center">
         <h2 className="font-display text-[48px] leading-tight">Ten minutes from resume to your first draft.</h2>
         <ButtonLink href={cta.href} variant="primary" className="mt-6 px-5 py-2.5 text-[14px]">
           {cta.label} <ArrowRight size={16} />
         </ButtonLink>
       </section>
+      </Reveal>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-xs text-muted">

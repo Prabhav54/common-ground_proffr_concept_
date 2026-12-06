@@ -83,11 +83,11 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/20 px-4 pt-[14vh] backdrop-blur-[2px]" onMouseDown={close}>
+    <div className="fixed inset-0 z-50 flex animate-[fade-in_.15s_ease-out] items-start justify-center bg-ink/20 px-4 pt-[14vh] backdrop-blur-[3px]" onMouseDown={close}>
       <div
         role="dialog"
         aria-label="Search founders, startups and pages"
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-line bg-card shadow-pop"
+        className="w-full max-w-xl animate-[pop-in_.2s_var(--ease-out)] overflow-hidden rounded-xl border border-line bg-card shadow-pop"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 border-b border-line px-4">
@@ -129,7 +129,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
                   data-index={i}
                   onMouseMove={() => setActive(i)}
                   onClick={() => go(item)}
-                  className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-left ${i === active ? "bg-raised" : ""}`}
+                  className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-100 ${i === active ? "bg-raised" : ""}`}
                 >
                   <span className="text-muted">{KIND_ICON[item.kind]}</span>
                   <span className="min-w-0 flex-1">
@@ -159,7 +159,7 @@ export function SearchButton() {
   return (
     <button
       onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-      className="mx-2 mt-3 flex w-[calc(100%-1rem)] items-center gap-2 rounded-md border border-line bg-card px-2.5 py-1.5 text-[13px] text-muted shadow-card hover:border-line-strong hover:text-ink"
+      className="press mx-2 mt-3 flex w-[calc(100%-1rem)] items-center gap-2 rounded-md border border-line bg-card px-2.5 py-1.5 text-[13px] text-muted shadow-card hover:border-line-strong hover:text-ink"
     >
       <Search size={14} />
       Search
