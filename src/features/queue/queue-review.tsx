@@ -18,7 +18,7 @@ type Outcome = "sent" | "skipped" | "discarded";
  * place and sends from your Gmail after a confirmation. Keys: J / K to move,
  * S to skip, Shift + Delete to discard.
  */
-export function QueueReview({ items: initial, sender, userAllowed }: { items: QueueItem[]; sender: string | null; userAllowed: string }) {
+export function QueueReview({ items: initial, sender, canConnect, userAllowed }: { items: QueueItem[]; sender: string | null; canConnect: boolean; userAllowed: string }) {
   const router = useRouter();
   const [items, setItems] = useState(initial);
   const [index, setIndex] = useState(0);
@@ -266,7 +266,7 @@ export function QueueReview({ items: initial, sender, userAllowed }: { items: Qu
                 <div className="flex items-center gap-3 text-[13px]">
                   <Chip tone="accent"><Check size={12} /> Sent to {sent[current.id]?.recipient}</Chip>
                   {sent[current.id]?.threadUrl && (
-                    <a href={sent[current.id]!.threadUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-muted underline hover:text-ink">
+                    <a href={sent[current.id]!.threadUrl!} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-muted underline hover:text-ink">
                       Open in Gmail <ExternalLink size={12} />
                     </a>
                   )}
@@ -277,7 +277,10 @@ export function QueueReview({ items: initial, sender, userAllowed }: { items: Qu
                 <>
                   <SendControls
                     sender={sender}
+                    canConnect={canConnect}
                     to={recipients[current.id] ?? ""}
+                    subject={current.subject}
+                    body={current.body}
                     payload={() => payload(current)}
                     disabled={busy}
                     onSent={onSent}

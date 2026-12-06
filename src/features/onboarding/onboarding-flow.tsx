@@ -228,7 +228,7 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
             </div>
           </Step>
 
-          <Step id="send" n={4} done={!!sender} title="Send from your Gmail" meta="Emails go out from your own address, so replies land in your inbox. Nothing sends without your click.">
+          <Step id="send" n={4} done={!!sender || !authEnabled} title="Send from your Gmail" meta="Emails go out from your own address, so replies land in your inbox. Nothing sends without your click.">
             <div className="flex flex-wrap items-center gap-3 p-4">
               {sender ? (
                 <span className="flex items-center gap-2 text-[13px]">
@@ -239,7 +239,9 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
                   <Mail size={14} /> Continue with Google
                 </a>
               ) : (
-                <span className="text-[13px] text-muted">Sending isn&apos;t available right now. You can still draft and copy emails.</span>
+                <span className="flex items-center gap-2 text-[13px] text-muted">
+                  <Check size={15} className="text-good" /> Nothing to set up: each email opens in Gmail, ready to send.
+                </span>
               )}
               <div className="ml-auto">
                 <Button variant="primary" onClick={save} disabled={busy !== null || facts.education.some((e) => e.institution.length < 2)}>

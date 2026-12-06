@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Mail, Send } from "lucide-react";
+import { Check, Copy, ExternalLink, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui";
 
-export type SendResult = { mode: "test" | "founder"; recipient: string; threadUrl: string };
+export type SendResult = { mode: "test" | "founder"; recipient: string; threadUrl: string | null };
 
 /**
  * Send buttons for a draft. Sending always goes through the user's own Gmail;
@@ -13,14 +13,21 @@ export type SendResult = { mode: "test" | "founder"; recipient: string; threadUr
  */
 export function SendControls({
   sender,
+  canConnect,
   to,
+  subject,
+  body,
   payload,
   disabled,
   onSent,
   onError,
 }: {
   sender: string | null;
+  /** Whether Google sign-in is set up. Without it, drafts open in Gmail's compose window instead. */
+  canConnect: boolean;
   to: string;
+  subject: string;
+  body: string;
   payload: () => object;
   disabled?: boolean;
   onSent: (r: SendResult) => void;
@@ -29,6 +36,61 @@ export function SendControls({
   const pathname = usePathname();
   const [busy, setBusy] = useState<"test" | "founder" | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  if (!sender && !canConnect) {
+    const compose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to.trim())}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    async function markSent() {
+      setBusy("founder");
+      const res = await fetch("/api/outreach/mark-sent", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...payload(), to }),
+      });
+      const data = await res.json();
+      setBusy(null);
+      if (!res.ok) return onError(data.error ?? "Could not record the send.");
+      setOpened(false);
+      onSent(data as SendResult);
+    }
+    if (opened) {
+      return (
+        <div className="flex animate-[fade-in_.15s_ease-out] items-center gap-2">
+          <span className="hidden text-xs text-muted sm:inline">Sent it from Gmail?</span>
+          <Button onClick={() => setOpened(false)} disabled={busy !== null}>Not yet</Button>
+          <Button variant="primary" onClick={markSent} disabled={busy !== null}>
+            <Check size={13} /> {busy ? "Saving…" : "Mark as sent"}
+          </Button>
+        </div>
+      );
+    }
+    return (
+      <div className="flex items-center gap-2">
+        <Button
+          onClick={async () => {
+            await navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 1500);
+          }}
+          disabled={disabled}
+          aria-label="Copy email"
+        >
+          {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
+        </Button>
+        <a
+          href={compose}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => setOpened(true)}
+          aria-disabled={disabled || !to.trim()}
+          className={`press inline-flex items-center gap-1.5 rounded-md border border-accent bg-accent px-3 py-1.5 text-[13px] font-semibold text-accent-ink hover:bg-accent-hover ${disabled || !to.trim() ? "pointer-events-none opacity-45" : ""}`}
+        >
+          <Send size={13} /> Open in Gmail <ExternalLink size={11} />
+        </a>
+      </div>
+    );
+  }
 
   if (!sender) {
     return (

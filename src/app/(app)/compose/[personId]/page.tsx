@@ -4,6 +4,7 @@ import { Crumbs, Monogram, TopBar } from "@/components/ui";
 import { getUserId } from "@/lib/session";
 import { requireProfile } from "@/lib/require-profile";
 import { currentSender } from "@/modules/accounts";
+import { authConfig } from "@/lib/auth/config";
 import { generateCandidates } from "@/modules/email-verifier";
 import { getPersonWithCompany } from "@/modules/directory";
 import { getOutreachForPerson } from "@/modules/outreach";
@@ -74,6 +75,7 @@ export default async function ComposePage({ params }: PageProps<"/compose/[perso
           personName={person.name}
           companyName={company.name}
           sender={sender}
+          canConnect={authConfig().enabled}
           suggestedTo={suggestedTo}
           allowedExtra={allowedExtra}
           initial={initial}

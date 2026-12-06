@@ -48,13 +48,13 @@ export async function saveDraft(sessionId: string, input: DraftInput) {
 }
 
 /** Records a real send: who it went to, the Gmail thread, and a follow-up date five days out. */
-export async function markSent(sessionId: string, id: string, sent: { recipient: string; messageId: string; threadUrl: string }) {
+export async function markSent(sessionId: string, id: string, sent: { recipient: string; messageId: string; threadUrl: string | null }) {
   const ts = now();
   await db
     .update(schema.outreach)
     .set({
       testRecipient: sent.recipient,
-      messageId: sent.messageId,
+      messageId: sent.messageId || null,
       previewUrl: sent.threadUrl,
       status: "sent",
       sentAt: ts,

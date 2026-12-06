@@ -16,6 +16,7 @@ type Props = {
   companyName: string;
   /** The signed-in user's Gmail address when sending is connected. */
   sender: string | null;
+  canConnect: boolean;
   /** Best-guess founder address, editable. */
   suggestedTo: string;
   /** Names and labels the user may mention even if no fact lists them. */
@@ -33,7 +34,7 @@ const SIDE: Record<FactUsed["side"], { label: string; dot: string }> = {
 
 type SendState = { kind: "idle" } | { kind: "sent"; result: SendResult } | { kind: "error"; message: string };
 
-export function Composer({ personId, personName, companyName, sender, suggestedTo, allowedExtra, initial }: Props) {
+export function Composer({ personId, personName, companyName, sender, canConnect, suggestedTo, allowedExtra, initial }: Props) {
   const [to, setTo] = useState(suggestedTo);
   const [tone, setTone] = useState<Tone>(initial.tone);
   const [kind, setKind] = useState<DraftKind>(initial.kind);
@@ -210,7 +211,10 @@ export function Composer({ personId, personName, companyName, sender, suggestedT
               </Button>
               <SendControls
                 sender={sender}
+                canConnect={canConnect}
                 to={to}
+                subject={subject}
+                body={body}
                 payload={payload}
                 disabled={!body || !subject}
                 onSent={(result) => setSend({ kind: "sent", result })}
@@ -224,9 +228,11 @@ export function Composer({ personId, personName, companyName, sender, suggestedT
           <Notice tone="good">
             {send.result.mode === "test" ? "Test sent to you at " : "Sent to "}
             <span className="font-mono">{send.result.recipient}</span>.{" "}
-            <a href={send.result.threadUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 underline">
-              Open in Gmail <ExternalLink size={11} />
-            </a>
+            {send.result.threadUrl && (
+              <a href={send.result.threadUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 underline">
+                Open in Gmail <ExternalLink size={11} />
+              </a>
+            )}
             {send.result.mode === "founder" && (
               <>
                 {" "}· <Link href="/tracker" className="underline">Track the follow-up</Link>

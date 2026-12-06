@@ -3,6 +3,7 @@ import { Crumbs, TopBar } from "@/components/ui";
 import { getUserId } from "@/lib/session";
 import { requireProfile } from "@/lib/require-profile";
 import { currentSender } from "@/modules/accounts";
+import { authConfig } from "@/lib/auth/config";
 import { loadQueue } from "@/modules/queue";
 import { QueueReview } from "@/features/queue/queue-review";
 import { profileText } from "@/modules/email-generator/grounding";
@@ -19,7 +20,7 @@ export default async function QueuePage() {
       <TopBar>
         <Crumbs items={[{ label: "Review queue" }]} />
       </TopBar>
-      <QueueReview key={items.map((i) => i.id).join(",")} items={items} sender={sender} userAllowed={userAllowed} />
+      <QueueReview key={items.map((i) => i.id).join(",")} items={items} sender={sender} canConnect={authConfig().enabled} userAllowed={userAllowed} />
     </div>
   );
 }

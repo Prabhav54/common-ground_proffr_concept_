@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
-import { ButtonLink, Fit, Monogram } from "@/components/ui";
+import { ButtonLink, Monogram } from "@/components/ui";
 import { Wordmark } from "@/components/layout/wordmark";
 import { getSessionId } from "@/lib/session";
 import { getProfile } from "@/modules/profile";
@@ -9,8 +9,8 @@ import { loadDirectory, rankDirectory } from "@/modules/directory";
 import { DEMO_PROFILE } from "@/modules/directory/demo-profile";
 import { hiringFor } from "@/modules/hiring";
 import { renderTemplate } from "@/modules/email-generator";
-import { ReasonChips } from "@/features/discover/reason-chips";
 import { Reveal } from "@/components/motion/reveal";
+import { WorkflowDemo } from "@/features/landing/workflow-demo";
 import { CountUp } from "@/components/motion/count-up";
 
 export const metadata: Metadata = { title: { absolute: "Common Ground: cold emails to Indian startup founders, with a reason to reply" } };
@@ -110,45 +110,18 @@ export default async function Landing() {
           </ButtonLink>
           <ButtonLink href="/database" className="px-5 py-2.5 text-[14px]">Browse startups</ButtonLink>
         </div>
-        <p className="mt-4 text-xs text-faint">Free. Sign in with Google. Emails go out from your own Gmail.</p>
+        <p className="mt-4 text-xs text-faint">Free. No sign-up. Emails go out from your own Gmail.</p>
       </div>
       </section>
 
-      {/* Product frame: real founders, ranked for an example student */}
+      {/* Workflow: a 14-second loop through the product, built from real rows */}
       {top?.person && draft && (
-        <section className="mx-auto max-w-6xl animate-[pop-in_.9s_.35s_var(--ease-out)_both] px-6">
-          <div className="rounded-2xl border border-line bg-[linear-gradient(180deg,#fff7f0_0%,#f6f5f0_100%)] p-3 shadow-pop md:p-5">
-            <div className="overflow-hidden rounded-xl border border-line bg-card">
-              <div className="flex items-center gap-2 border-b border-line bg-panel px-4 py-2.5 text-xs text-muted">
-                <span className="flex gap-1.5" aria-hidden><i className="h-2.5 w-2.5 rounded-full bg-line-strong" /><i className="h-2.5 w-2.5 rounded-full bg-line-strong" /><i className="h-2.5 w-2.5 rounded-full bg-line-strong" /></span>
-                <span className="ml-3">Ranked for a sample profile: B.Tech at IIT BHU, Product Analyst intern at Practo</span>
-              </div>
-              <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-                <ul className="divide-y divide-line border-b border-line md:border-b-0 md:border-r">
-                  {demoRows.map((r, i) => (
-                    <li key={r.person!.id} style={{ animationDelay: `${600 + i * 90}ms` }} className={`row-in flex items-center gap-3 px-4 py-3.5 text-left ${i === 0 ? "bg-accent-soft/60 shadow-[inset_2px_0_0_var(--color-accent)]" : ""}`}>
-                      <Monogram name={r.person!.name} size={34} rounded="rounded-full" />
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-[13px] font-medium">{r.person!.name}</div>
-                        <div className="truncate text-xs text-muted">{r.person!.role} · {r.company.name}</div>
-                        <div className="mt-1.5"><ReasonChips reasons={r.reasons} limit={2} /></div>
-                      </div>
-                      <Fit value={r.score} showWord={false} />
-                    </li>
-                  ))}
-                </ul>
-                <div className="p-5 text-left">
-                  <div className="text-xs text-muted">To {top.person.name} · {top.company.name}</div>
-                  <div className="mt-1 text-[15px] font-semibold">{draft.subject}</div>
-                  <p className="mt-3 whitespace-pre-line text-[13px] leading-[1.7] text-ink">{draft.body}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3 text-xs">
-                    <span className="flex items-center gap-1 text-good"><Check size={13} /> Nothing your profile can&apos;t back up</span>
-                    <span className="text-muted">{draft.wordCount} words</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="mx-auto max-w-6xl animate-[pop-in_.9s_.35s_var(--ease-out)_both] px-4 md:px-6">
+          <WorkflowDemo
+            founders={people.length}
+            rows={demoRows.map((r) => ({ id: r.person!.id, name: r.person!.name, role: r.person!.role, company: r.company.name, score: r.score, reasons: r.reasons }))}
+            draft={{ to: top.person.name, company: top.company.name, subject: draft.subject, body: draft.body, words: draft.wordCount }}
+          />
         </section>
       )}
 
