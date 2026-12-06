@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Chip, Crumbs, Monogram, SourceLink, TopBar } from "@/components/ui";
 import { loadDirectory } from "@/modules/directory";
+import { hiringFor } from "@/modules/hiring";
 
 export const metadata: Metadata = { title: "Startup database" };
 
@@ -36,12 +37,12 @@ export default async function DatabasePage() {
   return (
     <>
       <TopBar>
-        <Crumbs items={[{ label: "Startup database" }]} />
+        <Crumbs items={[{ label: "Startups" }]} />
       </TopBar>
       <div className="px-8 pb-10 pt-6">
-        <section className="grid gap-8 rounded-xl border border-line bg-card p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <section className="grid gap-8 rounded-xl border border-line bg-card p-8 shadow-card lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Indian startups that raised recently</h1>
+            <h1 className="font-display text-[40px] leading-tight">Indian startups that raised recently</h1>
             <p className="mt-1 max-w-lg text-[13px] text-muted">
               Built from my own target lists, not a bought list. Every founder fact carries a public source; a blank means I couldn&apos;t source it.
             </p>
@@ -58,8 +59,8 @@ export default async function DatabasePage() {
               {sectors.map(([name, n]) => (
                 <li key={name} className="grid grid-cols-[150px_1fr_28px] items-center gap-3 text-xs">
                   <span className="truncate text-muted">{name}</span>
-                  <span className="h-4 overflow-hidden rounded-sm bg-panel">
-                    <span className="block h-full rounded-sm bg-accent/70" style={{ width: `${(n / maxSector) * 100}%` }} />
+                  <span className="h-4 overflow-hidden rounded-sm bg-raised">
+                    <span className="block h-full rounded-sm bg-ink" style={{ width: `${(n / maxSector) * 100}%` }} />
                   </span>
                   <span className="text-right font-mono tabular-nums">{n}</span>
                 </li>
@@ -68,9 +69,9 @@ export default async function DatabasePage() {
           </div>
         </section>
 
-        <section className="mt-4 overflow-hidden rounded-lg border border-line bg-card">
+        <section className="mt-4 overflow-hidden rounded-lg border border-line bg-card shadow-card">
           <table className="w-full text-left">
-            <thead className="border-b border-line text-[11px] uppercase tracking-wide text-faint">
+            <thead className="border-b border-line bg-panel text-xs text-muted">
               <tr>
                 <th className="px-4 py-2 font-normal">Company</th>
                 <th className="py-2 font-normal">Sector</th>
@@ -78,6 +79,7 @@ export default async function DatabasePage() {
                 <th className="py-2 font-normal">City</th>
                 <th className="py-2 font-normal">Domain</th>
                 <th className="py-2 font-normal">Founders</th>
+                <th className="py-2 font-normal">Open roles</th>
                 <th className="py-2 pr-4 font-normal">Source</th>
               </tr>
             </thead>
@@ -85,7 +87,7 @@ export default async function DatabasePage() {
               {sorted.map((c) => {
                 const founders = peopleByCompany.get(c.id) ?? [];
                 return (
-                  <tr key={c.id} className="align-top hover:bg-panel">
+                  <tr key={c.id} className="align-top hover:bg-panel/70">
                     <td className="px-4 py-2.5">
                       <div className="flex items-start gap-2.5">
                         <Monogram name={c.name} size={28} />
@@ -114,6 +116,9 @@ export default async function DatabasePage() {
                         ))
                       )}
                     </td>
+                    <td className="py-2.5 pr-3 text-xs">
+                      <OpenRoles companyId={c.id} />
+                    </td>
                     <td className="py-2.5 pr-4">{c.sources[0] && <SourceLink href={c.sources[0]} />}</td>
                   </tr>
                 );
@@ -123,5 +128,15 @@ export default async function DatabasePage() {
         </section>
       </div>
     </>
+  );
+}
+
+function OpenRoles({ companyId }: { companyId: string }) {
+  const h = hiringFor(companyId);
+  if (!h?.careersUrl) return <span className="text-faint">—</span>;
+  return (
+    <a href={h.careersUrl} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">
+      {h.roles.length ? `${h.roles.length} listed` : "Careers page"}
+    </a>
   );
 }

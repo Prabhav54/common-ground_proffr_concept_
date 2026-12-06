@@ -110,6 +110,19 @@ function offer(ctx: EmailContext): string {
 }
 
 function ask(tone: Tone, ctx: EmailContext): string {
+  const hiring = ctx.reasons.find((r) => r.kind === "hiring");
+  const opening = hiring?.label.replace(/^Hiring: /, "");
+  if (opening) {
+    // A real opening beats a generic internship ask: name it, then ask about it.
+    switch (tone) {
+      case "direct":
+        return `I saw the ${opening} opening on your careers page. Would you be open to a 15-minute call about it?`;
+      case "curious":
+        return `I saw the ${opening} opening. Could I ask you two questions about what that person would own, over a 15-minute call?`;
+      case "builder":
+        return `Happy to send the work first; I also saw the ${opening} opening and would love to be considered.`;
+    }
+  }
   const role = ctx.profile.targetRoles[0] || ctx.company.bestFitRole;
   switch (tone) {
     case "direct":

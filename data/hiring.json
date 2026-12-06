@@ -1,0 +1,1181 @@
+{
+  "generatedAt": "2026-12-06T12:41:48.575Z",
+  "companies": [
+    {
+      "companyId": "aignosis",
+      "checkedAt": "2026-12-06T12:41:38.546Z",
+      "status": "roles_listed",
+      "careersUrl": "https://aignosis.in/careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Social Media Manager",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "SEO Specialist",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Lead / Senior (Team Lead)",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Lead Engineer",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Entry-Level / Intern",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "HR Intern",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Medical Representative",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Territory Sales Engineer",
+          "url": "https://aignosis.in/careers",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "beco",
+      "checkedAt": "2026-12-06T12:41:45.009Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "blissclub",
+      "checkedAt": "2026-12-06T12:41:36.455Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "butterfly",
+      "checkedAt": "2026-12-06T12:41:33.777Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.butterflylearnings.com/career",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "carpl",
+      "checkedAt": "2026-12-06T12:41:34.166Z",
+      "status": "roles_listed",
+      "careersUrl": "https://carpl.ai/careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Customer Success Executive",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Product Marketing Analyst",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Associate – Product",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Implementation Engineer",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Director – Product",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "IT Executive",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Recruiter",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Sales Associate",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Analyst, GTM",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Language Specialist – Brazilian Portuguese (LATAM Sales Support)",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Inside Sales & Demand Gen Specialist",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Security Engineer",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Staff Engineer",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "L1/L2 Support Engineer",
+          "url": "https://carpl.ai/careers",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "cent",
+      "checkedAt": "2026-12-06T12:41:44.750Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "clinikally",
+      "checkedAt": "2026-12-06T12:41:45.091Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "cradlewise",
+      "checkedAt": "2026-12-06T12:41:33.140Z",
+      "status": "careers_page",
+      "careersUrl": "https://cradlewise.com/en-IN/careers",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "curvetai",
+      "checkedAt": "2026-12-06T12:41:40.289Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "darwinbox",
+      "checkedAt": "2026-12-06T12:41:43.860Z",
+      "status": "blocked_by_robots",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "definedge",
+      "checkedAt": "2026-12-06T12:41:38.208Z",
+      "status": "blocked_by_robots",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "demoverse",
+      "checkedAt": "2026-12-06T12:41:41.909Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "dialflo",
+      "checkedAt": "2026-12-06T12:41:40.093Z",
+      "status": "careers_page",
+      "careersUrl": "https://forms.gle/mjgrEvqrRo25ut46A",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "digitalpaani",
+      "checkedAt": "2026-12-06T12:41:38.468Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "ecosys",
+      "checkedAt": "2026-12-06T12:41:42.537Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "ema",
+      "checkedAt": "2026-12-06T12:41:42.942Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.ema.ai/careers",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "firi",
+      "checkedAt": "2026-12-06T12:41:30.246Z",
+      "status": "roles_listed",
+      "careersUrl": "https://jobs.shopfiri.com/",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Software Engineer, Backend",
+          "url": "https://jobs.shopfiri.com/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Engineer, Machine Learning & AI",
+          "url": "https://jobs.shopfiri.com/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Engineer, Frontend",
+          "url": "https://jobs.shopfiri.com/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Product Designer",
+          "url": "https://jobs.shopfiri.com/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Frontend Lead",
+          "url": "https://jobs.shopfiri.com/",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "firstclub",
+      "checkedAt": "2026-12-06T12:41:29.074Z",
+      "status": "careers_page",
+      "careersUrl": "https://firstclub.greythr.com/hire/jobs/",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "fixxly",
+      "checkedAt": "2026-12-06T12:41:29.075Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "freightfox",
+      "checkedAt": "2026-12-06T12:41:31.187Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "fundly",
+      "checkedAt": "2026-12-06T12:41:31.387Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "getvantage",
+      "checkedAt": "2026-12-06T12:41:31.523Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "graphai",
+      "checkedAt": "2026-12-06T12:41:33.136Z",
+      "status": "roles_listed",
+      "careersUrl": "https://graphsafety.ai/careers/",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Associate Product Support Engineer (L1)",
+          "url": "https://graphsafety.ai/careers/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Full-stack Developer",
+          "url": "https://graphsafety.ai/careers/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Infrastructure & Enterprise Applications Engineer",
+          "url": "https://graphsafety.ai/careers/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Enterprise Sales Executive",
+          "url": "https://graphsafety.ai/careers/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Quality Assurance Engineer",
+          "url": "https://graphsafety.ai/careers/",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Technical Support Executive",
+          "url": "https://graphsafety.ai/careers/",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "groyyo",
+      "checkedAt": "2026-12-06T12:41:31.817Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "homerun",
+      "checkedAt": "2026-12-06T12:41:29.629Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "inrisk",
+      "checkedAt": "2026-12-06T12:41:29.035Z",
+      "status": "careers_page",
+      "careersUrl": "https://inrisklabs.com/careers",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "instaastro",
+      "checkedAt": "2026-12-06T12:41:35.481Z",
+      "status": "careers_page",
+      "careersUrl": "https://instaastro.com/shop/career",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "iztri",
+      "checkedAt": "2026-12-06T12:41:42.232Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "keploy",
+      "checkedAt": "2026-12-06T12:41:42.876Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "kiddo",
+      "checkedAt": "2026-12-06T12:41:39.304Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "lissun",
+      "checkedAt": "2026-12-06T12:41:33.566Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "matiks",
+      "checkedAt": "2026-12-06T12:41:37.056Z",
+      "status": "no_site",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "medulance",
+      "checkedAt": "2026-12-06T12:41:33.293Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "mojro",
+      "checkedAt": "2026-12-06T12:41:31.107Z",
+      "status": "careers_page",
+      "careersUrl": "https://mojro.greythr.com/hire/jobs/",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "mokobara",
+      "checkedAt": "2026-12-06T12:41:44.590Z",
+      "status": "careers_page",
+      "careersUrl": "mailto:careers@mokobara.com",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "myrx",
+      "checkedAt": "2026-12-06T12:41:39.932Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "neuralkart",
+      "checkedAt": "2026-12-06T12:41:34.788Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "oorjaa",
+      "checkedAt": "2026-12-06T12:41:38.337Z",
+      "status": "careers_page",
+      "careersUrl": "https://oorjaa.tech/careers",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "ownly",
+      "checkedAt": "2026-12-06T12:41:45.505Z",
+      "status": "roles_listed",
+      "careersUrl": "https://rapido.bike/Careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Product Analyst",
+          "url": "https://rapido.bike/Careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Senior Product Engineer",
+          "url": "https://rapido.bike/Careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Graphic Designer",
+          "url": "https://rapido.bike/Careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Technical Support Engineer",
+          "url": "https://rapido.bike/Careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Cluster Manager",
+          "url": "https://rapido.bike/Careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "ORM Specialist",
+          "url": "https://rapido.bike/Careers",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "peakflo",
+      "checkedAt": "2026-12-06T12:41:45.544Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.ycombinator.com/companies/peakflo/jobs",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "peeko",
+      "checkedAt": "2026-12-06T12:41:29.072Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "pinegap",
+      "checkedAt": "2026-12-06T12:41:31.665Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "pixxel",
+      "checkedAt": "2026-12-06T12:41:44.283Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.pixxel.space/careers",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "plazza",
+      "checkedAt": "2026-12-06T12:41:29.592Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "pronto",
+      "checkedAt": "2026-12-06T12:41:37.485Z",
+      "status": "careers_page",
+      "careersUrl": "mailto:careers@withpronto.com",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "reodev",
+      "checkedAt": "2026-12-06T12:41:32.534Z",
+      "status": "roles_listed",
+      "careersUrl": "https://www.reo.dev/careers",
+      "board": "ashby",
+      "rolesFrom": "board",
+      "roles": [
+        {
+          "title": "Experienced SDRs, US Market - Cold Calling Specialist - 02",
+          "url": "https://jobs.ashbyhq.com/reo-dev/8a97b8ba-db1a-4cad-bc56-afdd11eedb59",
+          "location": "Bengaluru",
+          "team": "GTM"
+        },
+        {
+          "title": "Technical Account Manager",
+          "url": "https://jobs.ashbyhq.com/reo-dev/0f025daa-b9ac-4f26-ab02-5edd081113c5",
+          "location": "Bengaluru",
+          "team": "Customer Success "
+        },
+        {
+          "title": "Enterprise SDR, US Market",
+          "url": "https://jobs.ashbyhq.com/reo-dev/8282eaef-be91-41f9-99d8-ecd934ca9b14",
+          "location": "Bengaluru",
+          "team": "GTM"
+        },
+        {
+          "title": "Growth Content Marketer",
+          "url": "https://jobs.ashbyhq.com/reo-dev/463e5983-b8e6-453c-9609-4bf908bcd460",
+          "location": "Bengaluru",
+          "team": "Marketing"
+        },
+        {
+          "title": "GTM Engineer",
+          "url": "https://jobs.ashbyhq.com/reo-dev/32ddb864-06d0-4e43-9efe-36ac620a9618",
+          "location": "Bengaluru",
+          "team": "Marketing"
+        },
+        {
+          "title": "Growth Marketing Intern",
+          "url": "https://jobs.ashbyhq.com/reo-dev/eefa3cdd-f16d-4d6d-847e-8fc8b698a5f5",
+          "location": "Bengaluru",
+          "team": "Marketing"
+        },
+        {
+          "title": "SEO & AEO Growth Lead",
+          "url": "https://jobs.ashbyhq.com/reo-dev/e3351513-470f-4883-9cc3-377ff1a973ac",
+          "location": "Bengaluru",
+          "team": "Marketing"
+        },
+        {
+          "title": "Head, Performance Marketing",
+          "url": "https://jobs.ashbyhq.com/reo-dev/c01f53e7-cb29-4553-82b8-68caf8b3aa76",
+          "location": "Bengaluru",
+          "team": "Marketing"
+        }
+      ]
+    },
+    {
+      "companyId": "revrag",
+      "checkedAt": "2026-12-06T12:41:44.817Z",
+      "status": "roles_listed",
+      "careersUrl": "https://www.revrag.ai/careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Agent SDK Lead",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Senior DevSecOps Engineer",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Development Engineer (SDE 2)",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Development Engineer (Frontend & Mobile)",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Developer Intern (Backend)",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Developer Intern (Frontend)",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "DevSecOps Intern",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Senior AI Engineer",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Data Scientist Intern",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "AI Engineer Intern",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Product Design Intern",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "AI Product Analyst Intern",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "QA Automation Engineer",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "AI Conversation Analyst",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Customer Success Intern",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Growth Associate (Content & Community)",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Account Executive (BFSI)",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Sales Development Representative (BFSI)",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Senior Forward Deployed Engineer",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Forward Deployed Engineer",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Forward Deployed Engineer (FDE) Intern",
+          "url": "https://www.revrag.ai/careers",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "revspot",
+      "checkedAt": "2026-12-06T12:41:36.920Z",
+      "status": "careers_page",
+      "careersUrl": "https://revspot.ai/careers.html",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "rezolv",
+      "checkedAt": "2026-12-06T12:41:29.073Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "ringg",
+      "checkedAt": "2026-12-06T12:41:32.540Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.ringg.ai/careers",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "runable",
+      "checkedAt": "2026-12-06T12:41:32.570Z",
+      "status": "roles_listed",
+      "careersUrl": "https://runable.com/careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Forward Deployed Engineer",
+          "url": "https://runable.com/careers/forward-deployed-engineer",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Product Designer",
+          "url": "https://runable.com/careers/product-designer",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Engineer (Compliance, Billing & Identity)",
+          "url": "https://runable.com/careers/software-engineer-compliance-billing-identity",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Software Engineer (Managed Services)",
+          "url": "https://runable.com/careers/software-engineer-managed-services",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Infrastructure / Platform Engineer",
+          "url": "https://runable.com/careers/infrastructure-platform-engineer",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Product Engineer (Payments)",
+          "url": "https://runable.com/careers/product-engineer-payments",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "GTM Intern (Brand & New Distribution)",
+          "url": "https://runable.com/careers/gtm-intern-brand-new-distribution",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Security Engineer",
+          "url": "https://runable.com/careers/security-engineer",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "sidsfarm",
+      "checkedAt": "2026-12-06T12:41:34.880Z",
+      "status": "roles_listed",
+      "careersUrl": "https://sidsfarm.com/pages/careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Sales Executive",
+          "url": "https://sidsfarm.com/pages/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Key Account Manager",
+          "url": "https://sidsfarm.com/pages/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Executive",
+          "url": "https://sidsfarm.com/pages/careers",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "simpleenergy",
+      "checkedAt": "2026-12-06T12:41:44.303Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "smallest",
+      "checkedAt": "2026-12-06T12:41:32.372Z",
+      "status": "roles_listed",
+      "careersUrl": "https://smallest.ai/careers",
+      "board": "ashby",
+      "rolesFrom": "board",
+      "roles": [
+        {
+          "title": "Manager - Finance and Accounts",
+          "url": "https://jobs.ashbyhq.com/smallest/f85b6c92-05ad-4507-a35a-d866a5b158c0",
+          "location": "Mumbai",
+          "team": "Finance"
+        },
+        {
+          "title": "Software Engineer - Systems and Reliablity",
+          "url": "https://jobs.ashbyhq.com/smallest/f0879803-4119-4278-bcfc-4f0b25df943b",
+          "location": "Bengaluru",
+          "team": "Engineering"
+        }
+      ]
+    },
+    {
+      "companyId": "snabbit",
+      "checkedAt": "2026-12-06T12:41:37.865Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.linkedin.com/company/justsnabbit/jobs/",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "stockgro",
+      "checkedAt": "2026-12-06T12:41:38.201Z",
+      "status": "blocked_by_robots",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "superleap",
+      "checkedAt": "2026-12-06T12:41:36.490Z",
+      "status": "roles_listed",
+      "careersUrl": "https://superleap.com/careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Senior Software Engineer",
+          "url": "https://superleap.com/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "HR Manager",
+          "url": "https://superleap.com/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Head of Growth & Marketing",
+          "url": "https://superleap.com/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Backend Developer",
+          "url": "https://superleap.com/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Product Designer",
+          "url": "https://superleap.com/careers",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Account Executive",
+          "url": "https://superleap.com/careers",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "swish",
+      "checkedAt": "2026-12-06T12:41:29.076Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.linkedin.com/company/justswish/jobs/",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "thirdwave",
+      "checkedAt": "2026-12-06T12:41:45.787Z",
+      "status": "careers_page",
+      "careersUrl": "https://thirdwavecoffee.in/pages/career",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "thirtysundays",
+      "checkedAt": "2026-12-06T12:41:35.584Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "timbuckdo",
+      "checkedAt": "2026-12-06T12:41:38.824Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "trucksup",
+      "checkedAt": "2026-12-06T12:41:30.717Z",
+      "status": "careers_page",
+      "careersUrl": "mailto:careers@trucksup.com",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "ultrahuman",
+      "checkedAt": "2026-12-06T12:41:42.574Z",
+      "status": "blocked_by_robots",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "ultraviolette",
+      "checkedAt": "2026-12-06T12:41:44.426Z",
+      "status": "careers_page",
+      "careersUrl": "https://www.ultraviolette.com/careers",
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "unveilrai",
+      "checkedAt": "2026-12-06T12:41:40.865Z",
+      "status": "roles_listed",
+      "careersUrl": "https://unveilrai.com/careers",
+      "board": null,
+      "rolesFrom": "page",
+      "roles": [
+        {
+          "title": "Lead estimator",
+          "url": "https://unveilrai.com/estimate",
+          "location": null,
+          "team": null
+        },
+        {
+          "title": "Sales Development Representative (SDR)",
+          "url": "https://unveilrai.com/careers",
+          "location": null,
+          "team": null
+        }
+      ]
+    },
+    {
+      "companyId": "vaaree",
+      "checkedAt": "2026-12-06T12:41:35.417Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "weekday",
+      "checkedAt": "2026-12-06T12:41:46.452Z",
+      "status": "careers_page",
+      "careersUrl": "https://apply.workable.com/weekday-1",
+      "board": "workable",
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "ynos",
+      "checkedAt": "2026-12-06T12:41:38.218Z",
+      "status": "blocked_by_robots",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "yolearn",
+      "checkedAt": "2026-12-06T12:41:37.329Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    },
+    {
+      "companyId": "zaperon",
+      "checkedAt": "2026-12-06T12:41:38.681Z",
+      "status": "no_careers_link",
+      "careersUrl": null,
+      "board": null,
+      "rolesFrom": null,
+      "roles": []
+    }
+  ]
+}

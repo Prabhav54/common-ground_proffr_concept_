@@ -9,6 +9,8 @@ export type MatchCompany = {
   teardownIdea: string;
   bestFitRole: string;
   milestones: string[];
+  /** Open roles read from the company's careers page or job board, when known. */
+  openRoles?: { title: string; url: string }[];
 };
 
 export type MatchPerson = {
@@ -30,6 +32,7 @@ export type ReasonKind =
   | "sector"
   | "stage"
   | "city"
+  | "hiring"
   | "text";
 
 export type MatchReason = {
@@ -39,6 +42,8 @@ export type MatchReason = {
   /** One line of evidence naming both sides. */
   detail: string;
   points: number;
+  /** Where the evidence can be checked, when it came from a page. */
+  source?: string;
 };
 
 export type MatchResult = {

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Briefcase, Building2, Calendar, Globe, GraduationCap, Layers, Link2, MapPin, PenLine, Sparkles, Star, Target, Wallet } from "lucide-react";
-import { ButtonLink, Chip, Crumbs, Monogram, Property, ScoreRing, SourceLink, TopBar } from "@/components/ui";
+import { Briefcase, Building2, Calendar, Globe, GraduationCap, Layers, Link2, MapPin, PenLine, Sparkles, Star, Target, Wallet, BriefcaseBusiness } from "lucide-react";
+import { ButtonLink, Chip, Crumbs, Monogram, Fit, Property, SourceLink, TopBar } from "@/components/ui";
 import { Cover } from "@/components/ui/cover";
 import { getSessionId } from "@/lib/session";
 import { getProfile } from "@/modules/profile";
 import { getPersonWithCompany, matchForPerson, verifyPersonEmail } from "@/modules/directory";
 import { getOutreachForPerson } from "@/modules/outreach";
+import { hiringFor } from "@/modules/hiring";
 import { EmailFinder } from "@/features/people/email-finder";
 import { ReasonList } from "@/features/discover/reason-chips";
 import { STATUS_LABELS, type OutreachStatus } from "@/types/outreach";
@@ -23,12 +24,12 @@ function Missing({ children = "Not found" }: { children?: string }) {
 
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-lg border border-line bg-card">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3 text-[13px] font-semibold">
+    <section className="rounded-lg border border-line bg-card shadow-card">
+      <div className="flex items-center gap-2 border-b border-line px-5 py-3 text-[13px] font-semibold">
         <span className="text-muted">{icon}</span>
         {title}
       </div>
-      <div className="px-4 py-3">{children}</div>
+      <div className="px-5 py-4">{children}</div>
     </section>
   );
 }
@@ -39,6 +40,7 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
   const [found, profile, outreach] = await Promise.all([getPersonWithCompany(id), getProfile(sessionId), getOutreachForPerson(sessionId, id)]);
   if (!found) notFound();
   const { person, company, colleagues } = found;
+  const hiring = hiringFor(company.id);
   const [match, verification] = await Promise.all([
     matchForPerson(profile?.facts ?? null, id),
     company.domain ? verifyPersonEmail(person, company.domain) : null,
@@ -67,18 +69,18 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
           <div className="relative z-10 -mt-12 flex items-end justify-between gap-4">
             <Monogram name={person.name} size={96} rounded="rounded-2xl" className="ring-4 ring-page" />
             {match && (
-              <div className="mb-1 flex items-center gap-3 rounded-lg border border-line bg-card px-3 py-2">
-                <ScoreRing value={match.score} size={40} />
-                <div className="text-xs leading-tight">
-                  <div className="font-medium">Fit score</div>
+              <div className="mb-1 flex items-center gap-3 rounded-lg border border-line bg-card px-3.5 py-2 shadow-card">
+                <Fit value={match.score} />
+                <div className="border-l border-line pl-3 text-xs leading-tight">
+                  <div className="font-medium">{match.score} points of shared facts</div>
                   <div className="text-muted">#{match.rank} of the founders in the database</div>
                 </div>
               </div>
             )}
           </div>
 
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight">{person.name}</h1>
-          <p className="mt-0.5 text-muted">
+          <h1 className="mt-4 font-display text-[44px] leading-none">{person.name}</h1>
+          <p className="mt-2 text-muted">
             {person.role} at <span className="text-ink">{company.name}</span>
           </p>
 
@@ -174,8 +176,30 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
             domain={company.domain}
             initial={verification && { ...verification, domainVerified: company.domainVerified }}
           />
+          {hiring && hiring.careersUrl && (
+            <section className="rounded-lg border border-line bg-card shadow-card">
+              <div className="flex items-center gap-2 border-b border-line px-4 py-3 text-[13px] font-semibold">
+                <BriefcaseBusiness size={14} className="text-muted" /> Open roles at {company.name}
+              </div>
+              <div className="px-4 py-3 text-[13px]">
+                {hiring.roles.length ? (
+                  <ul className="grid gap-1.5">
+                    {hiring.roles.slice(0, 8).map((r) => (
+                      <li key={r.title}><a href={r.url} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">{r.title}</a></li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-muted">They have a careers page, but its roles aren&apos;t readable without running their scripts.</p>
+                )}
+                <p className="mt-3 text-xs text-faint">
+                  {hiring.rolesFrom === "board" ? "From their job board's public listing" : hiring.rolesFrom === "page" ? "Read from their careers page" : "Link only"}, checked {new Date(hiring.checkedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}.{" "}
+                  <a href={hiring.careersUrl} target="_blank" rel="noreferrer" className="underline">Open</a>
+                </p>
+              </div>
+            </section>
+          )}
           {colleagues.length > 0 && (
-            <section className="rounded-lg border border-line bg-card">
+            <section className="rounded-lg border border-line bg-card shadow-card">
               <div className="border-b border-line px-4 py-3 text-[13px] font-semibold">Also at {company.name}</div>
               <ul>
                 {colleagues.map((c) => (

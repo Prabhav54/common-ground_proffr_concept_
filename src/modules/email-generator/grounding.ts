@@ -7,7 +7,9 @@
 const ALLOWED_WORDS = new Set(
   ("hi hello hey dear thanks thank best regards cheers would could can i i'm i'd i've i'll we we're you your " +
     "if happy before after saw following quick short recently also either a an the my our is it this that " +
-    "monday tuesday wednesday thursday friday next week internship intern call re fyi ps")
+    "monday tuesday wednesday thursday friday next week internship intern call re fyi ps " +
+    // Words the template itself starts sentences with.
+    "one recent project share overlap news thanks looking")
     .split(" "),
 );
 

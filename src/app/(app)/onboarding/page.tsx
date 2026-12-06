@@ -19,26 +19,26 @@ export default async function OnboardingPage() {
       <div className="px-8 pb-10 pt-8">
         <header className="mb-8 grid max-w-5xl gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight">Start with your resume.</h1>
+            <h1 className="font-display text-[48px] leading-[1.05]">Start with your resume.</h1>
             <p className="mt-3 max-w-xl text-[14px] text-muted">
               It reads your college, internships, projects and skills, and you say what you&apos;re looking for. Nothing is guessed: you can fix every fact before
               anything is ranked or written.
             </p>
           </div>
-          <dl className="flex gap-6 rounded-lg border border-line bg-card px-5 py-4">
+          <dl className="flex gap-6 rounded-lg border border-line bg-card px-5 py-4 shadow-card">
             <div>
               <dt className="text-xs text-muted">founders</dt>
-              <dd className="text-3xl font-semibold tabular-nums">{people.length}</dd>
+              <dd className="font-display text-[40px] leading-none">{people.length}</dd>
             </div>
             <div className="w-px bg-line" />
             <div>
               <dt className="text-xs text-muted">startups</dt>
-              <dd className="text-3xl font-semibold tabular-nums">{companies.length}</dd>
+              <dd className="font-display text-[40px] leading-none">{companies.length}</dd>
             </div>
             <div className="w-px bg-line" />
             <div>
               <dt className="text-xs text-muted">researched</dt>
-              <dd className="text-3xl font-semibold tabular-nums">{researched}</dd>
+              <dd className="font-display text-[40px] leading-none">{researched}</dd>
             </div>
           </dl>
         </header>

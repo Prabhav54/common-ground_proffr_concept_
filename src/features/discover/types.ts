@@ -27,4 +27,6 @@ export type DiscoverRow = {
     hook: string;
     domain: string | null;
   };
+  /** From the careers-page check: open roles when readable, else just the link. */
+  hiring: { careersUrl: string | null; roles: { title: string; url: string }[] } | null;
 };

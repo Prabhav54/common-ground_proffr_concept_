@@ -4,15 +4,15 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const BUTTON: Record<Variant, string> = {
-  // The orange pill is the one loud button per screen.
-  primary: "rounded-full bg-accent font-semibold text-accent-ink border-accent hover:bg-[#ff8240]",
-  secondary: "rounded-md bg-raised text-ink border-line-strong hover:bg-hover",
-  ghost: "rounded-md bg-transparent text-muted border-transparent hover:text-ink hover:bg-raised",
-  danger: "rounded-md bg-raised text-bad border-line-strong hover:bg-bad-soft",
+  // Orange is the one main action per screen.
+  primary: "bg-accent text-accent-ink border-accent font-semibold shadow-[0_1px_0_rgb(0_0_0/0.08),inset_0_1px_0_rgb(255_255_255/0.18)] hover:bg-accent-hover",
+  secondary: "bg-card text-ink border-line-strong shadow-card hover:bg-raised",
+  ghost: "bg-transparent text-muted border-transparent hover:text-ink hover:bg-raised",
+  danger: "bg-card text-bad border-line-strong hover:bg-bad-soft",
 };
 
 const BASE_BUTTON =
-  "inline-flex items-center justify-center gap-1.5 border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-45";
 
 export function Button({ variant = "secondary", className = "", ...props }: ComponentProps<"button"> & { variant?: Variant }) {
   return <button className={`${BASE_BUTTON} ${BUTTON[variant]} ${className}`} {...props} />;
@@ -22,16 +22,35 @@ export function ButtonLink({ variant = "secondary", className = "", ...props }: 
   return <Link className={`${BASE_BUTTON} ${BUTTON[variant]} ${className}`} {...props} />;
 }
 
-/** The strip across the top of every screen: tabs or breadcrumbs on the left, actions on the right. */
+/** The strip across the top of every screen: breadcrumbs or tabs on the left, actions on the right. */
 export function TopBar({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="sticky top-0 z-20 flex h-12 items-center justify-between gap-4 border-b border-line bg-page/95 px-5 backdrop-blur">
+    <div className="sticky top-0 z-20 flex h-12 items-center justify-between gap-4 border-b border-line bg-page/90 px-6 backdrop-blur">
       <div className="flex min-w-0 items-center gap-1">{children}</div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </div>
   );
 }
 
+/** Page heading: serif title, one line of context, actions on the right. */
+export function PageTitle({ title, sub, actions }: { title: ReactNode; sub?: ReactNode; actions?: ReactNode }) {
+  return (
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+        <h1 className="font-display text-[40px] leading-[1.05] tracking-[-0.01em]">{title}</h1>
+        {sub && <p className="mt-2 max-w-2xl text-[14px] text-muted">{sub}</p>}
+      </div>
+      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+    </header>
+  );
+}
+
+/** White card with a hairline border. */
+export function Surface({ className = "", ...props }: ComponentProps<"div">) {
+  return <div className={`rounded-lg border border-line bg-card shadow-card ${className}`} {...props} />;
+}
+
+/** Underlined tab, for switching views inside one screen. */
 export function TabPill({
   active,
   count,
@@ -42,16 +61,14 @@ export function TabPill({
   return (
     <button
       type="button"
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] transition-colors ${
-        active ? "bg-raised text-ink ring-1 ring-line-strong" : "text-muted hover:text-ink"
+      className={`relative inline-flex h-12 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${
+        active ? "font-medium text-ink after:absolute after:inset-x-2 after:bottom-[-1px] after:h-[2px] after:bg-accent" : "text-muted hover:text-ink"
       }`}
       {...props}
     >
       {icon}
       {children}
-      {count !== undefined && (
-        <span className={`rounded-full px-1.5 font-mono text-[11px] ${active ? "bg-hover text-ink" : "bg-raised text-muted"}`}>{count}</span>
-      )}
+      {count !== undefined && <span className={`font-mono text-[11px] ${active ? "text-ink" : "text-faint"}`}>{count}</span>}
     </button>
   );
 }
@@ -65,7 +82,7 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
           {item.href ? (
             <Link href={item.href} className="truncate text-muted hover:text-ink">{item.label}</Link>
           ) : (
-            <span className="truncate text-ink">{item.label}</span>
+            <span className="truncate font-medium text-ink">{item.label}</span>
           )}
         </span>
       ))}
@@ -73,21 +90,22 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
   );
 }
 
-export type Tone = "neutral" | "accent" | "warn" | "bad" | "good" | "violet" | "sky";
+export type Tone = "neutral" | "accent" | "warn" | "bad" | "good" | "violet" | "sky" | "teal";
 const TONE_CLASS: Record<Tone, string> = {
-  neutral: "border-line-strong bg-raised text-muted",
-  accent: "border-accent/30 bg-accent-soft text-accent",
-  warn: "border-warn/30 bg-warn-soft text-warn",
-  bad: "border-bad/30 bg-bad-soft text-bad",
-  good: "border-good/30 bg-good-soft text-good",
-  violet: "border-violet/30 bg-violet-soft text-violet",
-  sky: "border-sky/30 bg-sky-soft text-sky",
+  neutral: "border-line bg-raised text-muted",
+  accent: "border-accent/25 bg-accent-soft text-accent-hover",
+  warn: "border-warn/20 bg-warn-soft text-warn",
+  bad: "border-bad/20 bg-bad-soft text-bad",
+  good: "border-good/20 bg-good-soft text-good",
+  violet: "border-violet/20 bg-violet-soft text-violet",
+  sky: "border-sky/20 bg-sky-soft text-sky",
+  teal: "border-teal/20 bg-teal-soft text-teal",
 };
 
 export function Chip({ tone = "neutral", mono = false, className = "", ...props }: ComponentProps<"span"> & { tone?: Tone; mono?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-px text-xs ${mono ? "font-mono" : ""} ${TONE_CLASS[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-px text-xs font-medium ${mono ? "font-mono" : ""} ${TONE_CLASS[tone]} ${className}`}
       {...props}
     />
   );
@@ -104,7 +122,7 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
 }
 
 const INPUT =
-  "rounded-md border border-line-strong bg-panel px-2.5 py-1.5 text-[13px] text-ink placeholder:text-faint focus:border-accent focus:outline-none";
+  "rounded-md border border-line-strong bg-card px-2.5 py-1.5 text-[13px] text-ink placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15";
 
 export function Input({ className = "", ...props }: ComponentProps<"input">) {
   return <input className={`${INPUT} ${className}`} {...props} />;
@@ -118,18 +136,29 @@ export function Select({ className = "", ...props }: ComponentProps<"select">) {
   return <select className={`${INPUT} pr-7 ${className}`} {...props} />;
 }
 
-/** Score as a ring: the number is what people read, the arc is for scanning a long list. */
-export function ScoreRing({ value, size = 34 }: { value: number; size?: number }) {
-  const r = (size - 4) / 2;
-  const c = 2 * Math.PI * r;
-  const color = value >= 40 ? "var(--color-accent)" : value >= 20 ? "var(--color-sky)" : value > 0 ? "var(--color-muted)" : "var(--color-faint)";
+/**
+ * How strong a match is, in words and five bars. Scores add up the shared
+ * facts (out of 100), and few people share everything, so the raw number
+ * reads harsher than it is: the word is what to read.
+ */
+export function fitLevel(score: number): { bars: number; word: string } {
+  if (score >= 45) return { bars: 5, word: "Strong" };
+  if (score >= 32) return { bars: 4, word: "Good" };
+  if (score >= 20) return { bars: 3, word: "Fair" };
+  if (score > 0) return { bars: score >= 10 ? 2 : 1, word: "Light" };
+  return { bars: 0, word: "None" };
+}
+
+export function Fit({ value, showWord = true, className = "" }: { value: number; showWord?: boolean; className?: string }) {
+  const { bars, word } = fitLevel(value);
   return (
-    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-line-strong)" strokeWidth="2.5" />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeDasharray={`${(value / 100) * c} ${c}`} />
-      </svg>
-      <span className="absolute font-mono text-[11px] tabular-nums">{value}</span>
+    <span className={`inline-flex items-center gap-2 ${className}`} title={`${value} of 100 points from shared facts`}>
+      <span className="flex items-end gap-[2px]" aria-hidden>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span key={i} className={`w-[3px] rounded-[1px] ${i < bars ? (bars >= 4 ? "bg-accent" : "bg-ink") : "bg-line-strong"}`} style={{ height: 6 + i * 2 }} />
+        ))}
+      </span>
+      {showWord && <span className={`text-xs ${bars >= 4 ? "font-medium text-accent-hover" : "text-muted"}`}>{word}</span>}
     </span>
   );
 }
@@ -140,7 +169,7 @@ function hueOf(text: string): number {
   return h;
 }
 
-/** A coloured initials tile. Same name, same colour, so a company is recognisable across screens. */
+/** Initials on a soft tint. Same name, same colour, so a company or person is recognisable across screens. */
 export function Monogram({ name, size = 32, rounded = "rounded-md", className = "" }: { name: string; size?: number; rounded?: string; className?: string }) {
   const initials = name
     .replace(/[^A-Za-z0-9 ]/g, " ")
@@ -156,10 +185,10 @@ export function Monogram({ name, size = 32, rounded = "rounded-md", className = 
       style={{
         width: size,
         height: size,
-        fontSize: Math.round(size * 0.38),
-        background: `hsl(${hue} 45% 18%)`,
-        color: `hsl(${hue} 85% 78%)`,
-        boxShadow: `inset 0 0 0 1px hsl(${hue} 50% 30%)`,
+        fontSize: Math.round(size * 0.36),
+        background: `hsl(${hue} 60% 94%)`,
+        color: `hsl(${hue} 45% 32%)`,
+        boxShadow: `inset 0 0 0 1px hsl(${hue} 40% 86%)`,
       }}
     >
       {initials || "?"}
@@ -171,10 +200,10 @@ export function hueFor(name: string) {
   return hueOf(name);
 }
 
-/** Notion-style property rows: icon + label on the left, value on the right. */
+/** Property rows: icon + label on the left, value on the right. */
 export function Property({ icon, label, children }: { icon?: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[150px_1fr] items-start gap-3 py-1.5 text-[13px]">
+    <div className="grid grid-cols-[140px_1fr] items-start gap-3 py-1.5 text-[13px]">
       <div className="flex items-center gap-2 text-muted">
         <span className="text-faint">{icon}</span>
         {label}
@@ -192,8 +221,8 @@ export function Empty({ title, children, icon }: { title: string; children?: Rea
   return (
     <div className="flex flex-col items-center px-6 py-14 text-center">
       {icon && <div className="mb-3 text-faint">{icon}</div>}
-      <div className="font-medium">{title}</div>
-      {children && <div className="mt-1 max-w-sm text-muted">{children}</div>}
+      <div className="font-display text-2xl">{title}</div>
+      {children && <div className="mt-1.5 max-w-sm text-[13px] text-muted">{children}</div>}
     </div>
   );
 }

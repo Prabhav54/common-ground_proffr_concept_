@@ -78,7 +78,7 @@ export default async function ComposePage({ params }: PageProps<"/compose/[perso
         <div className="mb-5 flex items-center gap-3">
           <Monogram name={company.name} size={40} rounded="rounded-lg" />
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Email to {person.name}</h1>
+            <h1 className="font-display text-[34px] leading-tight">Email to {person.name}</h1>
             <p className="text-[13px] text-muted">
               {person.role} at {company.name}. Edit freely: the strip under the body flags any name or number your facts don&apos;t back.
             </p>

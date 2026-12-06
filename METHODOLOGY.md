@@ -8,7 +8,7 @@ The problem with cold emails to founders isn't writing them. It's that most say 
 
 That rule decided the rest:
 
-- **Ranking** is a sum of explainable overlaps (same school, same employer, work in their space, the role I want, sector, stage, city), so the reason a person is ranked high is also the opening line of the email.
+- **Ranking** is a sum of explainable overlaps (same school, same employer, work in their space, the role I want, an open role on their careers page, sector, stage, city), so the reason a person is ranked high is also the opening line of the email.
 - **Writing** starts from a template filled with those facts, not from a free-form model, so it can't invent a mutual friend or a funding figure.
 - **Email finding** is shown as a method with its confidence, not as a magic answer.
 - **Sending** is test-only and guarded in code.
@@ -22,6 +22,8 @@ That rule decided the rest:
 **Founders (143 across 73 companies).** These were researched by hand from public pages: company "about" pages, funding announcements in Indian startup media, incubator and investor portfolio pages, and university pages. For each person I recorded name, role, education, prior companies and notable facts, with at least one source URL. If I couldn't find something, it stays empty. The UI says "not found", never "none".
 
 **Domains.** I checked each with DNS-over-HTTPS. Several obvious guesses turned out to belong to unrelated businesses (for example, `oorjaa.in` is a lighting company and `homerun.co` is an HR tool), so I corrected them from the company's own site. Three domains I couldn't confirm are flagged in the UI.
+
+**Open roles.** `scripts/fetch-hiring.ts` reads each researched company's homepage and the careers page it links to, after checking robots.txt, and lists roles from a job board's public postings API when the site links one (Lever, Greenhouse, Ashby, Workable; a slug is never guessed). Otherwise it reads short role titles from the careers page HTML. Of 70 domains, 12 list readable roles (89 in total), 21 more have a careers page that needs JavaScript, 5 disallow crawling and 31 have no careers link. One board returned 1,361 roles: that was Weekday, a hiring marketplace, so boards over 150 roles are treated as not the company's own.
 
 **What I did not do.** I didn't scrape LinkedIn or any site whose terms forbid it, and I didn't use paid enrichment APIs. That limits depth: 87 of the 143 founders have no prior-company data I could source publicly, and 107 have no education on record. Fewer known schools and employers means fewer "same college" and "same employer" matches, so most ranking leans on your work and preferences. `[ME: confirm this matches how you sourced the target lists]`
 
@@ -58,12 +60,15 @@ For a founder at a company domain:
 | Same prior employer | 20 | names normalised ("Flipkart (VP)" = "Flipkart") |
 | Your work in their space | 15 | a project or job mentioning a sector keyword |
 | Role you want | 12 | vs the best-fit role on my target list |
-| Preferred sector / stage / city | 8 / 5 / 5 | |
-| Text similarity | up to 10 | TF-IDF cosine between resume and company text, with the shared terms shown |
+| Open role that fits | 10 (6 if only the head noun matches) | "Runable's careers page lists \"Product Designer\"", with a link to the posting |
+| Preferred sector / stage / city | 5 / 3 / 3 | |
+| Text similarity | up to 7 | TF-IDF cosine between resume and company text, with the shared terms shown |
 
-A founder with no overlap scores 0 and the UI says so. On my own resume nobody shares my school (no NIT Rourkela founders in the set), so my top matches are driven by sector work and role fit. I'd rather show that honestly than inflate it.
+"IIT" or "NIT" on its own names a family, not a campus, so it only ever counts as the same network, never the same school. A founder with no overlap scores 0 and the UI says so. Because few people share everything, the UI shows the score as a five-bar meter with a word (Strong, Good, Fair, Light) instead of a bare "32/100". On my own resume nobody shares my school (no NIT Rourkela founders in the set), so my top matches are driven by sector work and role fit. I'd rather show that honestly than inflate it.
 
-**Personalisation.** The draft opens with the strongest shared fact (school, then employer, then my most relevant project), references the company's most recent milestone if it's from this year or last, offers the teardown from my target list before asking for anything, and ends with one specific ask. The teardown notes were written to me ("check if…", "their product"), so the writer flips the pronouns and drops trailing advice. Drafts stay under 130 words. A grounding check flags any proper noun or number in the subject or body that isn't in the listed facts, both for model rewrites and for my own edits.
+**Review at speed.** You can tick founders (or take the top 10) and draft all their emails at once. Drafts land in a review queue that works like an inbox: edit in place, send a test to yourself, skip or discard, with the founder's background and open roles beside the email. A batch never overwrites a draft you have edited and skips anyone already contacted.
+
+**Personalisation.** The draft opens with the strongest shared fact (school, then employer, then my most relevant project), references the company's most recent milestone if it's from this year or last, offers the teardown from my target list before asking for anything, and ends with one specific ask. When their careers page lists a role that fits, the ask names that opening instead of a generic internship. The teardown notes were written to me ("check if…", "their product"), so the writer flips the pronouns and drops trailing advice. Drafts stay under 130 words. A grounding check flags any proper noun or number in the subject or body that isn't in the listed facts, both for model rewrites and for my own edits.
 
 ## 5. Tools and AI used
 

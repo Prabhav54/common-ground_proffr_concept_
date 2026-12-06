@@ -67,7 +67,7 @@ export default function MethodPage() {
         <Crumbs items={[{ label: "How emails are found" }]} />
       </TopBar>
       <div className="max-w-6xl px-10 pb-16 pt-10">
-        <h1 className="text-[40px] font-semibold leading-tight tracking-[-0.02em]">
+        <h1 className="font-display text-[52px] leading-[1.05]">
           Finding a founder&apos;s email costs almost nothing.
           <br />
           <span className="text-muted">Finding the right founder is the work.</span>
@@ -75,13 +75,13 @@ export default function MethodPage() {
 
         {/* Real sample */}
         <section className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="rounded-xl border border-line bg-card p-6">
+          <div className="rounded-xl border border-line bg-card shadow-card p-6">
             <h2 className="text-[15px] font-semibold">On the real sample</h2>
             <p className="text-xs text-muted">
               {v.founders} founders at {v.companiesResearched} startups · run {new Date(v.generatedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
             </p>
             <div className="mt-5 flex items-end gap-3">
-              <span className="text-6xl font-semibold tracking-tight tabular-nums text-accent">{v.foundersWithSendableGuess}</span>
+              <span className="font-display text-[84px] leading-none text-accent">{v.foundersWithSendableGuess}</span>
               <span className="pb-2 text-[13px] leading-snug text-muted">
                 of {v.founders} founders have a best-guess
                 <br />
@@ -92,7 +92,7 @@ export default function MethodPage() {
               {Object.entries(v.foundersByStatus).map(([k, n]) => (
                 <li key={k} className="grid grid-cols-[170px_1fr_32px] items-center gap-3 text-xs">
                   <span className="text-muted">{STATUS_LABEL[k] ?? k}</span>
-                  <span className="h-2 overflow-hidden rounded-full bg-panel">
+                  <span className="h-2 overflow-hidden rounded-full bg-raised">
                     <span className={`block h-full ${k === "mx_verified" ? "bg-accent" : "bg-line-strong"}`} style={{ width: `${(n / v.founders) * 100}%` }} />
                   </span>
                   <span className="text-right font-mono">{n}</span>
@@ -105,28 +105,28 @@ export default function MethodPage() {
           </div>
 
           <div className="grid gap-4">
-            <div className="rounded-xl border border-line bg-card p-6">
+            <div className="rounded-xl border border-line bg-card shadow-card p-6">
               <h2 className="text-[15px] font-semibold">Mail providers</h2>
               <ul className="mt-4 grid gap-2">
                 {providers.map(([name, n]) => (
                   <li key={name} className="grid grid-cols-[150px_1fr_32px] items-center gap-3 text-xs">
                     <span className="text-muted">{name}</span>
-                    <span className="h-4 overflow-hidden rounded-sm bg-panel">
-                      <span className="block h-full rounded-sm bg-sky/70" style={{ width: `${(n / maxProvider) * 100}%` }} />
+                    <span className="h-4 overflow-hidden rounded-sm bg-raised">
+                      <span className="block h-full rounded-sm bg-ink" style={{ width: `${(n / maxProvider) * 100}%` }} />
                     </span>
                     <span className="text-right font-mono">{n}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-line bg-card p-6">
+            <div className="rounded-xl border border-line bg-card shadow-card p-6">
               <h2 className="text-[15px] font-semibold">Company domains ({v.domainsChecked})</h2>
               <ul className="mt-4 grid gap-2">
                 {dns.map(([k, n]) => (
                   <li key={k} className="grid grid-cols-[150px_1fr_32px] items-center gap-3 text-xs">
                     <span className="text-muted">{DNS_LABEL[k] ?? k}</span>
-                    <span className="h-4 overflow-hidden rounded-sm bg-panel">
-                      <span className="block h-full rounded-sm bg-violet/70" style={{ width: `${(n / maxDns) * 100}%` }} />
+                    <span className="h-4 overflow-hidden rounded-sm bg-raised">
+                      <span className="block h-full rounded-sm bg-muted" style={{ width: `${(n / maxDns) * 100}%` }} />
                     </span>
                     <span className="text-right font-mono">{n}</span>
                   </li>
@@ -139,10 +139,10 @@ export default function MethodPage() {
 
         {/* Pipeline */}
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold tracking-tight">The five steps</h2>
+          <h2 className="font-display text-[34px] leading-tight">The five steps</h2>
           <ol className="mt-6 grid gap-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[48px_minmax(0,1fr)_200px] items-start gap-4 rounded-xl border border-line bg-card p-5">
+              <li key={s.title} className="grid grid-cols-[48px_minmax(0,1fr)_200px] items-start gap-4 rounded-xl border border-line bg-card shadow-card p-5">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/50 font-mono text-[14px] text-accent">{i + 1}</span>
                 <div>
                   <div className="flex items-center gap-2 text-[15px] font-semibold">
@@ -159,8 +159,8 @@ export default function MethodPage() {
 
         {/* Costs */}
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold tracking-tight">What it costs per 1,000 founders</h2>
-          <div className="mt-6 overflow-hidden rounded-xl border border-line bg-card">
+          <h2 className="font-display text-[34px] leading-tight">What it costs per 1,000 founders</h2>
+          <div className="mt-6 overflow-hidden rounded-xl border border-line bg-card shadow-card">
             {COSTS.map((c, i) => (
               <div key={c.route} className={`grid grid-cols-[minmax(0,1fr)_160px_minmax(0,1.4fr)] items-center gap-4 px-5 py-4 ${i ? "border-t border-line" : ""}`}>
                 <span className="text-[14px] font-medium">{c.route}</span>

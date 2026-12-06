@@ -1,6 +1,7 @@
 import { eq, isNotNull } from "drizzle-orm";
 import { db, schema } from "@/db/client";
 import type { CompanyRow, PersonRow } from "@/db/schema";
+import { hiringFor } from "@/modules/hiring";
 import { rankPeople, type MatchResult } from "@/modules/matching";
 import { emptyProfile, type ProfileFacts } from "@/types/profile";
 import { checkDomain, scoreCandidates, type DomainCheck, type PersonVerification } from "@/modules/email-verifier";
@@ -23,7 +24,8 @@ export async function rankDirectory(profile: ProfileFacts | null): Promise<Direc
   const { companies, people } = await loadDirectory();
   const companyById = new Map(companies.map((c) => [c.id, c]));
   const personById = new Map(people.map((p) => [p.id, p]));
-  const results = rankPeople(profile ?? emptyProfile(), companies, people);
+  const withRoles = companies.map((c) => ({ ...c, openRoles: hiringFor(c.id)?.roles.map((r) => ({ title: r.title, url: r.url })) }));
+  const results = rankPeople(profile ?? emptyProfile(), withRoles, people);
   // Rank counts founders only; company-only rows (founder not researched) get 0.
   let n = 0;
   return results.map((r) => ({

@@ -1,6 +1,7 @@
 import type { ProfileFacts } from "@/types/profile";
 import { ROLE_FAMILIES, SECTOR_KEYWORDS, matchInstitution, normalizeOrg } from "@/lib/vocab";
 import { buildIdf, cosine, tokenize, topSharedTerms, vectorize, type Idf } from "./tfidf";
+import { matchOpenRoles } from "@/modules/hiring";
 import type { MatchCompany, MatchPerson, MatchReason, MatchResult } from "./types";
 
 /**
@@ -14,10 +15,11 @@ export const WEIGHTS = {
   company: 20,
   domainWork: 15,
   roleFit: 12,
-  sector: 8,
-  stage: 5,
-  city: 5,
-  text: 10,
+  hiring: 10,
+  sector: 5,
+  stage: 3,
+  city: 3,
+  text: 7,
 } as const;
 
 /** Cosine at which the text signal gives full points; typical strong matches sit around here. */
@@ -60,7 +62,8 @@ function schoolReasons(profile: ProfileFacts, person: MatchPerson): MatchReason[
   const theirs = person.education.map((e) => matchInstitution(e)).filter((x) => x !== undefined);
 
   for (const m of mine) {
-    const same = theirs.find((t) => t.id === m.inst!.id);
+    // "IIT" alone names a family, not a campus: it can only be a network tie.
+    const same = m.inst!.generic ? undefined : theirs.find((t) => t.id === m.inst!.id && !t.generic);
     if (same) {
       return [{
         kind: "school",
@@ -146,6 +149,20 @@ function roleFitReason(profile: ProfileFacts, company: MatchCompany): MatchReaso
   }];
 }
 
+/** An open role on their careers page that fits what you are looking for. */
+function hiringReason(profile: ProfileFacts, company: MatchCompany): MatchReason[] {
+  if (!company.openRoles?.length) return [];
+  const m = matchOpenRoles(company.openRoles.map((r) => ({ ...r, location: null, team: null })), profile.targetRoles);
+  if (!m) return [];
+  return [{
+    kind: "hiring",
+    label: `Hiring: ${m.role.title}`,
+    detail: `${company.name}'s careers page lists "${m.role.title}", close to the ${profile.targetRoles.join(" / ")} role you want.`,
+    points: m.strength === "exact" ? WEIGHTS.hiring : Math.round(WEIGHTS.hiring * 0.6),
+    source: m.role.url,
+  }];
+}
+
 function preferenceReasons(profile: ProfileFacts, company: MatchCompany): MatchReason[] {
   const out: MatchReason[] = [];
   if (profile.preferredSectors.includes(company.sector)) {
@@ -174,7 +191,7 @@ function textReason(ctx: ScoringContext, company: MatchCompany, person?: MatchPe
   return [{
     kind: "text",
     label: `Shared: ${terms.join(", ")}`,
-    detail: `Your resume and ${company.name}'s work both mention ${terms.join(", ")} (similarity ${sim.toFixed(2)}).`,
+    detail: `Your resume and ${company.name}'s work both mention ${terms.join(", ")}.`,
     points,
   }];
 }
@@ -190,6 +207,7 @@ export function scoreCandidate(
     ...(person ? companyReasons(profile, person, company) : []),
     ...domainWorkReason(profile, company),
     ...roleFitReason(profile, company),
+    ...hiringReason(profile, company),
     ...preferenceReasons(profile, company),
     ...textReason(ctx, company, person),
   ].sort((a, b) => b.points - a.points);

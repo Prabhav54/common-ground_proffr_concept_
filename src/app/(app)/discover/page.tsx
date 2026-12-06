@@ -3,6 +3,7 @@ import { getSessionId } from "@/lib/session";
 import { getProfile } from "@/modules/profile";
 import { rankDirectory } from "@/modules/directory";
 import { listOutreach } from "@/modules/outreach";
+import { hiringFor } from "@/modules/hiring";
 import { DiscoverBoard } from "@/features/discover/discover-board";
 import type { DiscoverRow } from "@/features/discover/types";
 
@@ -40,7 +41,11 @@ export default async function DiscoverPage() {
       hook: r.company.hook,
       domain: r.company.domain,
     },
+    hiring: (() => {
+      const h = hiringFor(r.company.id);
+      return h && h.careersUrl ? { careersUrl: h.careersUrl, roles: h.roles.map((x) => ({ title: x.title, url: x.url })) } : null;
+    })(),
   }));
 
-  return <DiscoverBoard rows={rows} profileName={profile?.facts.name || null} />;
+  return <DiscoverBoard rows={rows} profileName={profile?.facts.name || null} hasProfile={!!profile} />;
 }

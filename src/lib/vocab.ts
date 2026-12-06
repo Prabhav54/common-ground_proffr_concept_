@@ -8,6 +8,8 @@ export type Institution = {
   name: string;
   /** Group used for weak "same network" overlaps, e.g. any IIT. */
   family?: string;
+  /** A bare family name like "IIT": it can only ever count as the same network, never the same school. */
+  generic?: boolean;
   aliases: string[];
 };
 
@@ -20,7 +22,22 @@ export const INSTITUTIONS: Institution[] = [
   { id: "iit-kharagpur", name: "IIT Kharagpur", family: "iit", aliases: ["iit kharagpur", "iit kgp", "iitkgp", "indian institute of technology kharagpur"] },
   { id: "iit-guwahati", name: "IIT Guwahati", family: "iit", aliases: ["iit guwahati", "iitg", "indian institute of technology guwahati"] },
   { id: "iit-roorkee", name: "IIT Roorkee", family: "iit", aliases: ["iit roorkee", "iitr", "indian institute of technology roorkee"] },
-  { id: "iit", name: "an IIT", family: "iit", aliases: ["iit"] },
+  { id: "iit-bhu", name: "IIT BHU", family: "iit", aliases: ["iit bhu", "iit (bhu)", "iit-bhu", "iit varanasi", "indian institute of technology (bhu)", "indian institute of technology bhu"] },
+  { id: "iit-hyderabad", name: "IIT Hyderabad", family: "iit", aliases: ["iit hyderabad", "iith"] },
+  { id: "iit-indore", name: "IIT Indore", family: "iit", aliases: ["iit indore"] },
+  { id: "iit-gandhinagar", name: "IIT Gandhinagar", family: "iit", aliases: ["iit gandhinagar", "iitgn"] },
+  { id: "iit-patna", name: "IIT Patna", family: "iit", aliases: ["iit patna"] },
+  { id: "iit-ropar", name: "IIT Ropar", family: "iit", aliases: ["iit ropar"] },
+  { id: "iit-jodhpur", name: "IIT Jodhpur", family: "iit", aliases: ["iit jodhpur"] },
+  { id: "iit-bhubaneswar", name: "IIT Bhubaneswar", family: "iit", aliases: ["iit bhubaneswar"] },
+  { id: "iit-ism", name: "IIT (ISM) Dhanbad", family: "iit", aliases: ["iit dhanbad", "iit (ism)", "iit ism", "ism dhanbad"] },
+  { id: "iit", name: "an IIT", family: "iit", generic: true, aliases: ["iit", "indian institute of technology"] },
+  { id: "nit-trichy", name: "NIT Trichy", family: "nit", aliases: ["nit trichy", "nit tiruchirappalli", "nitt"] },
+  { id: "nit-warangal", name: "NIT Warangal", family: "nit", aliases: ["nit warangal", "nitw"] },
+  { id: "nit-surathkal", name: "NIT Surathkal", family: "nit", aliases: ["nit surathkal", "nitk"] },
+  { id: "nit-calicut", name: "NIT Calicut", family: "nit", aliases: ["nit calicut", "nitc"] },
+  { id: "nit-kurukshetra", name: "NIT Kurukshetra", family: "nit", aliases: ["nit kurukshetra"] },
+  { id: "nit", name: "an NIT", family: "nit", generic: true, aliases: ["nit", "national institute of technology"] },
   { id: "bits-pilani", name: "BITS Pilani", aliases: ["bits pilani", "birla institute of technology and science", "bits"] },
   { id: "iisc", name: "IISc Bangalore", aliases: ["iisc", "indian institute of science"] },
   { id: "iim-ahmedabad", name: "IIM Ahmedabad", family: "iim", aliases: ["iim ahmedabad", "iima"] },

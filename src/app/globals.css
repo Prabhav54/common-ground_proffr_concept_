@@ -1,65 +1,75 @@
 @import "tailwindcss";
 
 /*
- * Near-black workspace with one loud colour, orange, for actions and top matches.
- * Surfaces step up in brightness (page → panel → card →
- * raised) instead of using shadows. Colour is reserved for meaning: violet for
- * a shared school, sky for a shared employer, green for your work in their
- * space, amber for anything that needs checking.
+ * Paper, ink and one orange.
+ * The page is warm off-white, cards are white with a hairline border, text is
+ * near-black. Orange is only for the main action on a screen and for the
+ * strongest matches. Other colours carry meaning and appear as small tags:
+ * violet for a shared school, blue for a shared employer, green for your work
+ * in their space, teal for an open role that fits, amber for anything to check.
+ * Headlines are set in a serif; everything you work with is in Inter.
  */
 @theme {
-  --color-page: #0b0b0c;
-  --color-panel: #111113;
-  --color-card: #141416;
-  --color-raised: #1c1c1f;
-  --color-hover: #242428;
-  --color-line: #26262a;
-  --color-line-strong: #36363c;
-  --color-ink: #f2f2f0;
-  --color-muted: #9a9aa0;
-  --color-faint: #63636c;
+  --color-page: #f6f5f0;
+  --color-panel: #fbfaf7;
+  --color-card: #ffffff;
+  --color-raised: #f2f0ea;
+  --color-hover: #ebe9e1;
+  --color-line: #e7e4db;
+  --color-line-strong: #d5d1c5;
+  --color-ink: #1a1a17;
+  --color-muted: #66655e;
+  --color-faint: #9a988e;
 
-  --color-accent: #ff6a1a;
-  --color-accent-ink: #1a0b02;
-  --color-accent-soft: rgb(255 106 26 / 0.12);
-  --color-violet: #b4a3ff;
-  --color-violet-soft: rgb(167 139 250 / 0.14);
-  --color-sky: #7cc0ff;
-  --color-sky-soft: rgb(96 165 250 / 0.14);
-  --color-warn: #f5b84a;
-  --color-warn-soft: rgb(245 184 74 / 0.12);
-  --color-bad: #ff8a8a;
-  --color-bad-soft: rgb(248 113 113 / 0.12);
-  --color-good: #5ee08a;
-  --color-good-soft: rgb(74 222 128 / 0.12);
+  --color-accent: #ff6600;
+  --color-accent-hover: #e85d00;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #fff0e5;
+  --color-violet: #5b4bdb;
+  --color-violet-soft: #efedfd;
+  --color-sky: #1f64c8;
+  --color-sky-soft: #e9f0fb;
+  --color-teal: #0f7f7a;
+  --color-teal-soft: #e3f4f2;
+  --color-warn: #a35f00;
+  --color-warn-soft: #fdf2df;
+  --color-bad: #b9342a;
+  --color-bad-soft: #fbeae8;
+  --color-good: #1c7f4f;
+  --color-good-soft: #e5f3eb;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 5px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+
+  --shadow-card: 0 1px 2px rgb(26 26 23 / 0.04), 0 1px 1px rgb(26 26 23 / 0.03);
+  --shadow-pop: 0 12px 32px -12px rgb(26 26 23 / 0.18), 0 2px 6px rgb(26 26 23 / 0.06);
 }
 
 html {
   background: var(--color-page);
   color: var(--color-ink);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
+  font-feature-settings: "cv11", "ss01";
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: rgb(255 106 26 / 0.35);
+  background: #ffd9bf;
 }
 
 * {
@@ -67,6 +77,13 @@ body {
   scrollbar-color: var(--color-line-strong) transparent;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.7);
+kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid var(--color-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--color-card);
+  color: var(--color-muted);
 }

@@ -101,3 +101,28 @@ describe("tfidf", () => {
     expect(tokenize("pipelines")).toEqual(tokenize("pipeline"));
   });
 });
+
+describe("generic institutions", () => {
+  it("treats a bare 'IIT' as the same network, never the same school", async () => {
+    const { scoreCandidate, buildContext } = await import("./index");
+    const { profileFactsSchema } = await import("@/types/profile");
+    const me = profileFactsSchema.parse({ education: [{ institution: "IIT BHU", degree: "B.Tech" }] });
+    const company = { id: "c", name: "C", sector: "Consumer", stage: "Seed", city: null, product: "", hook: "", teardownIdea: "", bestFitRole: "", milestones: [] };
+    const founder = { id: "p", companyId: "c", name: "Asha Rao", role: "Founder", education: ["IIT"], priorCompanies: [], notable: [] };
+    const r = scoreCandidate(me, company, founder, buildContext(me, [company]));
+    expect(r.reasons.some((x) => x.kind === "school")).toBe(false);
+    expect(r.reasons.find((x) => x.kind === "school_network")?.detail).toContain("IIT BHU");
+  });
+});
+
+describe("hiring signal", () => {
+  it("matches an open role to the role you want, and links the posting", async () => {
+    const { matchOpenRoles } = await import("@/modules/hiring");
+    const roles = [
+      { title: "Security Engineer", url: "https://x.test/1", location: null, team: null },
+      { title: "AI Product Analyst Intern", url: "https://x.test/2", location: null, team: null },
+    ];
+    expect(matchOpenRoles(roles, ["Product Analyst"])?.role.url).toBe("https://x.test/2");
+    expect(matchOpenRoles(roles, ["Data Scientist"])).toBeNull();
+  });
+});

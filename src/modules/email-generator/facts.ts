@@ -63,6 +63,8 @@ export function collectFacts(ctx: EmailContext): FactUsed[] {
   for (const r of reasons.filter((r) => r.kind === "school" || r.kind === "company")) {
     facts.push({ key: `them.${r.kind}`, side: "them", text: r.detail, source: person.sources[0] });
   }
+  const hiring = reasons.find((r) => r.kind === "hiring");
+  if (hiring) facts.push({ key: "company.hiring", side: "company", text: hiring.detail, source: hiring.source });
   facts.push({ key: "them.role", side: "them", text: `${person.name}, ${person.role} at ${company.name}`, source: person.sources[0] });
   if (company.milestones[0]) {
     facts.push({ key: "company.milestone", side: "company", text: company.milestones[0], source: company.sources[1] ?? company.sources[0] });
