@@ -120,7 +120,7 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
           onClick={() => setSector("")}
           className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${!sector ? "border-ink bg-ink text-page" : "border-line bg-card text-muted hover:text-ink"}`}
         >
-          All sectors <span className="font-mono opacity-70">{rows.length}</span>
+          All sectors
         </button>
         {sectors.map(([name, n]) => (
           <button

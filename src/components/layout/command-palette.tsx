@@ -145,9 +145,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
         <div className="flex items-center gap-4 border-t border-line bg-panel px-4 py-2 text-[11px] text-muted">
           <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
           <span><kbd>↵</kbd> open</span>
-          <span className="ml-auto">
-            {items.filter((i) => i.kind === "person").length} founders · {items.filter((i) => i.kind === "company").length} startups
-          </span>
+          <span className="ml-auto">Search by name, startup, college or sector</span>
         </div>
       </div>
     </div>

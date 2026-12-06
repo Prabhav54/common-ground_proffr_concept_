@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Check, FileText, Mail, UploadCloud } from "lucide-react";
+import { Check, FileText, UploadCloud } from "lucide-react";
+import { GoogleIcon } from "@/components/ui/google-icon";
+import { ResumeScan } from "./resume-scan";
 import { Button, Field, Input, Notice, Textarea } from "@/components/ui";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { RowsEditor } from "@/components/ui/rows-editor";
@@ -60,6 +62,7 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
   const [rawText, setRawText] = useState(initialRawText);
   const [busy, setBusy] = useState<"extract" | "save" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
 
   const setAnswer = <K extends keyof OnboardingAnswers>(k: K, v: OnboardingAnswers[K]) => {
     setAnswers((a) => ({ ...a, [k]: v }));
@@ -74,12 +77,14 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
     if (file) form.set("resume", file);
     if (pasted.trim()) form.set("text", pasted);
     form.set("answers", JSON.stringify(answers));
-    const res = await fetch("/api/profile/extract", { method: "POST", body: form });
+    // Keep the reading animation on screen long enough to follow, even when parsing is instant.
+    const [res] = await Promise.all([fetch("/api/profile/extract", { method: "POST", body: form }), new Promise((r) => setTimeout(r, 1800))]);
     const data = await res.json();
     setBusy(null);
     if (!res.ok) return setError(data.error);
     setFacts(data.facts);
     setRawText(data.rawText);
+    requestAnimationFrame(() => document.getElementById("facts")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   async function save() {
@@ -101,17 +106,52 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
 
   return (
     <div className="max-w-5xl">
+      {authEnabled && (
+        <div className="mb-6 ml-14 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-card px-4 py-3 text-[13px] shadow-card">
+          {sender ? (
+            <>
+              <Check size={15} className="text-good" /> Signed in as <span className="font-mono">{sender}</span>. Your profile and emails are saved to this account.
+            </>
+          ) : (
+            <>
+              <span className="text-muted">Sign in to keep your profile across devices and send from inside the app. You can also carry on without an account.</span>
+              <a href="/api/auth/google?next=/onboarding" className="press ml-auto inline-flex items-center gap-2 rounded-md border border-line-strong bg-card px-3 py-1.5 font-medium hover:bg-raised">
+                <GoogleIcon size={14} /> Continue with Google
+              </a>
+            </>
+          )}
+        </div>
+      )}
       <Step n={1} done={!!file || !!facts} title="Your resume" meta="PDF up to 5 MB, or paste the text. The file is read once and never stored.">
         <div className="grid gap-4 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <label className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-6 text-center transition-colors ${file ? "border-accent/50 bg-accent-soft" : "border-line-strong bg-panel hover:border-faint"}`}>
-            {file ? <FileText size={24} className="text-accent" /> : <UploadCloud size={24} className="text-faint" />}
+          <label
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragging(false);
+              const f = e.dataTransfer.files?.[0];
+              if (f?.type === "application/pdf") setFile(f);
+              else if (f) setError("That file isn't a PDF. Export your resume as PDF, or paste the text.");
+            }}
+            className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-6 text-center transition-all duration-200 ${dragging ? "scale-[1.01] border-accent bg-accent-soft" : file ? "border-accent/50 bg-accent-soft" : "border-line-strong bg-panel hover:border-faint"}`}
+          >
+            {file ? <FileText key={file.name} size={24} className="animate-[pop-in_.3s_var(--ease-out)] text-accent" /> : <UploadCloud size={24} className={dragging ? "text-accent" : "text-faint"} />}
             <span className="text-[13px] font-medium">{file ? file.name : "Choose a PDF"}</span>
-            <span className="text-xs text-muted">{file ? `${(file.size / 1024).toFixed(0)} KB · click to swap` : "or drop it here"}</span>
+            <span className="text-xs text-muted">{file ? `${(file.size / 1024).toFixed(0)} KB · click to change` : "or drop it here"}</span>
             <input type="file" accept="application/pdf" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </label>
           <Field label="Or paste resume text">
             <Textarea rows={5} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="Education, experience, projects…" />
           </Field>
+          {busy === "extract" && (
+            <div className="md:col-span-2">
+              <ResumeScan name={file?.name ?? "Pasted text"} />
+            </div>
+          )}
         </div>
       </Step>
 
@@ -122,9 +162,9 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
         meta="Used for ranking. Skip anything that doesn't matter to you."
         footer={
           <>
-            {facts && <span className="text-xs text-muted">Re-extracting replaces the facts in step 3.</span>}
+            {facts && <span className="text-xs text-muted">Reading again replaces your edits in step 3.</span>}
             <Button variant="primary" onClick={extract} disabled={busy !== null || (!file && pasted.trim().length < 40)}>
-              {busy === "extract" ? "Reading…" : facts ? "Re-extract facts" : "Extract facts"}
+              {busy === "extract" ? "Reading your resume…" : facts ? "Read again" : "Read my resume"}
             </Button>
           </>
         }
@@ -168,8 +208,19 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
 
       {facts && (
         <>
-          <Step n={3} done title="Check what was read" meta="Emails only use what's here, so fix anything wrong.">
-            <div className="grid gap-5 p-4">
+          <Step
+            id="facts"
+            n={3}
+            done
+            title="Check what was read"
+            meta="Emails only use what's here, so fix anything that's wrong."
+            footer={
+              <Button variant="primary" onClick={save} disabled={busy !== null || facts.education.some((e) => e.institution.length < 2)}>
+                {busy === "save" ? "Saving…" : "Save and see founders"}
+              </Button>
+            }
+          >
+            <div className="stagger grid gap-5 p-4">
               <div className="grid gap-4 md:grid-cols-2">
                 <Field label="Name">
                   <Input value={facts.name} onChange={(e) => setFacts({ ...facts, name: e.target.value })} />
@@ -228,32 +279,6 @@ export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabl
             </div>
           </Step>
 
-          <Step id="send" n={4} done={!!sender || !authEnabled} title="Send from your Gmail" meta="Emails go out from your own address, so replies land in your inbox. Nothing sends without your click.">
-            <div className="flex flex-wrap items-center gap-3 p-4">
-              {sender ? (
-                <span className="flex items-center gap-2 text-[13px]">
-                  <Check size={15} className="text-good" /> Connected as <span className="font-mono">{sender}</span>
-                </span>
-              ) : authEnabled ? (
-                <a href="/api/auth/google?next=/onboarding%23send" className="press inline-flex items-center gap-2 rounded-md border border-line-strong bg-card px-3 py-1.5 text-[13px] font-medium shadow-card hover:bg-raised">
-                  <Mail size={14} /> Continue with Google
-                </a>
-              ) : null}
-              {!sender && authEnabled && (
-                <span className="text-xs text-muted">Optional. Skip it and each email opens in Gmail, ready to send.</span>
-              )}
-              {!sender && !authEnabled && (
-                <span className="flex items-center gap-2 text-[13px] text-muted">
-                  <Check size={15} className="text-good" /> Nothing to set up: each email opens in Gmail, ready to send.
-                </span>
-              )}
-              <div className="ml-auto">
-                <Button variant="primary" onClick={save} disabled={busy !== null || facts.education.some((e) => e.institution.length < 2)}>
-                  {busy === "save" ? "Saving…" : "Save and see people"}
-                </Button>
-              </div>
-            </div>
-          </Step>
         </>
       )}
     </div>

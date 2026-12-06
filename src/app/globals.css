@@ -112,6 +112,10 @@ kbd {
   transform: translateY(-3px);
   box-shadow: var(--shadow-pop);
 }
+@keyframes scan {
+  0%, 100% { top: -24px; }
+  50% { top: 84px; }
+}
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }

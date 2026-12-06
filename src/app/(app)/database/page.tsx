@@ -8,18 +8,6 @@ import { requireProfile } from "@/lib/require-profile";
 
 export const metadata: Metadata = { title: "Startups", description: "Indian startups that raised in 2026, with founders, open roles and round details." };
 
-function Stat({ value, label, of }: { value: number; label: string; of?: number }) {
-  return (
-    <div>
-      <div className="text-4xl font-semibold tracking-tight tabular-nums">
-        {value}
-        {of !== undefined && <span className="text-xl text-faint">/{of}</span>}
-      </div>
-      <div className="mt-1 text-xs text-muted">{label}</div>
-    </div>
-  );
-}
-
 export default async function DatabasePage({ searchParams }: PageProps<"/database">) {
   await requireProfile();
   const { q } = (await searchParams) as { q?: string };
@@ -47,8 +35,6 @@ export default async function DatabasePage({ searchParams }: PageProps<"/databas
       careers: h?.careersUrl ? { url: h.careersUrl, roles: h.roles.length } : null,
     };
   });
-  const hiringNow = rows.filter((r) => (r.careers?.roles ?? 0) > 0).length;
-  const sectorCount = new Set(companies.map((c) => c.sector)).size;
 
   const bySector = new Map<string, number>();
   for (const c of companies) bySector.set(c.sector, (bySector.get(c.sector) ?? 0) + 1);
@@ -67,23 +53,16 @@ export default async function DatabasePage({ searchParams }: PageProps<"/databas
             <p className="mt-1 max-w-lg text-[13px] text-muted">
               Every company here closed a round in 2026. Filter by sector or stage, then open a founder to see what you share.
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
-              <Stat value={companies.length} label="startups" />
-              <Stat value={people.length} label="founders" />
-              <Stat value={hiringNow} label="hiring now" />
-              <Stat value={sectorCount} label="sectors" />
-            </div>
           </div>
           <div>
             <div className="mb-3 text-xs font-medium text-muted">By sector</div>
             <ul className="grid gap-1.5">
               {sectors.map(([name, n]) => (
-                <li key={name} className="grid grid-cols-[150px_1fr_28px] items-center gap-3 text-xs">
+                <li key={name} className="grid grid-cols-[150px_1fr] items-center gap-3 text-xs">
                   <span className="truncate text-muted">{name}</span>
                   <span className="h-4 overflow-hidden rounded-sm bg-raised">
                     <span className="block h-full rounded-sm bg-ink" style={{ width: `${(n / maxSector) * 100}%` }} />
                   </span>
-                  <span className="text-right font-mono tabular-nums">{n}</span>
                 </li>
               ))}
             </ul>

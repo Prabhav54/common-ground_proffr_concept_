@@ -3,15 +3,15 @@ import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { ButtonLink, Monogram } from "@/components/ui";
 import { Wordmark } from "@/components/layout/wordmark";
-import { getSessionId } from "@/lib/session";
+import { getSessionId, getUserId } from "@/lib/session";
+import { authConfig } from "@/lib/auth/config";
+import { GoogleIcon } from "@/components/ui/google-icon";
 import { getProfile } from "@/modules/profile";
 import { loadDirectory, rankDirectory } from "@/modules/directory";
 import { DEMO_PROFILE } from "@/modules/directory/demo-profile";
-import { hiringFor } from "@/modules/hiring";
 import { renderTemplate } from "@/modules/email-generator";
 import { Reveal } from "@/components/motion/reveal";
 import { WorkflowDemo } from "@/features/landing/workflow-demo";
-import { CountUp } from "@/components/motion/count-up";
 
 export const metadata: Metadata = { title: { absolute: "Common Ground: cold emails to Indian startup founders, with a reason to reply" } };
 
@@ -26,21 +26,27 @@ const FAQ = [
   },
   {
     q: "Does an AI write the emails?",
-    a: "Drafts are written from your background and the founder's, and a checker flags any name, number or offer in the email that your profile doesn't back up, before you send.",
+    a: "Drafts are built from your background and the founder's, not made up. Before you send, a checker flags any name, number or offer that your profile doesn't back up.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "No. You can start with your resume straight away. Signing in with Google keeps your profile across devices and lets you send from inside the app. Without it, each email opens in Gmail, ready to send.",
   },
 ];
 
 const DIFF: { what: string; usual: boolean; here: string }[] = [
   { what: "Ranks people by what you share", usual: true, here: "Same college, employer, or your work in their space, each with evidence" },
   { what: "Knows if they are hiring for your role", usual: false, here: "Reads their careers page and matches open roles to the role you want" },
-  { what: "Flags claims the email can't back", usual: false, here: "Every name and number in a draft is checked against your facts" },
-  { what: "Review many drafts quickly", usual: true, here: "A keyboard queue: read, edit, send a test, next" },
+  { what: "Flags claims you can't back up", usual: false, here: "Every name, number and offer in a draft is checked against your profile" },
+  { what: "Review many drafts quickly", usual: true, here: "A review queue: read, edit, send, next" },
 ];
 
 export default async function Landing() {
   const sessionId = await getSessionId();
-  const [profile, { companies, people }] = await Promise.all([getProfile(sessionId), loadDirectory()]);
-  const hiringNow = companies.filter((c) => (hiringFor(c.id)?.roles.length ?? 0) > 0).length;
+  const [profile, { companies }, userId] = await Promise.all([getProfile(sessionId), loadDirectory(), getUserId()]);
+  // Offer Google sign-in up front when it's set up and nobody is signed in yet.
+  const offerSignIn = authConfig().enabled && !userId;
+  const signInHref = "/api/auth/google?next=/discover";
 
   // The example below always uses the made-up student, so the page reads the same for everyone.
   const ranked = await rankDirectory(DEMO_PROFILE);
@@ -85,7 +91,14 @@ export default async function Landing() {
             <Link href="/database" className="hover:text-ink">Startups</Link>
             <a href="#faq" className="hover:text-ink">FAQ</a>
           </nav>
-          <ButtonLink href={cta.href} variant="primary">{profile ? "Open the app" : "Get started"}</ButtonLink>
+          <div className="flex items-center gap-2">
+            {offerSignIn && (
+              <a href={signInHref} className="press hidden items-center gap-2 rounded-md px-3 py-1.5 text-[13px] font-medium text-ink hover:bg-raised sm:inline-flex">
+                <GoogleIcon size={14} /> Sign in
+              </a>
+            )}
+            <ButtonLink href={cta.href} variant="primary">{profile ? "Open the app" : "Get started"}</ButtonLink>
+          </div>
         </div>
       </header>
 
@@ -95,22 +108,37 @@ export default async function Landing() {
       <div className="stagger mx-auto max-w-6xl px-4 md:px-6 pb-10 pt-20 text-center">
         <Link href="/database" className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs text-muted shadow-card hover:border-line-strong hover:text-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-          {companies.length} startups · {people.length} founders · updated Dec 2026
+          Indian startups funded in 2026 · updated Dec 2026
           <ArrowRight size={12} />
         </Link>
         <h1 className="mx-auto max-w-4xl font-display text-[44px] leading-[1.04] tracking-[-0.015em] sm:text-[64px] md:text-[80px]">
           Cold emails to startup founders, <em className="underline-draw text-accent">with a reason</em> to reply.
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
-          Upload your resume. Get founders of Indian startups that just raised, ranked by what you share with them, and a short email that says only what you can back up.
+          Upload your resume. See founders of Indian startups that raised this year, ranked by what you have in common, each with a short email that only says what you can back up.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <ButtonLink href={cta.href} variant="primary" className="px-5 py-2.5 text-[14px]">
-            {cta.label} <ArrowRight size={16} />
-          </ButtonLink>
-          <ButtonLink href="/database" className="px-5 py-2.5 text-[14px]">Browse startups</ButtonLink>
+          {offerSignIn ? (
+            <>
+              <a href={signInHref} className="press inline-flex items-center gap-2 rounded-md border border-line-strong bg-card px-5 py-2.5 text-[14px] font-semibold shadow-card hover:bg-raised">
+                <GoogleIcon size={16} /> Continue with Google
+              </a>
+              <ButtonLink href={cta.href} variant="primary" className="px-5 py-2.5 text-[14px]">
+                {profile ? cta.label : "Start without an account"} <ArrowRight size={16} />
+              </ButtonLink>
+            </>
+          ) : (
+            <>
+              <ButtonLink href={cta.href} variant="primary" className="px-5 py-2.5 text-[14px]">
+                {cta.label} <ArrowRight size={16} />
+              </ButtonLink>
+              <ButtonLink href="/database" className="px-5 py-2.5 text-[14px]">Browse startups</ButtonLink>
+            </>
+          )}
         </div>
-        <p className="mt-4 text-xs text-faint">Free. No sign-up. Emails go out from your own Gmail.</p>
+        <p className="mt-4 text-xs text-faint">
+          {offerSignIn ? "Free. Signing in saves your profile and lets you send from your Gmail." : "Free. Emails go out from your own Gmail."}
+        </p>
       </div>
       </section>
 
@@ -118,7 +146,6 @@ export default async function Landing() {
       {top?.person && draft && (
         <section className="mx-auto max-w-6xl animate-[pop-in_.9s_.35s_var(--ease-out)_both] px-4 md:px-6">
           <WorkflowDemo
-            founders={people.length}
             rows={demoRows.map((r) => ({ id: r.person!.id, name: r.person!.name, role: r.person!.role, company: r.company.name, score: r.score, reasons: r.reasons }))}
             draft={{ to: top.person.name, company: top.company.name, subject: draft.subject, body: draft.body, words: draft.wordCount }}
           />
@@ -148,10 +175,10 @@ export default async function Landing() {
         <h2 className="font-display text-[34px] leading-tight md:text-[48px]">How it works</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-4">
           {[
-            { t: "Add your background", d: "Drop your resume. College, internships, projects and skills are read out of it, and you fix anything that's off." },
-            { t: "See who to write to", d: "Founders ranked by shared college, shared employer, your work in their space and open roles that fit." },
-            { t: "Review the drafts", d: "Pick ten, draft all ten, then read and edit them one after another. Anything a fact doesn't back gets flagged." },
-            { t: "Send and follow up", d: "Send a test to yourself, and the tracker sets a follow-up date and keeps replies in one place." },
+            { t: "Add your background", d: "Upload your resume. We pull out your college, internships, projects and skills, and you fix anything that's off." },
+            { t: "See who to write to", d: "Founders ranked by a shared college, a shared employer, your work in their space and open roles that fit you." },
+            { t: "Review the drafts", d: "Pick the founders you like and draft all their emails at once. Anything your profile doesn't back up gets flagged." },
+            { t: "Send and follow up", d: "Send from your own Gmail. Outreach shows who you wrote to and when to follow up." },
           ].map((s, i) => (
             <li key={s.t} className="lift rounded-lg border border-line bg-card p-5 shadow-card hover:border-line-strong">
               <span className="font-display text-[34px] leading-none text-accent">{i + 1}</span>
@@ -168,24 +195,19 @@ export default async function Landing() {
       <section className="mx-auto max-w-6xl px-4 md:px-6 py-12">
         <div className="grid items-center gap-10 rounded-2xl border border-line bg-card p-5 shadow-card md:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-12">
           <div>
-            <h2 className="font-display text-[32px] leading-[1.08] md:text-[44px]">Indian startups that raised this year, ranked against your background</h2>
-            <div className="mt-8 flex items-baseline gap-3">
-              <span className="font-display text-[64px] leading-none md:text-[88px] tracking-tight"><CountUp value={companies.length} /></span>
-              <span className="font-display text-[22px] text-muted">startups</span>
-            </div>
-            <p className="mt-3 text-[14px] text-muted">
-              {people.length} founders · {hiringNow} with open roles listed
+            <h2 className="font-display text-[32px] leading-[1.08] md:text-[44px]">Indian startups that raised in 2026, ranked against your background</h2>
+            <p className="mt-4 max-w-md text-[14px] leading-relaxed text-muted">
+              Each startup comes with its founders, its latest round in ₹ crore, and the open roles its careers page lists.
             </p>
             <ButtonLink href="/database" className="mt-6">Browse the database <ArrowRight size={14} /></ButtonLink>
           </div>
           <ul className="grid gap-2.5">
             {sectors.map(([name, n], si) => (
-              <li key={name} className="grid grid-cols-[150px_1fr_28px] items-center gap-3 text-[13px]">
+              <li key={name} className="grid grid-cols-[150px_1fr] items-center gap-3 text-[13px]">
                 <span className="truncate text-muted">{name}</span>
                 <span className="h-2.5 overflow-hidden rounded-sm bg-raised">
                   <span className="block h-full origin-left rounded-sm bg-ink transition-transform duration-1000 ease-[var(--ease-out)] [transform:scaleX(0)] group-data-[shown]:[transform:scaleX(var(--w))]" style={{ ["--w" as string]: n / maxSector, transitionDelay: `${300 + si * 80}ms` }} />
                 </span>
-                <span className="text-right font-mono text-xs">{n}</span>
               </li>
             ))}
           </ul>
@@ -237,7 +259,7 @@ export default async function Landing() {
       {/* Closing CTA */}
       <Reveal>
       <section className="mx-auto max-w-6xl px-4 md:px-6 pb-16 pt-8 text-center">
-        <h2 className="font-display text-[34px] leading-tight md:text-[48px]">Ten minutes from resume to your first draft.</h2>
+        <h2 className="font-display text-[34px] leading-tight md:text-[48px]">From resume to your first draft in a few minutes.</h2>
         <ButtonLink href={cta.href} variant="primary" className="mt-6 px-5 py-2.5 text-[14px]">
           {cta.label} <ArrowRight size={16} />
         </ButtonLink>

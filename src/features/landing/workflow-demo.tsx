@@ -28,7 +28,7 @@ const FACTS = ["IIT BHU", "B.Tech", "Practo", "Product Analyst", "SQL", "Python"
  * the page rather than a recorded video: it stays sharp at any size, weighs
  * nothing, and is always current. Pauses on demand and for reduced motion.
  */
-export function WorkflowDemo({ rows, draft, founders }: { rows: DemoRow[]; draft: DemoDraft; founders: number }) {
+export function WorkflowDemo({ rows, draft }: { rows: DemoRow[]; draft: DemoDraft }) {
   const [t, setT] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -122,8 +122,9 @@ export function WorkflowDemo({ rows, draft, founders }: { rows: DemoRow[]; draft
                   ))}
                 </div>
                 <div className="text-[14px] font-semibold">Finding people for you</div>
-                <div className="text-xs text-muted">
-                  Ranking <span className="font-mono tabular-nums text-ink">{Math.min(founders, Math.round((local / 1700) * founders))}</span> of {founders} founders by what you share
+                <div className="text-xs text-muted">Matching your college, work and roles against every founder</div>
+                <div className="mt-1 h-1 w-48 overflow-hidden rounded-full bg-raised">
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, (local / 1800) * 100)}%` }} />
                 </div>
               </div>
             )}

@@ -6,7 +6,6 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
-  Building2,
   Calendar,
   GraduationCap,
   Briefcase,
@@ -152,7 +151,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
           )
         }
       >
-        <TabPill active={tab === "all"} count={counts.all} icon={<Users size={14} />} onClick={() => switchTab("all")}>All founders</TabPill>
+        <TabPill active={tab === "all"} icon={<Users size={14} />} onClick={() => switchTab("all")}>All founders</TabPill>
         <TabPill active={tab === "ties"} count={counts.ties} icon={<Sparkles size={14} />} onClick={() => switchTab("ties")}>Shared ties</TabPill>
         <TabPill active={tab === "hiring"} count={counts.hiring} icon={<BriefcaseBusiness size={14} />} onClick={() => switchTab("hiring")}>Hiring now</TabPill>
         <TabPill active={tab === "drafted"} count={counts.drafted} icon={<PenLine size={14} />} onClick={() => switchTab("drafted")}>Contacted</TabPill>
@@ -209,7 +208,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
                       className={`row-in group grid cursor-pointer grid-cols-[28px_minmax(0,1fr)_72px] items-center gap-3 px-4 py-3 md:grid-cols-[28px_minmax(0,1.2fr)_minmax(0,1fr)_88px] md:px-6 transition-colors ${
                         active ? "bg-card shadow-[inset_2px_0_0_var(--color-accent)]" : isPicked ? "bg-accent-soft/50" : "hover:bg-card"
                       }`}
-                      aria-selected={!!active}
+                      aria-current={active ? "true" : undefined}
                       onClick={() => {
                         // Phones have no side panel: open the full profile instead.
                         if (r.person && !window.matchMedia("(min-width: 1024px)").matches) router.push(`/people/${r.person.id}`);

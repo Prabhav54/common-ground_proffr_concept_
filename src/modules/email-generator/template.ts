@@ -98,7 +98,7 @@ function ask(tone: Tone, ctx: EmailContext): string {
 }
 
 function subjectLine(ctx: EmailContext): string {
-  const { reasons, company, profile } = ctx;
+  const { reasons, company } = ctx;
   const top = reasons[0];
   const opening = verifiedOpening(reasons);
   if (opening) return `${opening} at ${company.name}`;
