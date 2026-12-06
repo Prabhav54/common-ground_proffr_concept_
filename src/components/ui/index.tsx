@@ -4,15 +4,15 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const BUTTON: Record<Variant, string> = {
-  // White-on-dark is the one loud button per screen.
-  primary: "bg-ink text-page border-ink hover:bg-white",
-  secondary: "bg-raised text-ink border-line-strong hover:bg-hover",
-  ghost: "bg-transparent text-muted border-transparent hover:text-ink hover:bg-raised",
-  danger: "bg-raised text-bad border-line-strong hover:bg-bad-soft",
+  // The orange pill is the one loud button per screen.
+  primary: "rounded-full bg-accent font-semibold text-accent-ink border-accent hover:bg-[#ff8240]",
+  secondary: "rounded-md bg-raised text-ink border-line-strong hover:bg-hover",
+  ghost: "rounded-md bg-transparent text-muted border-transparent hover:text-ink hover:bg-raised",
+  danger: "rounded-md bg-raised text-bad border-line-strong hover:bg-bad-soft",
 };
 
 const BASE_BUTTON =
-  "inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex items-center justify-center gap-1.5 border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 
 export function Button({ variant = "secondary", className = "", ...props }: ComponentProps<"button"> & { variant?: Variant }) {
   return <button className={`${BASE_BUTTON} ${BUTTON[variant]} ${className}`} {...props} />;

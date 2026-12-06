@@ -1,0 +1,279 @@
+[
+  {
+    "id": "freightfox",
+    "domain": "freightfox.ai",
+    "domainVerified": false,
+    "city": "Pune",
+    "people": [
+      {
+        "name": "Nitish Rai",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.itln.in/supply-chain/freightfox-raises-600k-in-seed-funding-led-by-aeravti-ventures-1349972"
+        ]
+      },
+      {
+        "name": "Sandeep Mukhopadhyay",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.itln.in/supply-chain/freightfox-raises-600k-in-seed-funding-led-by-aeravti-ventures-1349972"
+        ]
+      },
+      {
+        "name": "Vikas Singh",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.itln.in/supply-chain/freightfox-raises-600k-in-seed-funding-led-by-aeravti-ventures-1349972"
+        ]
+      }
+    ],
+    "notes": [
+      "₹5 Cr pre-Series A led by HighLeaf (Aug 2026)",
+      "Customers include AB InBev, Bridgestone, Coca-Cola, PepsiCo"
+    ],
+    "companySrc": [
+      "https://indianstartupnews.com/funding/freightfox-raises-rs-5-crore-in-funding-led-by-highleaf-12250820"
+    ]
+  },
+  {
+    "id": "fundly",
+    "domain": "fundly.ai",
+    "domainVerified": false,
+    "city": "Mumbai",
+    "people": [
+      {
+        "name": "Amit Chawla",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://beststartup.in/fundly-ai-4-million-pre-series-a-pharma-india-2026/"
+        ]
+      }
+    ],
+    "notes": [
+      "$4M pre-Series A co-led by Accel and Multiply (Sep 2026)",
+      "$900K venture debt from Alteria Capital"
+    ],
+    "companySrc": [
+      "https://inc42.com/buzz/fundly-ai-raises-4-mn-to-scale-pharma-payments-commerce-infra/"
+    ]
+  },
+  {
+    "id": "pinegap",
+    "domain": "pinegap.ai",
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Deepak Sharma",
+        "role": "Co-founder & CEO",
+        "education": [
+          "IIT BHU"
+        ],
+        "prior": [],
+        "src": [
+          "https://www.dtnext.in/news/business/iitians-founded-pinegapai-raises-25-million-779799",
+          "https://inc42.com/buzz/pinegap-nets-8-mn-from-stellaris-others-to-build-an-agentic-platform-for-market-analysts/"
+        ]
+      },
+      {
+        "name": "Ankit Varmani",
+        "role": "Co-founder",
+        "education": [
+          "IIT BHU"
+        ],
+        "prior": [
+          "JPMorgan"
+        ],
+        "src": [
+          "https://www.dtnext.in/news/business/iitians-founded-pinegapai-raises-25-million-779799"
+        ]
+      }
+    ],
+    "notes": [
+      "$8M Series A led by Stellaris Venture Partners (Aug 2026)",
+      "Says it runs 1,000+ AI agents across 100+ institutional clients"
+    ],
+    "companySrc": [
+      "https://yourstory.com/2026/08/pinegap-raises-8-million-in-series-a-led-by-stellaris-venture-partners"
+    ]
+  },
+  {
+    "id": "runable",
+    "domain": "runable.com",
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Umesh Kumar",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://techcrunch.com/?p=3156706",
+          "https://inc42.com/buzz/ai-agent-platform-runable-raises-21-mn-to-help-small-businesses-grow/"
+        ]
+      },
+      {
+        "name": "Saksham Sarda",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://techcrunch.com/?p=3156706"
+        ]
+      }
+    ],
+    "notes": [
+      "$21M Series A co-led by Susquehanna VC and Nexus (Aug 2026)",
+      "About 1.5M users with a team of 15"
+    ],
+    "companySrc": [
+      "https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a"
+    ]
+  },
+  {
+    "id": "vingo",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Parth Sarthi",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://raising.fi/news/vingo-seed-august-2026"
+        ]
+      },
+      {
+        "name": "Saransh Goyal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://raising.fi/news/vingo-seed-august-2026"
+        ]
+      },
+      {
+        "name": "Krish Vashistha",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://raising.fi/news/vingo-seed-august-2026"
+        ]
+      }
+    ],
+    "notes": [
+      "₹10 Cr seed led by IndiaQuotient (Aug 2026)"
+    ],
+    "companySrc": [
+      "https://startuptalky.com/news/vingo-raises-1-2-million-in-seed-funding-led-by-indiaquotient-to-build-indias-next-gen-c2c-marketplace/"
+    ]
+  },
+  {
+    "id": "centricity",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Gurugram",
+    "people": [
+      {
+        "name": "Manu Awasthy",
+        "role": "Founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://india.entrepreneur.com/business-news/wealthtech-firm-centricity-raises-inr-280-cr-in-series-a"
+        ]
+      }
+    ],
+    "notes": [
+      "₹280 Cr Series A led by SMBC Asia Rising Fund",
+      "Founded in 2022 by private banking executives"
+    ],
+    "companySrc": [
+      "https://www.ciol.com/funding-acquistion-merger/centricity-raises-rs-280-crore-to-scale-tech-led-wealth-platform-12257258"
+    ]
+  },
+  {
+    "id": "comet",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Utkarsh Gupta",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/09/sneaker-brand-comet-rs-100-cr-series-b-led-by-verlinvest"
+        ]
+      },
+      {
+        "name": "Dishant Daryani",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/09/sneaker-brand-comet-rs-100-cr-series-b-led-by-verlinvest"
+        ]
+      }
+    ],
+    "notes": [
+      "₹100 Cr Series B led by Verlinvest (Sep 2026)",
+      "FY25 revenue about ₹29 Cr"
+    ],
+    "companySrc": [
+      "https://inc42.com/buzz/d2c-sneaker-brand-comet-raises-%e2%82%b9100-cr-to-expand-offline-presence/"
+    ]
+  },
+  {
+    "id": "superliving",
+    "domain": null,
+    "domainVerified": false,
+    "city": "Bengaluru",
+    "people": [
+      {
+        "name": "Manavdeep Singh Grover",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [
+          "Meesho",
+          "Pocket FM"
+        ],
+        "src": [
+          "https://yourstory.com/2026/06/superliving-raises-7-million-in-series-a-led-by-lightspeed"
+        ]
+      },
+      {
+        "name": "Gurjot Kaur",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [
+          "Meesho",
+          "Pocket FM"
+        ],
+        "src": [
+          "https://yourstory.com/2026/06/superliving-raises-7-million-in-series-a-led-by-lightspeed"
+        ]
+      }
+    ],
+    "notes": [
+      "$7M Series A led by Lightspeed (Jun 2026)",
+      "73% of paying users are in tier 2 and 3 cities"
+    ],
+    "companySrc": [
+      "https://www.biospectrumindia.com/news/20/28025/superliving-raises-7-m-to-build-indias-ai-powered-wellness-preventive-health-platform.html"
+    ]
+  }
+]

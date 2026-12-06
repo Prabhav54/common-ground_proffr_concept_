@@ -1,0 +1,280 @@
+[
+  {
+    "id": "cent",
+    "domain": "cent.health",
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Shashank ND",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [
+          "Practo"
+        ],
+        "notable": [
+          "Co-founded Practo"
+        ],
+        "src": [
+          "https://inc42.com/?p=551195",
+          "https://www.biospectrumindia.com/features/124/28848/cent-health-bringing-ai-powered-early-disease-detection-into-preventive-healthcare.html"
+        ]
+      },
+      {
+        "name": "Arpit Garg",
+        "role": "Co-founder & Chief AI Officer",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.biospectrumindia.com/features/124/28848/cent-health-bringing-ai-powered-early-disease-detection-into-preventive-healthcare.html"
+        ]
+      },
+      {
+        "name": "Anshul Khandelwal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/buzz/cent-raises-15-mn-to-scale-ai-led-preventive-healthcare-platform/"
+        ]
+      }
+    ],
+    "notes": [
+      "Acquired AI radiology startup Medsee alongside the Series A",
+      "$15M Series A led by Blume Ventures and South Park Commons (Oct 2026)"
+    ],
+    "companySrc": [
+      "https://inc42.com/buzz/cent-raises-15-mn-to-scale-ai-led-preventive-healthcare-platform/"
+    ]
+  },
+  {
+    "id": "revrag",
+    "domain": "revrag.ai",
+    "domainVerified": true,
+    "people": [
+      {
+        "name": "Ashutosh Prakash Singh",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/buzz/fintech-saas-startup-revrag-ai-nets-2-5-mn-to-build-ai-relationship-managers-for-lenders-and-insurers/"
+        ]
+      },
+      {
+        "name": "Neeraj Gupta",
+        "role": "Co-founder & CPO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://startuptalky.com/news/revrag-ai-raises-2-5-mn-seed/"
+        ]
+      },
+      {
+        "name": "Pankaj Gupta",
+        "role": "Co-founder & CTO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://startuptalky.com/news/revrag-ai-raises-2-5-mn-seed/"
+        ]
+      }
+    ],
+    "notes": [
+      "$2.5M seed led by Accion Ventures (Oct 2026)",
+      "Careers page lists AI Product Analyst and Data Scientist interns with PPO"
+    ],
+    "companySrc": [
+      "https://www.revrag.ai/careers"
+    ]
+  },
+  {
+    "id": "beco",
+    "domain": "letsbeco.com",
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Aditya Ruia",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2021/07/d2c-startup-beco-raises-4cr-seed-round-climate-angels-fund-zivame"
+        ]
+      },
+      {
+        "name": "Akshay Varma",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2021/07/d2c-startup-beco-raises-4cr-seed-round-climate-angels-fund-zivame"
+        ]
+      },
+      {
+        "name": "Anuj Ruia",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2021/07/d2c-startup-beco-raises-4cr-seed-round-climate-angels-fund-zivame"
+        ]
+      }
+    ],
+    "notes": [
+      "Revenue about ₹108 Cr in FY25, up from about ₹49 Cr in FY24"
+    ],
+    "companySrc": [
+      "https://inc42.com/?p=473122"
+    ]
+  },
+  {
+    "id": "clinikally",
+    "domain": "clinikally.com",
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Arjun Soin",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2023/09/clinikally-dermatology-ycombinator-tribe-goodwater-kunal-shah"
+        ]
+      }
+    ],
+    "notes": [],
+    "companySrc": [
+      "https://indianstartupnews.com/funding/clinikally-raises-usd2-6m-led-by-yc-tribe-capital-and-other-investors-1423961"
+    ]
+  },
+  {
+    "id": "ownly",
+    "domain": "rapido.bike",
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Aravind Sanka",
+        "role": "Co-founder & CEO, Rapido",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://techcrunch.com/2025/08/13/indias-rapido-begins-testing-food-delivery-to-take-on-swiggy-zomato"
+        ]
+      }
+    ],
+    "notes": [
+      "Standalone Ownly app launched in Bengaluru (Mar 2026), run by Rapido subsidiary Ctrlx Technologies"
+    ],
+    "companySrc": [
+      "https://inc42.com/buzz/how-rapidos-ownly-stacks-up-against-zomato-swiggy"
+    ]
+  },
+  {
+    "id": "peakflo",
+    "domain": "peakflo.co",
+    "domainVerified": true,
+    "people": [
+      {
+        "name": "Saurabh Chauhan",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [
+          "McKinsey",
+          "Daraz",
+          "Vaniday"
+        ],
+        "src": [
+          "https://yespress.io/peakflo-yc-w22.md",
+          "https://peakflo.co/about-us"
+        ]
+      }
+    ],
+    "notes": [
+      "Y Combinator W22"
+    ],
+    "companySrc": [
+      "https://peakflo.co/about-us"
+    ]
+  },
+  {
+    "id": "thirdwave",
+    "domain": "thirdwavecoffeeroasters.com",
+    "domainVerified": false,
+    "people": [
+      {
+        "name": "Sushant Goel",
+        "role": "Co-founder (board)",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/buzz/third-wave-coffee-raises-%e2%82%b9408-cr-to-expand-cafe-network-dessert-business/"
+        ]
+      },
+      {
+        "name": "Anirudh Sharma",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://india.entrepreneur.com/business-news/third-wave-coffee-raises-inr-408-cr"
+        ]
+      },
+      {
+        "name": "Ayush Bathwal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://india.entrepreneur.com/business-news/third-wave-coffee-raises-inr-408-cr"
+        ]
+      }
+    ],
+    "notes": [
+      "₹408 Cr round led by WestBridge Capital at about ₹2,000 Cr valuation (Aug 2026)",
+      "Targets 320 cafés by end of FY27"
+    ],
+    "companySrc": [
+      "https://www.freepressjournal.in/business/third-wave-coffee-raises-408-crore-from-westbridge-capital-targets-320-cafes-by-fy27"
+    ]
+  },
+  {
+    "id": "weekday",
+    "domain": "weekday.works",
+    "domainVerified": true,
+    "people": [
+      {
+        "name": "Amit Singh",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://techcrunch.com/2023/08/24/weekday/"
+        ]
+      },
+      {
+        "name": "Anubav Malik",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://techcrunch.com/2023/08/24/weekday/"
+        ]
+      },
+      {
+        "name": "Chetan Dalal",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://techcrunch.com/2023/08/24/weekday/"
+        ]
+      }
+    ],
+    "notes": [
+      "Y Combinator W21"
+    ],
+    "companySrc": [
+      "https://www.ycombinator.com/companies/weekday/jobs/cQZdv5Q-founder-s-office"
+    ]
+  }
+]

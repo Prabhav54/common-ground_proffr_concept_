@@ -2,13 +2,13 @@ import { GraduationCap, Briefcase, Hammer, Target, Tag, Layers, MapPin, Type } f
 import { Chip, type Tone } from "@/components/ui";
 import type { MatchReason, ReasonKind } from "@/modules/matching";
 
-/** Colour carries meaning: violet school, sky employer, teal your work, green the role you want. */
+/** Colour carries meaning: violet school, sky employer, green your work in their space, orange is kept for actions. */
 export const REASON_STYLE: Record<ReasonKind, { tone: Tone; icon: React.ReactNode; bar: string }> = {
   school: { tone: "violet", icon: <GraduationCap size={12} />, bar: "bg-violet" },
   school_network: { tone: "violet", icon: <GraduationCap size={12} />, bar: "bg-violet" },
   company: { tone: "sky", icon: <Briefcase size={12} />, bar: "bg-sky" },
-  domain_work: { tone: "accent", icon: <Hammer size={12} />, bar: "bg-accent" },
-  role_fit: { tone: "good", icon: <Target size={12} />, bar: "bg-good" },
+  domain_work: { tone: "good", icon: <Hammer size={12} />, bar: "bg-good" },
+  role_fit: { tone: "neutral", icon: <Target size={12} />, bar: "bg-ink" },
   sector: { tone: "neutral", icon: <Tag size={12} />, bar: "bg-muted" },
   stage: { tone: "neutral", icon: <Layers size={12} />, bar: "bg-muted" },
   city: { tone: "neutral", icon: <MapPin size={12} />, bar: "bg-muted" },

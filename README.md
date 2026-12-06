@@ -12,12 +12,14 @@ You add your resume and say what you want. The app ranks founders by actual over
 
 | Screen | What it does |
 | --- | --- |
+| Home | What the tool does, the database in numbers, and your current top match once you have added a resume. |
 | Your background | Upload a PDF (or paste text) and answer five questions. A rule-based parser pulls out education, experience, projects and skills, and you can edit every fact before saving. |
 | People | Every founder ranked against you. The score is the sum of the reasons shown, for example a shared school (+25), a shared employer (+20) or work in their sector (+15), and hovering a reason shows its evidence. |
 | Profile | The founder's background and the company's last round, with source links, plus the email finder: DNS/MX status, mail provider, catch-all risk and scored address guesses. |
 | Draft | A grounded draft in one of three tones, written only from listed facts. A live check flags any name or number in your edits that the facts don't support. Send a test to yourself. |
 | Outreach | Drafts and test sends, status, follow-up date (five days after sending by default) and notes. |
-| Startup database | All 153 companies, with founders researched for 49 of them (96 people). |
+| Startup database | 161 companies, with founders researched for 73 of them (143 people), and a breakdown by sector. |
+| How emails are found | The email-finding method step by step, results on the real sample, and the cost per 1,000 founders. |
 
 ## Running it locally
 
@@ -72,13 +74,13 @@ The send guard (`src/modules/outreach/guard.ts`) is the one piece that must not 
 
 ## The data
 
-The 153 companies come from three target lists I built earlier, each row with its round, investors, product and a teardown idea. For 49 of them I researched the founders by hand from public pages: company sites, funding news, and incubator and investor pages. Only facts with a source URL were recorded, and anything I couldn't find is left blank. Company domains were checked with DNS-over-HTTPS, and three that I couldn't confirm are flagged in the UI.
+153 companies come from three target lists I built earlier, each row with its round, investors, product and a teardown idea; 8 more come from my outreach dashboard (`data/source/dashboard-additions.json`). For 73 of them I researched the founders by hand from public pages: company sites, funding news, and incubator and investor pages. Only facts with a source URL were recorded, and anything I couldn't find is left blank. Company domains were checked with DNS-over-HTTPS. Domains that resolve but that I haven't matched to the company's own site are flagged "unconfirmed" in the UI.
 
-`data/email-verification-report.json` is the result of running the finder over all 96 founders: 46 of 49 domains have MX records (39 Google Workspace, 6 Microsoft 365), one publishes a null MX, and 90 founders get a best guess on a domain that accepts mail. That is a DNS-level result, not a mailbox-level one. The methodology doc explains the difference and what it would cost to close the gap.
+`data/email-verification-report.json` is the result of running the finder over all 143 founders: 64 of 69 domains have MX records (57 Google Workspace, 6 Microsoft 365), one publishes a null MX, and 125 founders get a best guess on a domain that accepts mail. That is a DNS-level result, not a mailbox-level one. The methodology doc explains the difference and what it would cost to close the gap.
 
 ## Limits I know about
 
 - The resume parser is rule-based and tuned to common one-page layouts. It will miss things on unusual layouts, which is why every fact is editable.
 - "MX verified" means the domain accepts mail, not that the mailbox exists. A mailbox check needs port 25, which Vercel and most home connections block.
 - Sessions are anonymous cookies, with no login. Clearing cookies starts fresh.
-- Founder research covers 49 of 153 companies. The rest show as "Founder not researched" rather than guessed.
+- Founder research covers 73 of 161 companies. The rest show as "Founder not researched" rather than guessed.

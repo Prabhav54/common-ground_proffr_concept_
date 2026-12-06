@@ -19,14 +19,10 @@ export default async function OnboardingPage() {
       <div className="px-8 pb-10 pt-8">
         <header className="mb-8 grid max-w-5xl gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight">
-              Cold emails work when there&apos;s
-              <br />
-              <span className="text-accent">a real reason</span> to write.
-            </h1>
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight">Start with your resume.</h1>
             <p className="mt-3 max-w-xl text-[14px] text-muted">
-              Give it your resume and what you want. It finds the founders you share something with, a college, an employer or the
-              kind of work you&apos;ve done, and writes a short email using only facts you can stand behind.
+              It reads your college, internships, projects and skills, and you say what you&apos;re looking for. Nothing is guessed: you can fix every fact before
+              anything is ranked or written.
             </p>
           </div>
           <dl className="flex gap-6 rounded-lg border border-line bg-card px-5 py-4">

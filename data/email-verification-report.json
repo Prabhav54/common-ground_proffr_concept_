@@ -1,28 +1,29 @@
 {
   "summary": {
-    "generatedAt": "2026-12-05T18:06:00.713Z",
-    "companiesResearched": 49,
-    "founders": 96,
-    "domainsChecked": 49,
+    "generatedAt": "2026-12-06T06:30:10.817Z",
+    "companiesResearched": 73,
+    "founders": 143,
+    "domainsChecked": 69,
     "dnsOutcome": {
-      "mx": 46,
-      "a_only": 2,
+      "mx": 64,
+      "a_only": 4,
       "null_mx": 1
     },
     "providers": {
-      "Google Workspace": 39,
+      "Google Workspace": 57,
       "Microsoft 365": 6,
       "Shared hosting mail": 1
     },
     "resolver": {
-      "doh": 49
+      "doh": 69
     },
     "foundersByStatus": {
-      "mx_verified": 90,
-      "unverified": 5,
+      "mx_verified": 125,
+      "unverified": 9,
+      "no_domain": 8,
       "invalid_domain": 1
     },
-    "foundersWithSendableGuess": 90
+    "foundersWithSendableGuess": 125
   },
   "people": [
     {
@@ -268,6 +269,50 @@
       "status": "mx_verified"
     },
     {
+      "company": "FreightFox",
+      "person": "Nitish Rai",
+      "domain": "freightfox.ai",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "FreightFox",
+      "person": "Sandeep Mukhopadhyay",
+      "domain": "freightfox.ai",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "FreightFox",
+      "person": "Vikas Singh",
+      "domain": "freightfox.ai",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Fundly.ai",
+      "person": "Amit Chawla",
+      "domain": "fundly.ai",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
       "company": "GetVantage",
       "person": "Bhavik Vasa",
       "domain": "getvantage.co",
@@ -283,6 +328,94 @@
       "person": "Amit Srivastava",
       "domain": "getvantage.co",
       "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Pinegap",
+      "person": "Deepak Sharma",
+      "domain": "pinegap.ai",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Pinegap",
+      "person": "Ankit Varmani",
+      "domain": "pinegap.ai",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Centricity",
+      "person": "Manu Awasthy",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
+    },
+    {
+      "company": "Vingo",
+      "person": "Parth Sarthi",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
+    },
+    {
+      "company": "Vingo",
+      "person": "Saransh Goyal",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
+    },
+    {
+      "company": "Vingo",
+      "person": "Krish Vashistha",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
+    },
+    {
+      "company": "Groyyo",
+      "person": "Subin Mitra",
+      "domain": "groyyo.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Groyyo",
+      "person": "Pratik Tiwari",
+      "domain": "groyyo.com",
+      "domainConfirmed": false,
       "dns": "mx",
       "provider": "Google Workspace",
       "bestPattern": "first",
@@ -378,6 +511,28 @@
       "status": "mx_verified"
     },
     {
+      "company": "Runable",
+      "person": "Umesh Kumar",
+      "domain": "runable.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Runable",
+      "person": "Saksham Sarda",
+      "domain": "runable.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
       "company": "Graph AI",
       "person": "Raghavendra Parvataraju",
       "domain": "graphsafety.ai",
@@ -433,6 +588,72 @@
       "status": "mx_verified"
     },
     {
+      "company": "Medulance",
+      "person": "Pranav Bajaj",
+      "domain": "medulance.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Medulance",
+      "person": "Ravjot Singh Arora",
+      "domain": "medulance.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "LISSUN",
+      "person": "Krishna Veer Singh",
+      "domain": "lissun.app",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "LISSUN",
+      "person": "Tarun Gupta",
+      "domain": "lissun.app",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Butterfly Learnings",
+      "person": "Sonam Kothari",
+      "domain": "butterflylearnings.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Butterfly Learnings",
+      "person": "Abhishek Sen",
+      "domain": "butterflylearnings.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
       "company": "CARPL.ai",
       "person": "Vidur Mahajan",
       "domain": "carpl.ai",
@@ -477,6 +698,17 @@
       "status": "mx_verified"
     },
     {
+      "company": "Sid's Farm",
+      "person": "Kishore Indukuri",
+      "domain": "sidsfarm.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
       "company": "Vaaree",
       "person": "Garima Luthra",
       "domain": "vaaree.com",
@@ -503,6 +735,61 @@
       "person": "Varun Vohra",
       "domain": "vaaree.com",
       "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Comet",
+      "person": "Utkarsh Gupta",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
+    },
+    {
+      "company": "Comet",
+      "person": "Dishant Daryani",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
+    },
+    {
+      "company": "InstaAstro",
+      "person": "Nitin Verma",
+      "domain": "instaastro.com",
+      "domainConfirmed": false,
+      "dns": "a_only",
+      "provider": null,
+      "bestPattern": "first",
+      "confidence": 60,
+      "status": "unverified"
+    },
+    {
+      "company": "30 Sundays",
+      "person": "Kshitij Chaudhary",
+      "domain": "30sundays.club",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "30 Sundays",
+      "person": "Anuj Punjani",
+      "domain": "30sundays.club",
+      "domainConfirmed": false,
       "dns": "mx",
       "provider": "Google Workspace",
       "bestPattern": "first",
@@ -620,6 +907,17 @@
       "status": "mx_verified"
     },
     {
+      "company": "YoLearn.ai",
+      "person": "Kirti Prakash Mishra",
+      "domain": "yolearn.ai",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
       "company": "Pronto",
       "person": "Anjali Sardana",
       "domain": "withpronto.com",
@@ -640,6 +938,28 @@
       "bestPattern": "first",
       "confidence": 75,
       "status": "mx_verified"
+    },
+    {
+      "company": "SuperLiving",
+      "person": "Manavdeep Singh Grover",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
+    },
+    {
+      "company": "SuperLiving",
+      "person": "Gurjot Kaur",
+      "domain": null,
+      "domainConfirmed": false,
+      "dns": "no_domain",
+      "provider": null,
+      "bestPattern": null,
+      "confidence": 0,
+      "status": "no_domain"
     },
     {
       "company": "StockGro",
@@ -1074,6 +1394,204 @@
       "company": "Mokobara",
       "person": "Navin Parwal",
       "domain": "mokobara.com",
+      "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Cent",
+      "person": "Shashank ND",
+      "domain": "cent.health",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Cent",
+      "person": "Arpit Garg",
+      "domain": "cent.health",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Cent",
+      "person": "Anshul Khandelwal",
+      "domain": "cent.health",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "RevRag AI",
+      "person": "Ashutosh Prakash Singh",
+      "domain": "revrag.ai",
+      "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "RevRag AI",
+      "person": "Neeraj Gupta",
+      "domain": "revrag.ai",
+      "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "RevRag AI",
+      "person": "Pankaj Gupta",
+      "domain": "revrag.ai",
+      "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Beco",
+      "person": "Aditya Ruia",
+      "domain": "letsbeco.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Beco",
+      "person": "Akshay Varma",
+      "domain": "letsbeco.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Beco",
+      "person": "Anuj Ruia",
+      "domain": "letsbeco.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Clinikally",
+      "person": "Arjun Soin",
+      "domain": "clinikally.com",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Ownly (Rapido)",
+      "person": "Aravind Sanka",
+      "domain": "rapido.bike",
+      "domainConfirmed": false,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Peakflo",
+      "person": "Saurabh Chauhan",
+      "domain": "peakflo.co",
+      "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Third Wave Coffee",
+      "person": "Sushant Goel",
+      "domain": "thirdwavecoffeeroasters.com",
+      "domainConfirmed": false,
+      "dns": "a_only",
+      "provider": null,
+      "bestPattern": "first",
+      "confidence": 60,
+      "status": "unverified"
+    },
+    {
+      "company": "Third Wave Coffee",
+      "person": "Anirudh Sharma",
+      "domain": "thirdwavecoffeeroasters.com",
+      "domainConfirmed": false,
+      "dns": "a_only",
+      "provider": null,
+      "bestPattern": "first",
+      "confidence": 60,
+      "status": "unverified"
+    },
+    {
+      "company": "Third Wave Coffee",
+      "person": "Ayush Bathwal",
+      "domain": "thirdwavecoffeeroasters.com",
+      "domainConfirmed": false,
+      "dns": "a_only",
+      "provider": null,
+      "bestPattern": "first",
+      "confidence": 60,
+      "status": "unverified"
+    },
+    {
+      "company": "Weekday",
+      "person": "Amit Singh",
+      "domain": "weekday.works",
+      "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Weekday",
+      "person": "Anubav Malik",
+      "domain": "weekday.works",
+      "domainConfirmed": true,
+      "dns": "mx",
+      "provider": "Google Workspace",
+      "bestPattern": "first",
+      "confidence": 75,
+      "status": "mx_verified"
+    },
+    {
+      "company": "Weekday",
+      "person": "Chetan Dalal",
+      "domain": "weekday.works",
       "domainConfirmed": true,
       "dns": "mx",
       "provider": "Google Workspace",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bell, Building2, Mail, Send, UserRound, Users } from "lucide-react";
+import { Bell, Building2, Home, Mail, MailSearch, Send, UserRound, Users } from "lucide-react";
 import { Monogram } from "@/components/ui";
 import { getSessionId } from "@/lib/session";
 import { getProfile } from "@/modules/profile";
@@ -56,6 +56,10 @@ export async function Sidebar() {
       </div>
 
       <nav className="flex-1 overflow-y-auto px-2">
+        <Group label="Start">
+          <NavLink href="/" icon={<Home size={15} />}>Home</NavLink>
+          <NavLink href="/onboarding" icon={<UserRound size={15} />}>Your background</NavLink>
+        </Group>
         <Group label="Discover">
           <NavLink href="/discover" icon={<Users size={15} />}>People</NavLink>
           <NavLink href="/database" icon={<Building2 size={15} />}>Startup database</NavLink>
@@ -63,8 +67,8 @@ export async function Sidebar() {
         <Group label="Your outreach">
           <NavLink href="/tracker" icon={<Send size={15} />} count={s.active || undefined}>Drafts and sends</NavLink>
         </Group>
-        <Group label="You">
-          <NavLink href="/onboarding" icon={<UserRound size={15} />}>Your background</NavLink>
+        <Group label="Method">
+          <NavLink href="/method" icon={<MailSearch size={15} />}>How emails are found</NavLink>
         </Group>
       </nav>
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T17:41:07.401Z",
+  "generatedAt": "2026-12-06T06:29:37.017Z",
   "companies": [
     {
       "id": "inrisk",
@@ -696,7 +696,7 @@
     {
       "id": "freightfox",
       "name": "FreightFox",
-      "domain": null,
+      "domain": "freightfox.ai",
       "domainVerified": false,
       "sector": "Logistics",
       "stage": "Pre-Series A",
@@ -714,17 +714,55 @@
       "contactHint": "Founders",
       "listDay": 5,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://entrackr.com/snippets/highleaf-leads-rs-5-cr-pre-series-a-round-in-freightfox-12249334"
+      "milestones": [
+        "₹5 Cr pre-Series A led by HighLeaf (Aug 2026)",
+        "Customers include AB InBev, Bridgestone, Coca-Cola, PepsiCo"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://entrackr.com/snippets/highleaf-leads-rs-5-cr-pre-series-a-round-in-freightfox-12249334",
+        "https://indianstartupnews.com/funding/freightfox-raises-rs-5-crore-in-funding-led-by-highleaf-12250820"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "freightfox-nitish-rai",
+          "name": "Nitish Rai",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://www.itln.in/supply-chain/freightfox-raises-600k-in-seed-funding-led-by-aeravti-ventures-1349972"
+          ]
+        },
+        {
+          "id": "freightfox-sandeep-mukhopadhyay",
+          "name": "Sandeep Mukhopadhyay",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://www.itln.in/supply-chain/freightfox-raises-600k-in-seed-funding-led-by-aeravti-ventures-1349972"
+          ]
+        },
+        {
+          "id": "freightfox-vikas-singh",
+          "name": "Vikas Singh",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://www.itln.in/supply-chain/freightfox-raises-600k-in-seed-funding-led-by-aeravti-ventures-1349972"
+          ]
+        }
+      ]
     },
     {
       "id": "fundly",
       "name": "Fundly.ai",
-      "domain": null,
+      "domain": "fundly.ai",
       "domainVerified": false,
       "sector": "eCommerce",
       "stage": "Pre-Series A",
@@ -742,12 +780,28 @@
       "contactHint": "Founders",
       "listDay": 4,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://dealroom.co/news/149281-fundly-ai-raises-4m-to-expand-pharma-supply-chain-platform/"
+      "milestones": [
+        "$4M pre-Series A co-led by Accel and Multiply (Sep 2026)",
+        "$900K venture debt from Alteria Capital"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://dealroom.co/news/149281-fundly-ai-raises-4m-to-expand-pharma-supply-chain-platform/",
+        "https://inc42.com/buzz/fundly-ai-raises-4-mn-to-scale-pharma-payments-commerce-infra/"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "fundly-amit-chawla",
+          "name": "Amit Chawla",
+          "role": "Founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://beststartup.in/fundly-ai-4-million-pre-series-a-pharma-india-2026/"
+          ]
+        }
+      ]
     },
     {
       "id": "getvantage",
@@ -815,7 +869,7 @@
     {
       "id": "pinegap",
       "name": "Pinegap",
-      "domain": null,
+      "domain": "pinegap.ai",
       "domainVerified": false,
       "sector": "FinTech",
       "stage": "Series A",
@@ -833,12 +887,45 @@
       "contactHint": "Founders, AI/Product lead",
       "listDay": 11,
       "topPick": null,
-      "milestones": [],
+      "milestones": [
+        "$8M Series A led by Stellaris Venture Partners (Aug 2026)",
+        "Says it runs 1,000+ AI agents across 100+ institutional clients"
+      ],
       "sources": [
         "https://yourstory.com/2026/08/pinegap-raises-8-million-in-series-a-led-by-stellaris-venture-partners"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "pinegap-deepak-sharma",
+          "name": "Deepak Sharma",
+          "role": "Co-founder & CEO",
+          "education": [
+            "IIT BHU"
+          ],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://www.dtnext.in/news/business/iitians-founded-pinegapai-raises-25-million-779799",
+            "https://inc42.com/buzz/pinegap-nets-8-mn-from-stellaris-others-to-build-an-agentic-platform-for-market-analysts/"
+          ]
+        },
+        {
+          "id": "pinegap-ankit-varmani",
+          "name": "Ankit Varmani",
+          "role": "Co-founder",
+          "education": [
+            "IIT BHU"
+          ],
+          "priorCompanies": [
+            "JPMorgan"
+          ],
+          "notable": [],
+          "sources": [
+            "https://www.dtnext.in/news/business/iitians-founded-pinegapai-raises-25-million-779799"
+          ]
+        }
+      ]
     },
     {
       "id": "centricity",
@@ -861,12 +948,28 @@
       "contactHint": "Founders, Strategy lead",
       "listDay": 7,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://startuptalky.com/indian-startups-funding-investors-data-2026/"
+      "milestones": [
+        "₹280 Cr Series A led by SMBC Asia Rising Fund",
+        "Founded in 2022 by private banking executives"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://startuptalky.com/indian-startups-funding-investors-data-2026/",
+        "https://www.ciol.com/funding-acquistion-merger/centricity-raises-rs-280-crore-to-scale-tech-led-wealth-platform-12257258"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "centricity-manu-awasthy",
+          "name": "Manu Awasthy",
+          "role": "Founder & CEO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://india.entrepreneur.com/business-news/wealthtech-firm-centricity-raises-inr-280-cr-in-series-a"
+          ]
+        }
+      ]
     },
     {
       "id": "vingo",
@@ -889,12 +992,49 @@
       "contactHint": "Co-founders",
       "listDay": 5,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://indianstartupnews.com/funding/c2c-marketplace-vingo-raises-rs-10-crore-in-funding-from-indiaquotient-12233169"
+      "milestones": [
+        "₹10 Cr seed led by IndiaQuotient (Aug 2026)"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://indianstartupnews.com/funding/c2c-marketplace-vingo-raises-rs-10-crore-in-funding-from-indiaquotient-12233169",
+        "https://startuptalky.com/news/vingo-raises-1-2-million-in-seed-funding-led-by-indiaquotient-to-build-indias-next-gen-c2c-marketplace/"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "vingo-parth-sarthi",
+          "name": "Parth Sarthi",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://raising.fi/news/vingo-seed-august-2026"
+          ]
+        },
+        {
+          "id": "vingo-saransh-goyal",
+          "name": "Saransh Goyal",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://raising.fi/news/vingo-seed-august-2026"
+          ]
+        },
+        {
+          "id": "vingo-krish-vashistha",
+          "name": "Krish Vashistha",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://raising.fi/news/vingo-seed-august-2026"
+          ]
+        }
+      ]
     },
     {
       "id": "enlight",
@@ -927,7 +1067,7 @@
     {
       "id": "groyyo",
       "name": "Groyyo",
-      "domain": null,
+      "domain": "groyyo.com",
       "domainVerified": false,
       "sector": "eCommerce",
       "stage": "Series B",
@@ -945,12 +1085,38 @@
       "contactHint": "Founders, Ops/Strategy lead",
       "listDay": 10,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://inc42.com/buzz/from-emergent-to-neo-group-indian-startups-raised-281-mn-this-week/"
+      "milestones": [
+        "₹90 Cr first close of a ₹200 Cr Series B led by Cornerstone Ventures (Jul 2026)"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://inc42.com/buzz/from-emergent-to-neo-group-indian-startups-raised-281-mn-this-week/",
+        "https://inc42.com/?p=564885"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "groyyo-subin-mitra",
+          "name": "Subin Mitra",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/07/groyyo-rs-90-crore-first-close-series-b-cornerstone-ventures"
+          ]
+        },
+        {
+          "id": "groyyo-pratik-tiwari",
+          "name": "Pratik Tiwari",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://www.barandbench.com/law-firms/dealstreet/shardul-amarchand-mangaldas-advises-groyyo-on-series-b-fundraise"
+          ]
+        }
+      ]
     },
     {
       "id": "nava",
@@ -1187,7 +1353,7 @@
     {
       "id": "runable",
       "name": "Runable",
-      "domain": null,
+      "domain": "runable.com",
       "domainVerified": false,
       "sector": "AI Apps & B2B SaaS",
       "stage": "Series A",
@@ -1205,12 +1371,40 @@
       "contactHint": "Founders, Growth/Product lead",
       "listDay": 9,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://www.newskart.com/india-startup-funding-update-from-august-10-to-september-4-2026-big-cheques-ai-bets-and-founders-to-watch/"
+      "milestones": [
+        "$21M Series A co-led by Susquehanna VC and Nexus (Aug 2026)",
+        "About 1.5M users with a team of 15"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://www.newskart.com/india-startup-funding-update-from-august-10-to-september-4-2026-big-cheques-ai-bets-and-founders-to-watch/",
+        "https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "runable-umesh-kumar",
+          "name": "Umesh Kumar",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://techcrunch.com/?p=3156706",
+            "https://inc42.com/buzz/ai-agent-platform-runable-raises-21-mn-to-help-small-businesses-grow/"
+          ]
+        },
+        {
+          "id": "runable-saksham-sarda",
+          "name": "Saksham Sarda",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://techcrunch.com/?p=3156706"
+          ]
+        }
+      ]
     },
     {
       "id": "graphai",
@@ -1348,7 +1542,7 @@
     {
       "id": "medulance",
       "name": "Medulance",
-      "domain": null,
+      "domain": "medulance.com",
       "domainVerified": false,
       "sector": "Health Tech",
       "stage": "Series A",
@@ -1366,17 +1560,44 @@
       "contactHint": "Co-founders, Ops/Strategy lead",
       "listDay": 6,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://inc42.com/buzz/medulance-raises-%E2%82%B924-cr-to-expand-emergency-response-network/"
+      "milestones": [
+        "₹24 Cr Series A-2 led by Auxano Capital",
+        "Network of 15,000+ ambulances across 500+ cities"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://inc42.com/buzz/medulance-raises-%E2%82%B924-cr-to-expand-emergency-response-network/",
+        "https://inc42.com/buzz/medulance-raises-%e2%82%b924-cr-to-expand-emergency-response-network/"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "medulance-pranav-bajaj",
+          "name": "Pranav Bajaj",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2024/04/medulance-secures-3-million-series-a-funding-healthcare-ambulances"
+          ]
+        },
+        {
+          "id": "medulance-ravjot-singh-arora",
+          "name": "Ravjot Singh Arora",
+          "role": "Co-founder & COO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://www.biospectrumindia.com/features/124/28845/medulance-building-a-technology-driven-emergency-healthcare-network-across-india.html"
+          ]
+        }
+      ]
     },
     {
       "id": "lissun",
       "name": "LISSUN",
-      "domain": null,
+      "domain": "lissun.app",
       "domainVerified": false,
       "sector": "Health Tech",
       "stage": "Series A",
@@ -1394,17 +1615,44 @@
       "contactHint": "Founders, Product lead",
       "listDay": 8,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://entrackr.com/snippets/health-tech-platform-lissun-raises-rs-48-cr-in-series-a-led-by-colossa-ventures-12391763"
+      "milestones": [
+        "₹48 Cr Series A led by Colossa Ventures",
+        "Child development arm: Sunshine by LISSUN"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://entrackr.com/snippets/health-tech-platform-lissun-raises-rs-48-cr-in-series-a-led-by-colossa-ventures-12391763",
+        "https://inc42.com/?p=563825"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "lissun-krishna-veer-singh",
+          "name": "Krishna Veer Singh",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://inc42.com/buzz/lissun-nets-2-5-mn-to-fuel-its-mental-health-offerings"
+          ]
+        },
+        {
+          "id": "lissun-tarun-gupta",
+          "name": "Tarun Gupta",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://inc42.com/buzz/lissun-nets-2-5-mn-to-fuel-its-mental-health-offerings"
+          ]
+        }
+      ]
     },
     {
       "id": "butterfly",
       "name": "Butterfly Learnings",
-      "domain": null,
+      "domain": "butterflylearnings.com",
       "domainVerified": false,
       "sector": "Health Tech",
       "stage": "Series A",
@@ -1422,12 +1670,39 @@
       "contactHint": "Founders, Strategy lead",
       "listDay": 8,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://yourstory.com/2026/08/butterfly-learnings-raises-65-crore-funding-led-by-inflexor-ventures"
+      "milestones": [
+        "₹65 Cr pre-Series B led by Inflexor Ventures (Aug 2026)",
+        "Eye-tracking autism screening tool approved by CDSCO"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://yourstory.com/2026/08/butterfly-learnings-raises-65-crore-funding-led-by-inflexor-ventures",
+        "https://inc42.com/?p=569274"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "butterfly-sonam-kothari",
+          "name": "Sonam Kothari",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/08/butterfly-learnings-raises-65-crore-funding-led-by-inflexor-ventures"
+          ]
+        },
+        {
+          "id": "butterfly-abhishek-sen",
+          "name": "Abhishek Sen",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/08/butterfly-learnings-raises-65-crore-funding-led-by-inflexor-ventures"
+          ]
+        }
+      ]
     },
     {
       "id": "carpl",
@@ -1604,7 +1879,7 @@
     {
       "id": "sidsfarm",
       "name": "Sid's Farm",
-      "domain": null,
+      "domain": "sidsfarm.com",
       "domainVerified": false,
       "sector": "Consumer",
       "stage": "Series A",
@@ -1622,12 +1897,28 @@
       "contactHint": "Founder, Ops lead",
       "listDay": 6,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://inc42.com/buzz/from-freehand-to-sids-farms-indian-startups-raised-142-mn-this-week/"
+      "milestones": [
+        "₹81 Cr pre-Series B with Omnivore, NSFO and Dodla Dairy (Jul 2026)",
+        "Serves 50,000+ families"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://inc42.com/buzz/from-freehand-to-sids-farms-indian-startups-raised-142-mn-this-week/",
+        "https://inc42.com/?p=566402"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "sidsfarm-kishore-indukuri",
+          "name": "Kishore Indukuri",
+          "role": "Founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/07/sids-farm-raises-over-rs-81-cr-pre-series-b-round"
+          ]
+        }
+      ]
     },
     {
       "id": "vaaree",
@@ -1773,12 +2064,39 @@
       "contactHint": "Founders, Retail lead",
       "listDay": 9,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://entrackr.com/news/d2c-sneaker-brand-comet-raises-rs-100-cr-in-series-b-led-by-verlinvest-12493061"
+      "milestones": [
+        "₹100 Cr Series B led by Verlinvest (Sep 2026)",
+        "FY25 revenue about ₹29 Cr"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://entrackr.com/news/d2c-sneaker-brand-comet-raises-rs-100-cr-in-series-b-led-by-verlinvest-12493061",
+        "https://inc42.com/buzz/d2c-sneaker-brand-comet-raises-%e2%82%b9100-cr-to-expand-offline-presence/"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "comet-utkarsh-gupta",
+          "name": "Utkarsh Gupta",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/09/sneaker-brand-comet-rs-100-cr-series-b-led-by-verlinvest"
+          ]
+        },
+        {
+          "id": "comet-dishant-daryani",
+          "name": "Dishant Daryani",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/09/sneaker-brand-comet-rs-100-cr-series-b-led-by-verlinvest"
+          ]
+        }
+      ]
     },
     {
       "id": "curaa",
@@ -1811,7 +2129,7 @@
     {
       "id": "instaastro",
       "name": "InstaAstro",
-      "domain": null,
+      "domain": "instaastro.com",
       "domainVerified": false,
       "sector": "Consumer Apps & Gaming",
       "stage": "Series A",
@@ -1829,17 +2147,36 @@
       "contactHint": "Founders, Product lead",
       "listDay": 4,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://entrackr.com/news/instaastro-raises-12-mn-in-series-a-round-12442163"
+      "milestones": [
+        "$12M Series A led by Singularity AMC and Artha Venture Fund (Aug 2026)",
+        "Says annualised revenue crossed ₹200 Cr"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://entrackr.com/news/instaastro-raises-12-mn-in-series-a-round-12442163",
+        "https://inc42.com/buzz/instaastro-bags-12-mn-to-build-ai-tools-expand-online-pooja-services/"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "instaastro-nitin-verma",
+          "name": "Nitin Verma",
+          "role": "Founder & CEO",
+          "education": [
+            "IIT"
+          ],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/08/astrology-platform-instaastro-raises-12-million-in-series-a",
+            "https://www.cxodigitalpulse.com/instaastro-raises-12-million-in-series-a-to-expand-global-presence-and-ai-led-products/"
+          ]
+        }
+      ]
     },
     {
       "id": "thirtysundays",
       "name": "30 Sundays",
-      "domain": null,
+      "domain": "30sundays.club",
       "domainVerified": false,
       "sector": "Consumer",
       "stage": "Series A",
@@ -1848,7 +2185,7 @@
       "roundDate": "Jul 2026",
       "investors": "Bessemer",
       "product": "AI-powered holiday planning",
-      "city": "Bengaluru",
+      "city": "Gurugram",
       "hqNote": "Bengaluru",
       "bestFitRole": "Product Analyst",
       "hook": "Enquiry → itinerary → booking funnel and time-to-quote.",
@@ -1857,12 +2194,38 @@
       "contactHint": "Founders",
       "listDay": 5,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://www.business-standard.com/companies/start-ups/ai-travel-startup-30-sundays-raises-6-7-million-in-bessemer-led-round-126072001384_1.html"
+      "milestones": [
+        "₹61 Cr Series A led by Bessemer Venture Partners (Jul 2026)"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://www.business-standard.com/companies/start-ups/ai-travel-startup-30-sundays-raises-6-7-million-in-bessemer-led-round-126072001384_1.html",
+        "https://bvp.com/news/30-sundays-ai-powered-custom-travel-for-indian-couples"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "thirtysundays-kshitij-chaudhary",
+          "name": "Kshitij Chaudhary",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/07/traveltech-startup-30-sundays-rs-61-crore-bessemer-venture-partners"
+          ]
+        },
+        {
+          "id": "thirtysundays-anuj-punjani",
+          "name": "Anuj Punjani",
+          "role": "Co-founder & CTO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/07/traveltech-startup-30-sundays-rs-61-crore-bessemer-venture-partners"
+          ]
+        }
+      ]
     },
     {
       "id": "blissclub",
@@ -2304,7 +2667,7 @@
     {
       "id": "yolearn",
       "name": "YoLearn.ai",
-      "domain": null,
+      "domain": "yolearn.ai",
       "domainVerified": false,
       "sector": "Consumer Apps & Gaming",
       "stage": "Seed",
@@ -2322,12 +2685,28 @@
       "contactHint": "Founders",
       "listDay": 11,
       "topPick": null,
-      "milestones": [],
+      "milestones": [
+        "Seed led by ABP Education (Sep 2026)"
+      ],
       "sources": [
         "https://entrackr.com/snippets/abp-education-leads-seed-round-in-edtech-platform-yolearnai-12487249"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "yolearn-kirti-prakash-mishra",
+          "name": "Kirti Prakash Mishra",
+          "role": "Founder & CEO",
+          "education": [
+            "IIT BHU"
+          ],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2025/11/noida-startup-yolearn-ai-humanising-llms-for-education"
+          ]
+        }
+      ]
     },
     {
       "id": "wippi",
@@ -2616,12 +2995,45 @@
       "contactHint": "Co-founders (Manavdeep Singh Grover, Gurjot Kaur)",
       "listDay": 4,
       "topPick": null,
-      "milestones": [],
-      "sources": [
-        "https://indianstartupnews.com/funding/superliving-raises-7-million-in-funding-to-grow-ai-powered-preventive-healthcare-platform-12103582"
+      "milestones": [
+        "$7M Series A led by Lightspeed (Jun 2026)",
+        "73% of paying users are in tier 2 and 3 cities"
       ],
-      "researchStatus": "pending",
-      "people": []
+      "sources": [
+        "https://indianstartupnews.com/funding/superliving-raises-7-million-in-funding-to-grow-ai-powered-preventive-healthcare-platform-12103582",
+        "https://www.biospectrumindia.com/news/20/28025/superliving-raises-7-m-to-build-indias-ai-powered-wellness-preventive-health-platform.html"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "superliving-manavdeep-singh-grover",
+          "name": "Manavdeep Singh Grover",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [
+            "Meesho",
+            "Pocket FM"
+          ],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/06/superliving-raises-7-million-in-series-a-led-by-lightspeed"
+          ]
+        },
+        {
+          "id": "superliving-gurjot-kaur",
+          "name": "Gurjot Kaur",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [
+            "Meesho",
+            "Pocket FM"
+          ],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2026/06/superliving-raises-7-million-in-series-a-led-by-lightspeed"
+          ]
+        }
+      ]
     },
     {
       "id": "riohealth",
@@ -5832,6 +6244,471 @@
       ],
       "researchStatus": "pending",
       "people": []
+    },
+    {
+      "id": "cent",
+      "name": "Cent",
+      "domain": "cent.health",
+      "domainVerified": false,
+      "sector": "Health Tech",
+      "stage": "Series A",
+      "stageRaw": "Series A",
+      "raise": "$15M",
+      "roundDate": "Oct 2026",
+      "investors": "Blume Ventures, South Park Commons",
+      "product": "Preventive health: whole-body scan centres in Bengaluru, Mumbai and Delhi NCR",
+      "city": "Bengaluru",
+      "hqNote": "Bengaluru",
+      "bestFitRole": "Product Analyst",
+      "hook": "Uptake and pricing of a ₹23,500 annual scan package against what diagnostics chains already sell.",
+      "whyMe": "",
+      "teardownIdea": "Package and pricing teardown vs 5 Indian diagnostics chains, plus a Google Maps review audit of the first centres.",
+      "contactHint": "Co-founders (Shashank ND, Arpit Garg, Anshul Khandelwal)",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [
+        "Acquired AI radiology startup Medsee alongside the Series A",
+        "$15M Series A led by Blume Ventures and South Park Commons (Oct 2026)"
+      ],
+      "sources": [
+        "https://yourstory.com/2026/10/healthtech-startup-cent-raises-15-million-in-series-a",
+        "https://inc42.com/buzz/cent-raises-15-mn-to-scale-ai-led-preventive-healthcare-platform/"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "cent-shashank-nd",
+          "name": "Shashank ND",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [
+            "Practo"
+          ],
+          "notable": [
+            "Co-founded Practo"
+          ],
+          "sources": [
+            "https://inc42.com/?p=551195",
+            "https://www.biospectrumindia.com/features/124/28848/cent-health-bringing-ai-powered-early-disease-detection-into-preventive-healthcare.html"
+          ]
+        },
+        {
+          "id": "cent-arpit-garg",
+          "name": "Arpit Garg",
+          "role": "Co-founder & Chief AI Officer",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://www.biospectrumindia.com/features/124/28848/cent-health-bringing-ai-powered-early-disease-detection-into-preventive-healthcare.html"
+          ]
+        },
+        {
+          "id": "cent-anshul-khandelwal",
+          "name": "Anshul Khandelwal",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://inc42.com/buzz/cent-raises-15-mn-to-scale-ai-led-preventive-healthcare-platform/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "revrag",
+      "name": "RevRag AI",
+      "domain": "revrag.ai",
+      "domainVerified": true,
+      "sector": "FinTech",
+      "stage": "Seed",
+      "stageRaw": "Seed",
+      "raise": "$2.5M",
+      "roundDate": "Oct 2026",
+      "investors": "Accion Ventures, Cedar Hill Capital, Wyser, Venture Catalysts",
+      "product": "Multilingual AI relationship-manager agents inside bank, lender and insurer apps",
+      "city": "Bengaluru",
+      "hqNote": "Bengaluru",
+      "bestFitRole": "Product Analyst",
+      "hook": "Where multilingual agent conversations break during KYC and account activation, measured as resolution rate by language.",
+      "whyMe": "",
+      "teardownIdea": "Hands-on test of the public demo agent: score call outcomes and where multilingual conversations break.",
+      "contactHint": "Founders; careers page lists AI Product Analyst and Data Scientist interns",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [
+        "$2.5M seed led by Accion Ventures (Oct 2026)",
+        "Careers page lists AI Product Analyst and Data Scientist interns with PPO"
+      ],
+      "sources": [
+        "https://inc42.com/buzz/fintech-saas-startup-revrag-ai-nets-2-5-mn-to-build-ai-relationship-managers-for-lenders-and-insurers/",
+        "https://www.revrag.ai/careers"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "revrag-ashutosh-prakash-singh",
+          "name": "Ashutosh Prakash Singh",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://inc42.com/buzz/fintech-saas-startup-revrag-ai-nets-2-5-mn-to-build-ai-relationship-managers-for-lenders-and-insurers/"
+          ]
+        },
+        {
+          "id": "revrag-neeraj-gupta",
+          "name": "Neeraj Gupta",
+          "role": "Co-founder & CPO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://startuptalky.com/news/revrag-ai-raises-2-5-mn-seed/"
+          ]
+        },
+        {
+          "id": "revrag-pankaj-gupta",
+          "name": "Pankaj Gupta",
+          "role": "Co-founder & CTO",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://startuptalky.com/news/revrag-ai-raises-2-5-mn-seed/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beco",
+      "name": "Beco",
+      "domain": "letsbeco.com",
+      "domainVerified": false,
+      "sector": "Consumer",
+      "stage": "Series B",
+      "stageRaw": "Series B",
+      "raise": "₹83 Cr (~$10M)",
+      "roundDate": "Aug 2024",
+      "investors": "Tanglin Venture Partners",
+      "product": "Plastic-free home, kitchen and personal care brand",
+      "city": "Mumbai",
+      "hqNote": "Mumbai",
+      "bestFitRole": "Business Analyst",
+      "hook": "Revenue went from about ₹49 Cr to ₹108 Cr in a year while moving offline; channel mix and repeat rate are the questions.",
+      "whyMe": "",
+      "teardownIdea": "Price-per-use comparison of Beco vs 3 mainstream brands across Amazon, Blinkit and offline shelves.",
+      "contactHint": "Founders",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [
+        "Revenue about ₹108 Cr in FY25, up from about ₹49 Cr in FY24"
+      ],
+      "sources": [
+        "https://inc42.com/startups/how-beco-grew-to-%e2%82%b9108-cr-by-making-green-products-performance-led/",
+        "https://inc42.com/?p=473122"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "beco-aditya-ruia",
+          "name": "Aditya Ruia",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2021/07/d2c-startup-beco-raises-4cr-seed-round-climate-angels-fund-zivame"
+          ]
+        },
+        {
+          "id": "beco-akshay-varma",
+          "name": "Akshay Varma",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2021/07/d2c-startup-beco-raises-4cr-seed-round-climate-angels-fund-zivame"
+          ]
+        },
+        {
+          "id": "beco-anuj-ruia",
+          "name": "Anuj Ruia",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2021/07/d2c-startup-beco-raises-4cr-seed-round-climate-angels-fund-zivame"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinikally",
+      "name": "Clinikally",
+      "domain": "clinikally.com",
+      "domainVerified": false,
+      "sector": "Health Tech",
+      "stage": "Seed",
+      "stageRaw": "Seed",
+      "raise": "$2.6M",
+      "roundDate": "Sep 2023",
+      "investors": "Y Combinator, Tribe Capital, Goodwater Capital",
+      "product": "Online dermatology consultations and skincare pharmacy",
+      "city": "Gurugram",
+      "hqNote": "Gurugram",
+      "bestFitRole": "Data Scientist",
+      "hook": "Consult-to-order conversion and repeat purchase as they push into Tier II and III cities.",
+      "whyMe": "",
+      "teardownIdea": "Catalogue and price audit of their top 50 SKUs vs two large online pharmacies.",
+      "contactHint": "Founder (Arjun Soin)",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [],
+      "sources": [
+        "https://yourstory.com/2023/09/clinikally-dermatology-ycombinator-tribe-goodwater-kunal-shah",
+        "https://indianstartupnews.com/funding/clinikally-raises-usd2-6m-led-by-yc-tribe-capital-and-other-investors-1423961"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "clinikally-arjun-soin",
+          "name": "Arjun Soin",
+          "role": "Founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://yourstory.com/2023/09/clinikally-dermatology-ycombinator-tribe-goodwater-kunal-shah"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ownly",
+      "name": "Ownly (Rapido)",
+      "domain": "rapido.bike",
+      "domainVerified": false,
+      "sector": "Quick Commerce",
+      "stage": "Other",
+      "stageRaw": "Part of Rapido (subsidiary)",
+      "raise": "Not disclosed",
+      "roundDate": "Mar 2026",
+      "investors": "Parent: Rapido",
+      "product": "Low-commission food delivery app from Rapido, launched in Bengaluru",
+      "city": "Bengaluru",
+      "hqNote": "Bengaluru",
+      "bestFitRole": "Data Engineer",
+      "hook": "A flat per-order fee instead of a commission changes menu prices; the data question is how much cheaper the same order really is.",
+      "whyMe": "",
+      "teardownIdea": "Same-basket price comparison of 30 Bengaluru restaurants on Ownly vs two incumbents.",
+      "contactHint": "Rapido leadership",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [
+        "Standalone Ownly app launched in Bengaluru (Mar 2026), run by Rapido subsidiary Ctrlx Technologies"
+      ],
+      "sources": [
+        "https://techcrunch.com/2025/08/13/indias-rapido-begins-testing-food-delivery-to-take-on-swiggy-zomato",
+        "https://inc42.com/buzz/how-rapidos-ownly-stacks-up-against-zomato-swiggy"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "ownly-aravind-sanka",
+          "name": "Aravind Sanka",
+          "role": "Co-founder & CEO, Rapido",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://techcrunch.com/2025/08/13/indias-rapido-begins-testing-food-delivery-to-take-on-swiggy-zomato"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peakflo",
+      "name": "Peakflo",
+      "domain": "peakflo.co",
+      "domainVerified": true,
+      "sector": "AI Apps & B2B SaaS",
+      "stage": "Seed",
+      "stageRaw": "Seed",
+      "raise": "$4.1M",
+      "roundDate": "Jul 2022",
+      "investors": "Y Combinator, Rebel Fund, Amino Capital, Soma Capital",
+      "product": "Accounts payable and receivable automation for finance teams",
+      "city": null,
+      "hqNote": "Not stated (founded in Singapore)",
+      "bestFitRole": "Data Engineer",
+      "hook": "Invoice data extraction and reconciliation: a pipeline-quality problem more than a UI one.",
+      "whyMe": "",
+      "teardownIdea": "Run 50 public sample invoices through their flow and log where fields come out wrong.",
+      "contactHint": "Co-founder and CEO (Saurabh Chauhan)",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [
+        "Y Combinator W22"
+      ],
+      "sources": [
+        "https://fintech.global/2022/07/07/streamlined-invoicing-service-peakflo-bags-seed-funding/",
+        "https://peakflo.co/about-us"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "peakflo-saurabh-chauhan",
+          "name": "Saurabh Chauhan",
+          "role": "Co-founder & CEO",
+          "education": [],
+          "priorCompanies": [
+            "McKinsey",
+            "Daraz",
+            "Vaniday"
+          ],
+          "notable": [],
+          "sources": [
+            "https://yespress.io/peakflo-yc-w22.md",
+            "https://peakflo.co/about-us"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thirdwave",
+      "name": "Third Wave Coffee",
+      "domain": "thirdwavecoffeeroasters.com",
+      "domainVerified": false,
+      "sector": "Consumer",
+      "stage": "Series C+",
+      "stageRaw": "Series D (primary and secondary)",
+      "raise": "₹408 Cr (~$43M)",
+      "roundDate": "Aug 2026",
+      "investors": "WestBridge Capital, Cregis",
+      "product": "Specialty coffee café chain, 240+ cafés, plus Third Rush Desserts",
+      "city": "Bengaluru",
+      "hqNote": "Bengaluru",
+      "bestFitRole": "Business Analyst",
+      "hook": "Going from 240 to 320 cafés means picking sites in smaller cities; footfall and catchment data decide that.",
+      "whyMe": "",
+      "teardownIdea": "Store-location analysis: map current cafés against competitor density and suggest 10 next sites with reasons.",
+      "contactHint": "Founders",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [
+        "₹408 Cr round led by WestBridge Capital at about ₹2,000 Cr valuation (Aug 2026)",
+        "Targets 320 cafés by end of FY27"
+      ],
+      "sources": [
+        "https://inc42.com/buzz/third-wave-coffee-raises-%e2%82%b9408-cr-to-expand-cafe-network-dessert-business/",
+        "https://www.freepressjournal.in/business/third-wave-coffee-raises-408-crore-from-westbridge-capital-targets-320-cafes-by-fy27"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "thirdwave-sushant-goel",
+          "name": "Sushant Goel",
+          "role": "Co-founder (board)",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://inc42.com/buzz/third-wave-coffee-raises-%e2%82%b9408-cr-to-expand-cafe-network-dessert-business/"
+          ]
+        },
+        {
+          "id": "thirdwave-anirudh-sharma",
+          "name": "Anirudh Sharma",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://india.entrepreneur.com/business-news/third-wave-coffee-raises-inr-408-cr"
+          ]
+        },
+        {
+          "id": "thirdwave-ayush-bathwal",
+          "name": "Ayush Bathwal",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://india.entrepreneur.com/business-news/third-wave-coffee-raises-inr-408-cr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weekday",
+      "name": "Weekday",
+      "domain": "weekday.works",
+      "domainVerified": true,
+      "sector": "AI Apps & B2B SaaS",
+      "stage": "Seed",
+      "stageRaw": "Seed",
+      "raise": "$2.2M",
+      "roundDate": "Aug 2023",
+      "investors": "Venture Highway",
+      "product": "Hiring through referrals from job seekers' social graphs, paid per hire",
+      "city": "Bengaluru",
+      "hqNote": "Bengaluru",
+      "bestFitRole": "Data Scientist",
+      "hook": "Matching candidates to roles from referral graphs is a ranking problem; this tool is a small version of it.",
+      "whyMe": "",
+      "teardownIdea": "Score 30 of their live job posts for how well the listed requirements match the role title.",
+      "contactHint": "Founders (Amit Singh, Anubav Malik, Chetan Dalal)",
+      "listDay": null,
+      "topPick": null,
+      "milestones": [
+        "Y Combinator W21"
+      ],
+      "sources": [
+        "https://techcrunch.com/2023/08/24/weekday/",
+        "https://www.ycombinator.com/companies/weekday/jobs/cQZdv5Q-founder-s-office"
+      ],
+      "researchStatus": "researched",
+      "people": [
+        {
+          "id": "weekday-amit-singh",
+          "name": "Amit Singh",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://techcrunch.com/2023/08/24/weekday/"
+          ]
+        },
+        {
+          "id": "weekday-anubav-malik",
+          "name": "Anubav Malik",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://techcrunch.com/2023/08/24/weekday/"
+          ]
+        },
+        {
+          "id": "weekday-chetan-dalal",
+          "name": "Chetan Dalal",
+          "role": "Co-founder",
+          "education": [],
+          "priorCompanies": [],
+          "notable": [],
+          "sources": [
+            "https://techcrunch.com/2023/08/24/weekday/"
+          ]
+        }
+      ]
     }
   ]
 }

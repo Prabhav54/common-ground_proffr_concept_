@@ -1,6 +1,7 @@
 /**
  * Builds data/startups.json from two hand-maintained inputs:
  *   data/source/target-lists.raw.json  companies from my three target lists
+ *   data/source/dashboard-additions.json  companies only on my outreach dashboard
  *   data/research/*.json               founder research, one source URL per fact
  * The output is validated with Zod so a bad edit fails loudly here, not at seed time.
  */
@@ -88,9 +89,10 @@ function readResearch(): Map<string, ResearchEntry> {
 }
 
 function build(): CompanySeed[] {
-  const raw = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "data/source/target-lists.raw.json"), "utf8"),
-  ) as RawListItem[];
+  // My three target lists first, then companies only on my outreach dashboard.
+  const raw = ["target-lists.raw.json", "dashboard-additions.json"].flatMap(
+    (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "data/source", f), "utf8")) as RawListItem[],
+  );
   const research = readResearch();
   const seen = new Set<string>();
   const out: CompanySeed[] = [];

@@ -17,13 +17,13 @@ That rule decided the rest:
 
 ## 2. Data sourcing
 
-**Companies (153).** These come from three target lists I built for my own internship search: Indian startups that raised mostly between April and October 2026, each with round, amount, investors, product, a best-fit role and a teardown idea. I merged the three lists, de-duplicated by company (215 rows became 153), bucketed stages and normalised cities. The build script is `scripts/build-startups.ts`, and the merged file is validated with Zod before seeding.
+**Companies (161).** 153 come from three target lists I built for my own internship search: Indian startups that raised mostly between April and October 2026, each with round, amount, investors, product, a best-fit role and a teardown idea. I merged the three lists, de-duplicated by company (215 rows became 153), bucketed stages and normalised cities. The build script is `scripts/build-startups.ts`, and the merged file is validated with Zod before seeding. Eight more (Cent, RevRag AI, Beco, Clinikally, Ownly, Peakflo, Third Wave Coffee, Weekday) come from my own outreach dashboard and live in a separate source file so their origin stays visible.
 
-**Founders (96 across 49 companies).** These were researched by hand from public pages: company "about" pages, funding announcements in Indian startup media, incubator and investor portfolio pages, and university pages. For each person I recorded name, role, education, prior companies and notable facts, with at least one source URL. If I couldn't find something, it stays empty. The UI says "not found", never "none".
+**Founders (143 across 73 companies).** These were researched by hand from public pages: company "about" pages, funding announcements in Indian startup media, incubator and investor portfolio pages, and university pages. For each person I recorded name, role, education, prior companies and notable facts, with at least one source URL. If I couldn't find something, it stays empty. The UI says "not found", never "none".
 
 **Domains.** I checked each with DNS-over-HTTPS. Several obvious guesses turned out to belong to unrelated businesses (for example, `oorjaa.in` is a lighting company and `homerun.co` is an HR tool), so I corrected them from the company's own site. Three domains I couldn't confirm are flagged in the UI.
 
-**What I did not do.** I didn't scrape LinkedIn or any site whose terms forbid it, and I didn't use paid enrichment APIs. That limits depth: 45 of the 96 founders have no prior-company data I could source publicly, and 64 have no education on record. `[ME: confirm this matches how you sourced the target lists]`
+**What I did not do.** I didn't scrape LinkedIn or any site whose terms forbid it, and I didn't use paid enrichment APIs. That limits depth: 87 of the 143 founders have no prior-company data I could source publicly, and 107 have no education on record. Fewer known schools and employers means fewer "same college" and "same employer" matches, so most ranking leans on your work and preferences. `[ME: confirm this matches how you sourced the target lists]`
 
 ## 3. Email-finding method
 
@@ -35,15 +35,15 @@ For a founder at a company domain:
 4. **Evidence.** One real address at the company, from a blog post, GitHub commit, press release or podcast notes, tells you the pattern. When the user supplies one, the matching guess goes to 90 confidence and the others drop to 5.
 5. **Mailbox probe (optional).** `scripts/smtp-probe.ts` connects to the MX on port 25 and asks `RCPT TO` for the address and for a random address at the same domain. It stops before `DATA`, so nothing is sent. If both are accepted, the domain is catch-all and the result is "unknown". This needs outbound port 25, which Vercel and most home ISPs block, so it is a local or VPS script, not a feature of the hosted app.
 
-**Results on the real sample** (`data/email-verification-report.json`, 96 founders, 49 domains):
+**Results on the real sample** (`data/email-verification-report.json`, 143 founders, 69 domains):
 
 | | |
 | --- | --- |
-| Domains with MX | 46 |
+| Domains with MX | 64 |
 | A record only | 2 |
 | Null MX | 1 |
-| Google Workspace / Microsoft 365 / shared hosting | 39 / 6 / 1 |
-| Founders with a best guess on a mail-accepting domain | 90 of 96 |
+| Google Workspace / Microsoft 365 / shared hosting | 57 / 6 / 1 |
+| Founders with a best guess on a mail-accepting domain | 125 of 143 |
 
 "MX verified" here means the domain takes mail, not that the mailbox exists. `[ME: if you test a few guesses by sending to yourself from a VPS, or confirm patterns from public addresses, add the hit rate here; that is the number reviewers will care about]`
 
@@ -99,7 +99,7 @@ The cost that dominates is founder research, not email finding. By hand it took 
 - **Rule-based parsing over an LLM parser.** It is predictable and free, but brittle on unusual resume layouts. I made every fact editable instead of trusting extraction.
 - **DNS-level, not mailbox-level, verification on the hosted app.** Being honest about "domain accepts mail" beats a fake "verified" badge. Mailbox checks need port 25, so they live in a script.
 - **Pattern priors are assumptions.** Without a measured dataset, confidence numbers are relative, not calibrated probabilities.
-- **Coverage.** Founders are researched for 49 of 153 companies. Unresearched companies are shown as such, not guessed.
+- **Coverage.** Founders are researched for 73 of 161 companies. Unresearched companies are shown as such, not guessed.
 - **Anonymous sessions, no login.** Fine for a demo, not for real use.
 - **Template voice.** Template emails read a bit uniform. The Ollama rewrite helps when available, and the user is expected to edit.
 

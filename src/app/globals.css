@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Dark workspace theme. Surfaces step up in brightness (page → panel → card →
+ * Near-black workspace with one loud colour, orange, for actions and top matches.
+ * Surfaces step up in brightness (page → panel → card →
  * raised) instead of using shadows. Colour is reserved for meaning: violet for
- * a shared school, sky for a shared employer, teal for your work in their
+ * a shared school, sky for a shared employer, green for your work in their
  * space, amber for anything that needs checking.
  */
 @theme {
-  --color-page: #09090b;
-  --color-panel: #0f0f12;
-  --color-card: #141417;
-  --color-raised: #1b1b1f;
-  --color-hover: #222227;
-  --color-line: #232328;
-  --color-line-strong: #33333a;
-  --color-ink: #ececee;
-  --color-muted: #9a9aa3;
+  --color-page: #0b0b0c;
+  --color-panel: #111113;
+  --color-card: #141416;
+  --color-raised: #1c1c1f;
+  --color-hover: #242428;
+  --color-line: #26262a;
+  --color-line-strong: #36363c;
+  --color-ink: #f2f2f0;
+  --color-muted: #9a9aa0;
   --color-faint: #63636c;
 
-  --color-accent: #2dd4bf;
-  --color-accent-ink: #04201d;
-  --color-accent-soft: rgb(45 212 191 / 0.12);
+  --color-accent: #ff6a1a;
+  --color-accent-ink: #1a0b02;
+  --color-accent-soft: rgb(255 106 26 / 0.12);
   --color-violet: #b4a3ff;
   --color-violet-soft: rgb(167 139 250 / 0.14);
   --color-sky: #7cc0ff;
@@ -58,7 +59,7 @@ body {
 }
 
 ::selection {
-  background: rgb(45 212 191 / 0.3);
+  background: rgb(255 106 26 / 0.35);
 }
 
 * {

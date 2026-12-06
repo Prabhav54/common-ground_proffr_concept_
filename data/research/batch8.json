@@ -1,0 +1,241 @@
+[
+  {
+    "id": "lissun",
+    "domain": "lissun.app",
+    "domainVerified": false,
+    "city": "Gurugram",
+    "people": [
+      {
+        "name": "Krishna Veer Singh",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/buzz/lissun-nets-2-5-mn-to-fuel-its-mental-health-offerings"
+        ]
+      },
+      {
+        "name": "Tarun Gupta",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://inc42.com/buzz/lissun-nets-2-5-mn-to-fuel-its-mental-health-offerings"
+        ]
+      }
+    ],
+    "notes": [
+      "₹48 Cr Series A led by Colossa Ventures",
+      "Child development arm: Sunshine by LISSUN"
+    ],
+    "companySrc": [
+      "https://inc42.com/?p=563825"
+    ]
+  },
+  {
+    "id": "medulance",
+    "domain": "medulance.com",
+    "domainVerified": false,
+    "city": "New Delhi",
+    "people": [
+      {
+        "name": "Pranav Bajaj",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2024/04/medulance-secures-3-million-series-a-funding-healthcare-ambulances"
+        ]
+      },
+      {
+        "name": "Ravjot Singh Arora",
+        "role": "Co-founder & COO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.biospectrumindia.com/features/124/28845/medulance-building-a-technology-driven-emergency-healthcare-network-across-india.html"
+        ]
+      }
+    ],
+    "notes": [
+      "₹24 Cr Series A-2 led by Auxano Capital",
+      "Network of 15,000+ ambulances across 500+ cities"
+    ],
+    "companySrc": [
+      "https://inc42.com/buzz/medulance-raises-%e2%82%b924-cr-to-expand-emergency-response-network/"
+    ]
+  },
+  {
+    "id": "groyyo",
+    "domain": "groyyo.com",
+    "domainVerified": false,
+    "city": "Gurugram",
+    "people": [
+      {
+        "name": "Subin Mitra",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/07/groyyo-rs-90-crore-first-close-series-b-cornerstone-ventures"
+        ]
+      },
+      {
+        "name": "Pratik Tiwari",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://www.barandbench.com/law-firms/dealstreet/shardul-amarchand-mangaldas-advises-groyyo-on-series-b-fundraise"
+        ]
+      }
+    ],
+    "notes": [
+      "₹90 Cr first close of a ₹200 Cr Series B led by Cornerstone Ventures (Jul 2026)"
+    ],
+    "companySrc": [
+      "https://inc42.com/?p=564885"
+    ]
+  },
+  {
+    "id": "instaastro",
+    "domain": "instaastro.com",
+    "domainVerified": false,
+    "city": "Gurugram",
+    "people": [
+      {
+        "name": "Nitin Verma",
+        "role": "Founder & CEO",
+        "education": [
+          "IIT"
+        ],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/08/astrology-platform-instaastro-raises-12-million-in-series-a",
+          "https://www.cxodigitalpulse.com/instaastro-raises-12-million-in-series-a-to-expand-global-presence-and-ai-led-products/"
+        ]
+      }
+    ],
+    "notes": [
+      "$12M Series A led by Singularity AMC and Artha Venture Fund (Aug 2026)",
+      "Says annualised revenue crossed ₹200 Cr"
+    ],
+    "companySrc": [
+      "https://inc42.com/buzz/instaastro-bags-12-mn-to-build-ai-tools-expand-online-pooja-services/"
+    ]
+  },
+  {
+    "id": "thirtysundays",
+    "domain": "30sundays.club",
+    "domainVerified": false,
+    "city": "Gurugram",
+    "people": [
+      {
+        "name": "Kshitij Chaudhary",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/07/traveltech-startup-30-sundays-rs-61-crore-bessemer-venture-partners"
+        ]
+      },
+      {
+        "name": "Anuj Punjani",
+        "role": "Co-founder & CTO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/07/traveltech-startup-30-sundays-rs-61-crore-bessemer-venture-partners"
+        ]
+      }
+    ],
+    "notes": [
+      "₹61 Cr Series A led by Bessemer Venture Partners (Jul 2026)"
+    ],
+    "companySrc": [
+      "https://bvp.com/news/30-sundays-ai-powered-custom-travel-for-indian-couples"
+    ]
+  },
+  {
+    "id": "sidsfarm",
+    "domain": "sidsfarm.com",
+    "domainVerified": false,
+    "city": "Hyderabad",
+    "people": [
+      {
+        "name": "Kishore Indukuri",
+        "role": "Founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/07/sids-farm-raises-over-rs-81-cr-pre-series-b-round"
+        ]
+      }
+    ],
+    "notes": [
+      "₹81 Cr pre-Series B with Omnivore, NSFO and Dodla Dairy (Jul 2026)",
+      "Serves 50,000+ families"
+    ],
+    "companySrc": [
+      "https://inc42.com/?p=566402"
+    ]
+  },
+  {
+    "id": "butterfly",
+    "domain": "butterflylearnings.com",
+    "domainVerified": false,
+    "city": "Mumbai",
+    "people": [
+      {
+        "name": "Sonam Kothari",
+        "role": "Co-founder & CEO",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/08/butterfly-learnings-raises-65-crore-funding-led-by-inflexor-ventures"
+        ]
+      },
+      {
+        "name": "Abhishek Sen",
+        "role": "Co-founder",
+        "education": [],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2026/08/butterfly-learnings-raises-65-crore-funding-led-by-inflexor-ventures"
+        ]
+      }
+    ],
+    "notes": [
+      "₹65 Cr pre-Series B led by Inflexor Ventures (Aug 2026)",
+      "Eye-tracking autism screening tool approved by CDSCO"
+    ],
+    "companySrc": [
+      "https://inc42.com/?p=569274"
+    ]
+  },
+  {
+    "id": "yolearn",
+    "domain": "yolearn.ai",
+    "domainVerified": false,
+    "city": "Noida",
+    "people": [
+      {
+        "name": "Kirti Prakash Mishra",
+        "role": "Founder & CEO",
+        "education": [
+          "IIT BHU"
+        ],
+        "prior": [],
+        "src": [
+          "https://yourstory.com/2025/11/noida-startup-yolearn-ai-humanising-llms-for-education"
+        ]
+      }
+    ],
+    "notes": [
+      "Seed led by ABP Education (Sep 2026)"
+    ],
+    "companySrc": [
+      "https://entrackr.com/snippets/abp-education-leads-seed-round-in-edtech-platform-yolearnai-12487249"
+    ]
+  }
+]

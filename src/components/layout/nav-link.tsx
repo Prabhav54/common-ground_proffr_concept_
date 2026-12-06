@@ -7,7 +7,7 @@ export function NavLink({ href, icon, count, children }: { href: string; icon: R
   const pathname = usePathname();
   const active =
     pathname === href ||
-    pathname.startsWith(`${href}/`) ||
+    (href !== "/" && pathname.startsWith(`${href}/`)) ||
     (href === "/discover" && (pathname.startsWith("/people") || pathname.startsWith("/compose")));
   return (
     <Link
