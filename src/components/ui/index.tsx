@@ -25,8 +25,8 @@ export function ButtonLink({ variant = "secondary", className = "", ...props }: 
 /** The strip across the top of every screen: breadcrumbs or tabs on the left, actions on the right. */
 export function TopBar({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="sticky top-0 z-20 flex h-12 items-center justify-between gap-4 border-b border-line bg-page/90 px-6 backdrop-blur">
-      <div className="flex min-w-0 items-center gap-1">{children}</div>
+    <div className="sticky top-0 z-20 flex h-12 items-center justify-between gap-4 border-b border-line bg-page/90 px-4 backdrop-blur md:px-6">
+      <div className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none]">{children}</div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </div>
   );
@@ -61,7 +61,8 @@ export function TabPill({
   return (
     <button
       type="button"
-      className={`relative inline-flex h-12 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${
+      aria-pressed={active}
+      className={`relative inline-flex h-12 shrink-0 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${
         active ? "font-medium text-ink after:absolute after:inset-x-2 after:bottom-[-1px] after:h-[2px] after:bg-accent" : "text-muted hover:text-ink"
       }`}
       {...props}

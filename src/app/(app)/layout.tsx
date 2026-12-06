@@ -1,6 +1,7 @@
 import { Sidebar } from "@/components/layout/sidebar";
 import { CommandPalette, type PaletteItem } from "@/components/layout/command-palette";
 import { loadDirectory } from "@/modules/directory";
+import { MobileNav } from "@/components/layout/mobile-nav";
 
 const PAGES: PaletteItem[] = [
   { kind: "page", label: "People", hint: "Founders ranked by what you share", href: "/discover" },
@@ -42,8 +43,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const items = await paletteItems();
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="min-w-0 flex-1 animate-[fade-up_.25s_ease-out]">{children}</main>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:shadow-pop">
+        Skip to content
+      </a>
+      <div className="hidden md:block">
+        <Sidebar />
+      </div>
+      <main id="main" className="min-w-0 flex-1 animate-[fade-up_.25s_ease-out] pb-16 md:pb-0">{children}</main>
+      <MobileNav />
       <CommandPalette items={items} />
     </div>
   );

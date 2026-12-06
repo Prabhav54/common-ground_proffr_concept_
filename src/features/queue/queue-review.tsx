@@ -143,9 +143,9 @@ export function QueueReview({ items: initial, sender, userAllowed }: { items: Qu
   const state = current ? outcome[current.id] : undefined;
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[220px_minmax(0,1fr)_300px] 2xl:grid-cols-[260px_minmax(0,1fr)_340px]">
+    <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)_300px] 2xl:grid-cols-[260px_minmax(0,1fr)_340px]">
       {/* Queue */}
-      <aside className="flex min-h-0 flex-col border-r border-line bg-panel">
+      <aside className="hidden min-h-0 flex-col border-r border-line bg-panel lg:flex" aria-label="Drafts">
         <div className="border-b border-line px-4 py-3">
           <div className="flex items-baseline justify-between">
             <span className="text-[13px] font-medium">{done} of {items.length} reviewed</span>
@@ -187,7 +187,7 @@ export function QueueReview({ items: initial, sender, userAllowed }: { items: Qu
       </aside>
 
       {/* Email */}
-      <section className="min-h-0 overflow-y-auto bg-page px-6 py-6">
+      <section className="min-h-0 overflow-y-auto bg-page px-4 py-6 md:px-6">
         {allDone && (
           <div className="mx-auto mb-4 max-w-2xl">
             <Notice tone="good">
@@ -304,7 +304,7 @@ export function QueueReview({ items: initial, sender, userAllowed }: { items: Qu
 
 function PersonPanel({ item }: { item: QueueItem }) {
   return (
-    <aside className="min-h-0 overflow-y-auto border-l border-line bg-card">
+    <aside className="hidden min-h-0 overflow-y-auto border-l border-line bg-card lg:block">
       <div className="border-b border-line p-5">
         <div className="flex items-center gap-3">
           <Monogram name={item.personName} size={44} rounded="rounded-full" />

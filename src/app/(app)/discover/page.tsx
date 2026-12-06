@@ -6,7 +6,7 @@ import { hiringFor } from "@/modules/hiring";
 import { DiscoverBoard } from "@/features/discover/discover-board";
 import type { DiscoverRow } from "@/features/discover/types";
 
-export const metadata: Metadata = { title: "People" };
+export const metadata: Metadata = { title: "People", description: "Founders ranked by what you share with them." };
 
 export default async function DiscoverPage() {
   const { sessionId, profile } = await requireProfile();

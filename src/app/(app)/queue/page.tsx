@@ -7,7 +7,7 @@ import { loadQueue } from "@/modules/queue";
 import { QueueReview } from "@/features/queue/queue-review";
 import { profileText } from "@/modules/email-generator/grounding";
 
-export const metadata: Metadata = { title: "Review queue" };
+export const metadata: Metadata = { title: "Review queue", description: "Read, edit and send your drafts one after another." };
 
 export default async function QueuePage() {
   const { sessionId, profile } = await requireProfile();

@@ -78,7 +78,7 @@ export default async function Landing() {
     <div className="bg-page">
       {/* Nav */}
       <header className="sticky top-0 z-30 border-b border-line/70 bg-page/85 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:px-6">
           <Wordmark />
           <nav className="hidden items-center gap-7 text-[13px] text-muted md:flex">
             <a href="#how" className="hover:text-ink">How it works</a>
@@ -92,19 +92,19 @@ export default async function Landing() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-[-140px] -z-10 h-[520px] w-[900px] animate-[drift_14s_ease-in-out_infinite] rounded-full bg-[radial-gradient(closest-side,rgb(255_102_0/0.16),transparent)] blur-2xl" />
-      <div className="stagger mx-auto max-w-6xl px-6 pb-10 pt-20 text-center">
+      <div className="stagger mx-auto max-w-6xl px-4 md:px-6 pb-10 pt-20 text-center">
         <Link href="/database" className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs text-muted shadow-card hover:border-line-strong hover:text-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           {companies.length} startups · {people.length} founders · updated Dec 2026
           <ArrowRight size={12} />
         </Link>
-        <h1 className="mx-auto max-w-4xl font-display text-[64px] leading-[1.02] tracking-[-0.015em] md:text-[80px]">
+        <h1 className="mx-auto max-w-4xl font-display text-[44px] leading-[1.04] tracking-[-0.015em] sm:text-[64px] md:text-[80px]">
           Cold emails to startup founders, <em className="underline-draw text-accent">with a reason</em> to reply.
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
           Upload your resume. Get founders of Indian startups that just raised, ranked by what you share with them, and a short email that says only what you can back up.
         </p>
-        <div className="mt-8 flex items-center justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <ButtonLink href={cta.href} variant="primary" className="px-5 py-2.5 text-[14px]">
             {cta.label} <ArrowRight size={16} />
           </ButtonLink>
@@ -171,8 +171,8 @@ export default async function Landing() {
 
       {/* How it works */}
       <Reveal>
-      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12">
-        <h2 className="font-display text-[48px] leading-tight">How it works</h2>
+      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 md:px-6 py-12">
+        <h2 className="font-display text-[34px] leading-tight md:text-[48px]">How it works</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-4">
           {[
             { t: "Add your background", d: "Drop your resume. College, internships, projects and skills are read out of it, and you fix anything that's off." },
@@ -192,12 +192,12 @@ export default async function Landing() {
 
       {/* Database card */}
       <Reveal className="group">
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <div className="grid items-center gap-10 rounded-2xl border border-line bg-card p-8 shadow-card md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-12">
+      <section className="mx-auto max-w-6xl px-4 md:px-6 py-12">
+        <div className="grid items-center gap-10 rounded-2xl border border-line bg-card p-5 shadow-card md:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-12">
           <div>
-            <h2 className="font-display text-[44px] leading-[1.08]">Indian startups that raised this year, ranked against your background</h2>
+            <h2 className="font-display text-[32px] leading-[1.08] md:text-[44px]">Indian startups that raised this year, ranked against your background</h2>
             <div className="mt-8 flex items-baseline gap-3">
-              <span className="font-display text-[88px] leading-none tracking-tight"><CountUp value={companies.length} /></span>
+              <span className="font-display text-[64px] leading-none md:text-[88px] tracking-tight"><CountUp value={companies.length} /></span>
               <span className="font-display text-[22px] text-muted">startups</span>
             </div>
             <p className="mt-3 text-[14px] text-muted">
@@ -222,16 +222,16 @@ export default async function Landing() {
 
       {/* Difference */}
       <Reveal>
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <h2 className="font-display text-[44px] leading-tight">What it does that a mail-merge doesn&apos;t</h2>
+      <section className="mx-auto max-w-6xl px-4 md:px-6 py-12">
+        <h2 className="font-display text-[32px] leading-tight md:text-[44px]">What it does that a mail-merge doesn&apos;t</h2>
         <div className="mt-8 overflow-hidden rounded-xl border border-line bg-card shadow-card">
-          <div className="grid grid-cols-[minmax(0,1.1fr)_120px_minmax(0,1.6fr)] gap-4 border-b border-line bg-panel px-5 py-2.5 text-xs text-muted">
+          <div className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1.3fr)] gap-3 border-b border-line bg-panel px-5 py-2.5 text-xs text-muted">
             <span />
-            <span>Usual outreach tools</span>
+            <span>Others</span>
             <span>Here</span>
           </div>
           {DIFF.map((d, i) => (
-            <div key={d.what} className={`grid grid-cols-[minmax(0,1.1fr)_120px_minmax(0,1.6fr)] items-center gap-4 px-5 py-3.5 text-[13px] ${i ? "border-t border-line" : ""}`}>
+            <div key={d.what} className={`grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1.3fr)] items-center gap-3 md:grid-cols-[minmax(0,1.1fr)_120px_minmax(0,1.6fr)] md:gap-4 px-5 py-3.5 text-[13px] ${i ? "border-t border-line" : ""}`}>
               <span className="font-medium">{d.what}</span>
               <span className="text-faint">{d.usual ? <Check size={15} /> : <Minus size={15} />}</span>
               <span className="flex items-start gap-2 text-muted"><Check size={15} className="mt-px shrink-0 text-accent" />{d.here}</span>
@@ -243,9 +243,9 @@ export default async function Landing() {
 
       {/* FAQ */}
       <Reveal>
-      <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12">
-        <div className="grid gap-10 rounded-2xl border border-line bg-card p-8 shadow-card md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:p-12">
-          <h2 className="font-display text-[52px] leading-none">Questions</h2>
+      <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-4 md:px-6 py-12">
+        <div className="grid gap-10 rounded-2xl border border-line bg-card p-5 shadow-card md:p-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:p-12">
+          <h2 className="font-display text-[36px] leading-none md:text-[52px]">Questions</h2>
           <div className="divide-y divide-line">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-4 first:pt-0">
@@ -263,8 +263,8 @@ export default async function Landing() {
 
       {/* Closing CTA */}
       <Reveal>
-      <section className="mx-auto max-w-6xl px-6 pb-16 pt-8 text-center">
-        <h2 className="font-display text-[48px] leading-tight">Ten minutes from resume to your first draft.</h2>
+      <section className="mx-auto max-w-6xl px-4 md:px-6 pb-16 pt-8 text-center">
+        <h2 className="font-display text-[34px] leading-tight md:text-[48px]">Ten minutes from resume to your first draft.</h2>
         <ButtonLink href={cta.href} variant="primary" className="mt-6 px-5 py-2.5 text-[14px]">
           {cta.label} <ArrowRight size={16} />
         </ButtonLink>

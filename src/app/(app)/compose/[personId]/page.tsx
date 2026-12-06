@@ -14,7 +14,7 @@ import { Composer } from "@/features/compose/composer";
 import type { DraftKind, Tone } from "@/types/outreach";
 import { profileText } from "@/modules/email-generator/grounding";
 
-export const metadata: Metadata = { title: "Draft" };
+export const metadata: Metadata = { title: "Draft", robots: { index: false } };
 
 export default async function ComposePage({ params }: PageProps<"/compose/[personId]">) {
   const { personId } = await params;

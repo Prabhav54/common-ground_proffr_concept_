@@ -158,17 +158,18 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
         <TabPill active={tab === "drafted"} count={counts.drafted} icon={<PenLine size={14} />} onClick={() => switchTab("drafted")}>Contacted</TabPill>
       </TopBar>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px]">
         {/* List */}
         <section className="relative flex min-h-0 flex-col">
-          <div className="flex items-center gap-2 border-b border-line bg-page px-6 py-2.5">
-            <div className="relative min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-page px-4 py-2.5 md:px-6">
+            <div className="relative min-w-0 basis-full sm:basis-auto sm:flex-1">
               <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-faint" />
               <input
                 value={q}
                 onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }}
                 placeholder="Search name, company, product"
-                className="w-full max-w-72 rounded-md border border-line-strong bg-card py-1.5 pl-8 pr-2.5 text-[13px] placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
+                aria-label="Search founders"
+                className="w-full rounded-md sm:max-w-72 border border-line-strong bg-card py-1.5 pl-8 pr-2.5 text-[13px] placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
               />
             </div>
             <Select className="w-32 shrink-0" value={sector} onChange={(e) => setSector(e.target.value)} aria-label="Sector">
@@ -205,10 +206,15 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
                       key={key}
                       data-row={key}
                       style={i < 20 ? { animationDelay: `${i * 18}ms` } : undefined}
-                      className={`row-in group grid cursor-pointer grid-cols-[28px_minmax(0,1.2fr)_minmax(0,1fr)_88px] items-center gap-3 px-6 py-3 transition-colors ${
+                      className={`row-in group grid cursor-pointer grid-cols-[28px_minmax(0,1fr)_72px] items-center gap-3 px-4 py-3 md:grid-cols-[28px_minmax(0,1.2fr)_minmax(0,1fr)_88px] md:px-6 transition-colors ${
                         active ? "bg-card shadow-[inset_2px_0_0_var(--color-accent)]" : isPicked ? "bg-accent-soft/50" : "hover:bg-card"
                       }`}
-                      onClick={() => setSelectedKey(key)}
+                      aria-selected={!!active}
+                      onClick={() => {
+                        // Phones have no side panel: open the full profile instead.
+                        if (r.person && !window.matchMedia("(min-width: 1024px)").matches) router.push(`/people/${r.person.id}`);
+                        else setSelectedKey(key);
+                      }}
                     >
                       <span className="flex items-center justify-center">
                         {pid && hasProfile ? (
@@ -236,7 +242,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
                           </span>
                         </span>
                       </span>
-                      <ReasonChips reasons={r.reasons} />
+                      <span className="hidden min-w-0 md:block"><ReasonChips reasons={r.reasons} /></span>
                       <span className="flex justify-end"><Fit value={r.score} /></span>
                     </li>
                   );
@@ -267,7 +273,7 @@ export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: Discove
         </section>
 
         {/* Detail */}
-        <aside className="min-h-0 overflow-y-auto border-l border-line bg-card">
+        <aside className="hidden min-h-0 overflow-y-auto border-l border-line bg-card lg:block" aria-label="Selected founder">
           {selected ? (
             <div key={keyOf(selected)} className="animate-[fade-in_.22s_ease-out]">
               <Detail row={selected} />
