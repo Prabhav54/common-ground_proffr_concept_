@@ -3,27 +3,29 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, Check, ExternalLink, GraduationCap, Briefcase, Send, SkipForward, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Check, ExternalLink, GraduationCap, Briefcase, SkipForward, Trash2, TriangleAlert } from "lucide-react";
 import { Button, ButtonLink, Chip, Empty, Fit, Monogram, Notice } from "@/components/ui";
-import { unsupportedTerms } from "@/modules/email-generator/grounding";
+import { unbackedOffers, unsupportedTerms } from "@/modules/email-generator/grounding";
 import { MAX_WORDS, wordCount } from "@/modules/email-generator/template";
 import type { QueueItem } from "@/modules/queue";
 import { ReasonChips } from "@/features/discover/reason-chips";
+import { SendControls, type SendResult } from "@/features/outreach/send-controls";
 
 type Outcome = "sent" | "skipped" | "discarded";
-type SendInfo = { via: string; previewUrl: string | null };
 
 /**
  * Review drafts one after another, like an inbox. Each draft is editable in
- * place; sending goes to your own test inbox only. Keys: J / K to move,
- * ⌘/Ctrl + Enter to send the test, S to skip, Shift + Delete to discard.
+ * place and sends from your Gmail after a confirmation. Keys: J / K to move,
+ * S to skip, Shift + Delete to discard.
  */
-export function QueueReview({ items: initial, testEmail, userAllowed }: { items: QueueItem[]; testEmail: string | null; userAllowed: string }) {
+export function QueueReview({ items: initial, sender, userAllowed }: { items: QueueItem[]; sender: string | null; userAllowed: string }) {
   const router = useRouter();
   const [items, setItems] = useState(initial);
   const [index, setIndex] = useState(0);
   const [outcome, setOutcome] = useState<Record<string, Outcome>>({});
-  const [sent, setSent] = useState<Record<string, SendInfo>>({});
+  const [sent, setSent] = useState<Record<string, SendResult>>({});
+  const [notice, setNotice] = useState<string | null>(null);
+  const [recipients, setRecipients] = useState<Record<string, string>>(() => Object.fromEntries(initial.map((x) => [x.id, x.suggestedTo])));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const dirty = useRef<Set<string>>(new Set());
@@ -79,22 +81,18 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
     [outcome, nextOpen],
   );
 
-  const sendTest = useCallback(async () => {
-    if (!current || !testEmail || busy || outcome[current.id]) return;
-    setBusy(true);
-    setError(null);
-    const res = await fetch("/api/outreach/send-test", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...payload(current), testRecipient: testEmail }),
-    });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) return setError(data.error ?? "Could not send.");
-    dirty.current.delete(current.id);
-    setSent((s) => ({ ...s, [current.id]: { via: data.via, previewUrl: data.previewUrl } }));
-    mark(current.id, "sent");
-  }, [current, testEmail, busy, outcome, mark]);
+  const onSent = useCallback(
+    (r: SendResult) => {
+      if (!current) return;
+      setError(null);
+      if (r.mode === "test") return setNotice(`Test sent to you at ${r.recipient}.`);
+      setNotice(null);
+      dirty.current.delete(current.id);
+      setSent((s) => ({ ...s, [current.id]: r }));
+      mark(current.id, "sent");
+    },
+    [current, mark],
+  );
 
   const discard = useCallback(async () => {
     if (!current || busy) return;
@@ -113,11 +111,6 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLElement && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT");
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-        e.preventDefault();
-        void sendTest();
-        return;
-      }
       if (typing) return;
       if (e.key === "j" || e.key === "ArrowDown") go(index + 1);
       else if (e.key === "k" || e.key === "ArrowUp") go(index - 1);
@@ -126,10 +119,13 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, index, sendTest, skip, discard]);
+  }, [go, index, skip, discard]);
 
   const corpus = useMemo(() => (current ? `${current.factsUsed.map((f) => f.text).join(" ")} ${current.personName} ${current.companyName} ${userAllowed}` : ""), [current, userAllowed]);
-  const flagged = useMemo(() => (current ? unsupportedTerms(`${current.subject} ${current.body}`, corpus) : []), [current, corpus]);
+  const flagged = useMemo(
+    () => (current ? [...unsupportedTerms(`${current.subject} ${current.body}`, corpus), ...unbackedOffers(current.body, userAllowed).map((o) => `“${o.slice(0, 50)}…”`)] : []),
+    [current, corpus, userAllowed],
+  );
 
   if (items.length === 0) {
     return (
@@ -186,7 +182,7 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
           })}
         </ol>
         <div className="border-t border-line px-4 py-3 text-[11px] leading-relaxed text-faint">
-          <kbd>J</kbd> <kbd>K</kbd> move · <kbd>S</kbd> skip · <kbd>Ctrl</kbd>+<kbd>↵</kbd> send test · <kbd>Shift</kbd>+<kbd>Del</kbd> discard
+          <kbd>J</kbd> <kbd>K</kbd> move · <kbd>S</kbd> skip · <kbd>Shift</kbd>+<kbd>Del</kbd> discard
         </div>
       </aside>
 
@@ -195,7 +191,7 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
         {allDone && (
           <div className="mx-auto mb-4 max-w-2xl">
             <Notice tone="good">
-              All {items.length} reviewed. Sent tests now sit in <Link href="/tracker" className="font-medium underline">Outreach</Link> with a follow-up date.
+              All {items.length} reviewed. Sent emails now sit in <Link href="/tracker" className="font-medium underline">Outreach</Link> with a follow-up date.
               <button className="ml-2 underline" onClick={() => router.refresh()}>Reload the queue</button>
             </Notice>
           </div>
@@ -217,10 +213,16 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
                   <span className="font-medium">{current.personName}</span>
                   <span className="text-muted">· {current.personRole}, {current.companyName}</span>
                 </div>
-                <div className="flex items-center gap-3 border-t border-line px-5 py-2.5">
-                  <span className="w-14 text-muted">Goes to</span>
-                  <span className="font-mono text-xs">{testEmail ?? "no test inbox set"}</span>
-                  <Chip tone="neutral" className="ml-auto">test only</Chip>
+                <div className="flex items-center gap-3 border-t border-line px-5 py-1.5">
+                  <span className="w-14 text-muted">Email</span>
+                  <input
+                    value={recipients[current.id] ?? ""}
+                    disabled={!!state}
+                    onChange={(e) => setRecipients((r) => ({ ...r, [current.id]: e.target.value }))}
+                    placeholder="founder@company.com"
+                    aria-label="Recipient email"
+                    className="min-w-0 flex-1 bg-transparent py-1 font-mono text-xs focus:outline-none disabled:text-muted"
+                  />
                 </div>
                 <div className="flex items-center gap-3 border-t border-line px-5 py-1.5">
                   <span className="w-14 text-muted">Subject</span>
@@ -245,10 +247,10 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
                 <span className={words > MAX_WORDS ? "text-warn" : "text-muted"}>{words} words</span>
                 {flagged.length > 0 ? (
                   <span className="flex items-center gap-1 text-warn">
-                    <TriangleAlert size={13} /> Not backed by a fact: {flagged.slice(0, 4).join(", ")}
+                    <TriangleAlert size={13} /> Not backed by your profile: {flagged.slice(0, 4).join(", ")}
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 text-good"><Check size={13} /> Every name and number is backed</span>
+                  <span className="flex items-center gap-1 text-good"><Check size={13} /> Everything is backed by your profile</span>
                 )}
                 <Link href={`/compose/${current.personId}`} className="ml-auto text-muted underline decoration-line-strong underline-offset-2 hover:text-ink">
                   Change tone
@@ -257,21 +259,15 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
             </div>
 
             {error && <div className="mt-3"><Notice tone="bad">{error}</Notice></div>}
-            {!testEmail && (
-              <div className="mt-3">
-                <Notice tone="warn">
-                  Set your test inbox first: <Link href="/onboarding#test-inbox" className="font-medium underline">Your background, step 4</Link>.
-                </Notice>
-              </div>
-            )}
+            {notice && <div className="mt-3"><Notice tone="good">{notice}</Notice></div>}
 
             <div className="mt-4 flex items-center gap-2">
               {state === "sent" ? (
                 <div className="flex items-center gap-3 text-[13px]">
-                  <Chip tone="accent"><Check size={12} /> Test sent</Chip>
-                  {sent[current.id]?.previewUrl && (
-                    <a href={sent[current.id]!.previewUrl!} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-muted underline hover:text-ink">
-                      Open the captured email <ExternalLink size={12} />
+                  <Chip tone="accent"><Check size={12} /> Sent to {sent[current.id]?.recipient}</Chip>
+                  {sent[current.id]?.threadUrl && (
+                    <a href={sent[current.id]!.threadUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-muted underline hover:text-ink">
+                      Open in Gmail <ExternalLink size={12} />
                     </a>
                   )}
                 </div>
@@ -279,9 +275,14 @@ export function QueueReview({ items: initial, testEmail, userAllowed }: { items:
                 <Chip tone="neutral">{state === "skipped" ? "Skipped, still a draft" : "Discarded"}</Chip>
               ) : (
                 <>
-                  <Button variant="primary" className="px-4 py-2" onClick={sendTest} disabled={busy || !testEmail}>
-                    <Send size={14} /> {busy ? "Sending…" : "Send test to me"}
-                  </Button>
+                  <SendControls
+                    sender={sender}
+                    to={recipients[current.id] ?? ""}
+                    payload={() => payload(current)}
+                    disabled={busy}
+                    onSent={onSent}
+                    onError={setError}
+                  />
                   <Button onClick={skip} disabled={busy}>
                     <SkipForward size={14} /> Skip
                   </Button>

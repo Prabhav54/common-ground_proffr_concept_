@@ -39,17 +39,7 @@ const STATUS_TEXT: Record<string, string> = {
 const isTie = (r: DiscoverRow) => r.reasons.some((x) => x.kind === "school" || x.kind === "school_network" || x.kind === "company");
 const isHiring = (r: DiscoverRow) => (r.hiring?.roles.length ?? 0) > 0;
 
-export function DiscoverBoard({
-  rows,
-  profileName,
-  hasProfile,
-  exampleMode = false,
-}: {
-  rows: DiscoverRow[];
-  profileName: string | null;
-  hasProfile: boolean;
-  exampleMode?: boolean;
-}) {
+export function DiscoverBoard({ rows, profileName, hasProfile }: { rows: DiscoverRow[]; profileName: string | null; hasProfile: boolean }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("all");
   const [q, setQ] = useState("");
@@ -171,15 +161,6 @@ export function DiscoverBoard({
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px]">
         {/* List */}
         <section className="relative flex min-h-0 flex-col">
-          {exampleMode && (
-            <div className="flex animate-[fade-up_.4s_ease-out] items-center gap-3 border-b border-accent/20 bg-accent-soft/70 px-6 py-2.5 text-[13px]">
-              <Sparkles size={14} className="shrink-0 text-accent" />
-              <span className="min-w-0 flex-1 truncate">
-                Ranked for an <b className="font-medium">example student</b> (B.Tech, IIT BHU · Product Analyst intern at Practo). Add your resume to rank for you.
-              </span>
-              <ButtonLink href="/onboarding" variant="primary" className="shrink-0 py-1">Add your resume</ButtonLink>
-            </div>
-          )}
           <div className="flex items-center gap-2 border-b border-line bg-page px-6 py-2.5">
             <div className="relative min-w-0 flex-1">
               <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-faint" />

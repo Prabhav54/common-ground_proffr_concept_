@@ -86,6 +86,21 @@ export const outreach = sqliteTable(
   (t) => [index("outreach_session_idx").on(t.sessionId)],
 );
 
+/** Signed-in users. The Gmail refresh token is encrypted with AUTH_SECRET before it is stored. */
+export const users = sqliteTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull(),
+  name: text("name").notNull().default(""),
+  picture: text("picture"),
+  refreshToken: text("refresh_token"),
+  accessToken: text("access_token"),
+  accessExpiresAt: integer("access_expires_at"),
+  canSend: integer("can_send", { mode: "boolean" }).notNull().default(false),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
+export type UserRow = typeof users.$inferSelect;
 export type CompanyRow = typeof companies.$inferSelect;
 export type PersonRow = typeof people.$inferSelect;
 export type OutreachRow = typeof outreach.$inferSelect;

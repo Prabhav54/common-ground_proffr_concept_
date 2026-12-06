@@ -4,6 +4,7 @@ import { Crumbs, TopBar } from "@/components/ui";
 import { StartupTable, type StartupRow } from "@/features/database/startup-table";
 import { loadDirectory } from "@/modules/directory";
 import { hiringFor } from "@/modules/hiring";
+import { requireProfile } from "@/lib/require-profile";
 
 export const metadata: Metadata = { title: "Startups", description: "Indian startups that raised in 2026, with founders, open roles and round details." };
 
@@ -20,6 +21,7 @@ function Stat({ value, label, of }: { value: number; label: string; of?: number 
 }
 
 export default async function DatabasePage({ searchParams }: PageProps<"/database">) {
+  await requireProfile();
   const { q } = (await searchParams) as { q?: string };
   // Read at request time so a reseed shows up without a redeploy.
   await connection();

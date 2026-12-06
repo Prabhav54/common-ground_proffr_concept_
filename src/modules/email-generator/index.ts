@@ -1,6 +1,6 @@
 import type { DraftKind, Tone } from "@/types/outreach";
 import type { EmailContext } from "./facts";
-import { unsupportedTerms } from "./grounding";
+import { profileText, unbackedOffers, unsupportedTerms } from "./grounding";
 import { ollamaAvailable, rewriteWithOllama } from "./ollama";
 import { renderTemplate, wordCount, MAX_WORDS } from "./template";
 import type { Draft } from "./types";
@@ -46,6 +46,10 @@ export async function generateDraft(
     const flagged = unsupportedTerms(`${rewrite.subject} ${rewrite.body}`, allowedCorpus(ctx, template));
     if (flagged.length > 0) {
       return { ...template, note: `Local model added unsupported terms (${flagged.slice(0, 4).join(", ")}); kept the template.` };
+    }
+    const offers = unbackedOffers(rewrite.body, profileText(ctx.profile));
+    if (offers.length > 0) {
+      return { ...template, note: "Local model offered work your profile doesn't show; kept the template." };
     }
     const words = wordCount(rewrite.body);
     if (words > MAX_WORDS + 15) {

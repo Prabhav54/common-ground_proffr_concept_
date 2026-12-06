@@ -1,8 +1,7 @@
-export { checkRecipient, checkTestAddress, type GuardResult } from "./guard";
-export { sendMail, mailMode, type SendResult } from "./mailer";
+export { checkSend, isEmail, type GuardResult, type SendMode } from "./guard";
 export {
   saveDraft,
-  markTestSent,
+  markSent,
   updateOutreach,
   deleteOutreach,
   listOutreach,

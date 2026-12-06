@@ -13,6 +13,7 @@ export type DraftKind = (typeof DRAFT_KINDS)[number];
 
 export const OUTREACH_STATUSES = [
   "draft",
+  "sent",
   "test_sent",
   "replied",
   "follow_up_due",
@@ -21,6 +22,7 @@ export const OUTREACH_STATUSES = [
 export type OutreachStatus = (typeof OUTREACH_STATUSES)[number];
 export const STATUS_LABELS: Record<OutreachStatus, string> = {
   draft: "Draft",
+  sent: "Sent",
   test_sent: "Test sent",
   replied: "Replied",
   follow_up_due: "Follow-up due",
@@ -52,8 +54,10 @@ export const saveDraftInputSchema = z.object({
   factsUsed: z.array(factUsedSchema),
 });
 
-export const sendTestInputSchema = saveDraftInputSchema.extend({
-  testRecipient: z.email(),
+export const sendInputSchema = saveDraftInputSchema.extend({
+  mode: z.enum(["test", "founder"]),
+  to: z.string().max(200).default(""),
+  confirmed: z.boolean().default(false),
 });
 
 export const updateOutreachInputSchema = z.object({

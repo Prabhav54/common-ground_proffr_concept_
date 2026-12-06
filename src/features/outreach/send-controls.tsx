@@ -1,0 +1,77 @@
+"use client";
+
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { Mail, Send } from "lucide-react";
+import { Button } from "@/components/ui";
+
+export type SendResult = { mode: "test" | "founder"; recipient: string; threadUrl: string };
+
+/**
+ * Send buttons for a draft. Sending always goes through the user's own Gmail;
+ * a founder send takes two clicks, the second naming the address it goes to.
+ */
+export function SendControls({
+  sender,
+  to,
+  payload,
+  disabled,
+  onSent,
+  onError,
+}: {
+  sender: string | null;
+  to: string;
+  payload: () => object;
+  disabled?: boolean;
+  onSent: (r: SendResult) => void;
+  onError: (message: string) => void;
+}) {
+  const pathname = usePathname();
+  const [busy, setBusy] = useState<"test" | "founder" | null>(null);
+  const [confirming, setConfirming] = useState(false);
+
+  if (!sender) {
+    return (
+      <a href={`/api/auth/google?next=${encodeURIComponent(pathname)}`} className="press inline-flex items-center gap-1.5 rounded-md border border-accent bg-accent px-3 py-1.5 text-[13px] font-semibold text-accent-ink hover:bg-accent-hover">
+        <Mail size={13} /> Connect Gmail to send
+      </a>
+    );
+  }
+
+  async function send(mode: "test" | "founder") {
+    setBusy(mode);
+    const res = await fetch("/api/outreach/send", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...payload(), mode, to, confirmed: mode === "founder" }),
+    });
+    const data = await res.json();
+    setBusy(null);
+    setConfirming(false);
+    if (!res.ok) return onError(data.error ?? "Could not send.");
+    onSent(data as SendResult);
+  }
+
+  if (confirming) {
+    return (
+      <div className="flex animate-[fade-in_.15s_ease-out] items-center gap-2">
+        <span className="hidden text-xs text-muted sm:inline">Send from {sender}?</span>
+        <Button onClick={() => setConfirming(false)} disabled={busy !== null}>Cancel</Button>
+        <Button variant="primary" onClick={() => send("founder")} disabled={busy !== null}>
+          <Send size={13} /> {busy === "founder" ? "Sending…" : `Send to ${to}`}
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-2">
+      <Button onClick={() => send("test")} disabled={disabled || busy !== null}>
+        {busy === "test" ? "Sending…" : "Send test to me"}
+      </Button>
+      <Button variant="primary" onClick={() => setConfirming(true)} disabled={disabled || busy !== null || !to.trim()}>
+        <Send size={13} /> Send
+      </Button>
+    </div>
+  );
+}

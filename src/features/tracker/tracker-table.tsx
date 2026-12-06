@@ -10,14 +10,15 @@ import { OUTREACH_STATUSES, STATUS_LABELS, type OutreachStatus } from "@/types/o
 
 const STYLE: Record<OutreachStatus, { tone: Tone; bar: string }> = {
   draft: { tone: "neutral", bar: "bg-muted" },
-  test_sent: { tone: "accent", bar: "bg-accent" },
+  sent: { tone: "accent", bar: "bg-accent" },
+  test_sent: { tone: "neutral", bar: "bg-faint" },
   follow_up_due: { tone: "warn", bar: "bg-warn" },
   replied: { tone: "good", bar: "bg-good" },
   archived: { tone: "neutral", bar: "bg-faint" },
 };
 
-/** Statuses a person can set by hand; "follow-up due" is derived from the date. */
-const SETTABLE = OUTREACH_STATUSES.filter((s) => s !== "follow_up_due");
+/** Statuses a person can set by hand. "Sent" and "follow-up due" come from real sends and dates. */
+const SETTABLE = OUTREACH_STATUSES.filter((s) => s !== "follow_up_due" && s !== "test_sent");
 
 function fmt(iso: string | null) {
   if (!iso) return "not yet";
@@ -130,11 +131,12 @@ export function TrackerTable({ items }: { items: OutreachListItem[] }) {
 
               <div className="flex items-start gap-4 text-xs">
                 <div>
-                  <div className="text-faint">Test sent</div>
+                  <div className="text-faint">Sent</div>
                   <div className="mt-0.5 font-mono">{fmt(i.sentAt)}</div>
-                  {i.previewUrl && (
-                    <a href={i.previewUrl} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-0.5 text-muted underline hover:text-accent">
-                      preview <ExternalLink size={10} />
+                  {i.recipient && <div className="mt-0.5 max-w-40 truncate font-mono text-muted" title={i.recipient}>{i.recipient}</div>}
+                  {i.threadUrl && (
+                    <a href={i.threadUrl} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-0.5 text-muted underline hover:text-accent">
+                      Open in Gmail <ExternalLink size={10} />
                     </a>
                   )}
                 </div>

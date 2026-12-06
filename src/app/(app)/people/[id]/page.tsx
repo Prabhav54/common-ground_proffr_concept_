@@ -4,8 +4,7 @@ import Link from "next/link";
 import { Briefcase, Building2, Calendar, Globe, GraduationCap, Layers, MapPin, PenLine, Sparkles, Star, Target, Wallet, BriefcaseBusiness } from "lucide-react";
 import { ButtonLink, Chip, Crumbs, Monogram, Fit, Property, TopBar } from "@/components/ui";
 import { Cover } from "@/components/ui/cover";
-import { getSessionId } from "@/lib/session";
-import { getProfile } from "@/modules/profile";
+import { requireProfile } from "@/lib/require-profile";
 import { getPersonWithCompany, matchForPerson, verifyPersonEmail } from "@/modules/directory";
 import { getOutreachForPerson } from "@/modules/outreach";
 import { hiringFor } from "@/modules/hiring";
@@ -36,13 +35,13 @@ function Section({ title, icon, children }: { title: string; icon: React.ReactNo
 
 export default async function PersonPage({ params }: PageProps<"/people/[id]">) {
   const { id } = await params;
-  const sessionId = await getSessionId();
-  const [found, profile, outreach] = await Promise.all([getPersonWithCompany(id), getProfile(sessionId), getOutreachForPerson(sessionId, id)]);
+  const { sessionId, profile } = await requireProfile();
+  const [found, outreach] = await Promise.all([getPersonWithCompany(id), getOutreachForPerson(sessionId, id)]);
   if (!found) notFound();
   const { person, company, colleagues } = found;
   const hiring = hiringFor(company.id);
   const [match, verification] = await Promise.all([
-    matchForPerson(profile?.facts ?? null, id),
+    matchForPerson(profile.facts, id),
     company.domain ? verifyPersonEmail(person, company.domain) : null,
   ]);
 

@@ -1,5 +1,5 @@
 import type { DraftKind, Tone } from "@/types/outreach";
-import { collectFacts, firstName, relevantProject, type EmailContext } from "./facts";
+import { collectFacts, firstName, relevantProject, verifiedOpening, type EmailContext } from "./facts";
 import type { Draft } from "./types";
 
 export const MAX_WORDS = 130;
@@ -18,28 +18,6 @@ function lowerFirst(s: string): string {
 function sentence(s: string): string {
   const t = s.trim().replace(/\s+/g, " ");
   return /[.!?]$/.test(t) ? t : `${t}.`;
-}
-
-/**
- * The target-list notes are written to me ("you") about the company ("their").
- * In an email to the founder that flips: "you" becomes I/my, "their" becomes
- * your. Placeholders stop the two swaps from colliding.
- */
-export function toFounderVoice(s: string): string {
-  return s
-    .replace(/\byou are\b/gi, "\u0001 am")
-    .replace(/\byour\b/gi, "\u0002")
-    .replace(/\byou\b/gi, "\u0001")
-    .replace(/\btheir\b/gi, "your")
-    .replace(/\bthey are\b/gi, "you are")
-    .replace(/\b(they|them)\b/gi, "you")
-    .replace(/\u0001/g, "I")
-    .replace(/\u0002/g, "my");
-}
-
-/** Notes often end with advice to me ("…; check for an intern programme"). Keep the first clause. */
-function firstClause(s: string): string {
-  return s.split(/;\s|\.\s/)[0].trim();
 }
 
 /** Resume bullets drop the subject ("Built a pipeline…"); put "I" back for an email. */
@@ -84,34 +62,18 @@ function whyCompany(ctx: EmailContext): string {
   return sentence(`${company.name}'s work on ${lowerFirst(company.product)} is close to what I like building`);
 }
 
-const IMPERATIVE = /^(back-test|benchmark|run|map|walk|break|mystery-shop|measure|compare|classify|score|track|build|audit|time|test|place|collect|review)\b/i;
-
 /**
- * Turns the teardown note from the target list into an offer. The notes come
- * in three shapes: "Label: details", an instruction ("Back-test their…"), or a
- * noun phrase. "Cold note only" means there is nothing to offer yet.
+ * Offers only work the profile actually contains: the most relevant project.
+ * With no project there is nothing to offer, and the email says nothing.
  */
-export function offerSentence(idea: string): string {
-  const text = toFounderVoice(idea.trim()).replace(/\.$/, "");
-  if (!text || /^cold note only/i.test(text)) return "";
-  const coldWith = text.match(/^cold note (?:with|including|plus)\s+(.+)$/i);
-  if (coldWith) return sentence(`Before asking for anything, I'd like to send you ${firstClause(coldWith[1])}`);
-  const labelled = text.match(/^([A-Za-z][\w\s/&-]{2,40}):\s*(.+)$/);
-  if (labelled && !/\b(your|my)\b/i.test(labelled[1])) {
-    return sentence(`Before asking for anything, I'd like to send you a short ${lowerFirst(labelled[1])}: ${lowerFirst(firstClause(labelled[2]))}`);
-  }
-  const core = firstClause(text);
-  if (IMPERATIVE.test(core)) return sentence(`Before asking for anything, I'd like to ${lowerFirst(core)} and send you what I find`);
-  return sentence(`Before asking for anything, I'd like to send you a short piece of work: ${lowerFirst(core)}`);
-}
-
 function offer(ctx: EmailContext): string {
-  return offerSentence(ctx.company.teardownIdea);
+  const project = relevantProject(ctx);
+  if (!project) return "";
+  return sentence(`Happy to walk you through my ${shortProject(project.name)} work if it's useful`);
 }
 
 function ask(tone: Tone, ctx: EmailContext): string {
-  const hiring = ctx.reasons.find((r) => r.kind === "hiring");
-  const opening = hiring?.label.replace(/^Hiring: /, "");
+  const opening = verifiedOpening(ctx.reasons);
   if (opening) {
     // A real opening beats a generic internship ask: name it, then ask about it.
     switch (tone) {
@@ -120,27 +82,29 @@ function ask(tone: Tone, ctx: EmailContext): string {
       case "curious":
         return `I saw the ${opening} opening. Could I ask you two questions about what that person would own, over a 15-minute call?`;
       case "builder":
-        return `Happy to send the work first; I also saw the ${opening} opening and would love to be considered.`;
+        return `I also saw the ${opening} opening and would love to be considered.`;
     }
   }
+  // No verified opening: a general note that doesn't claim one exists.
   const role = ctx.profile.targetRoles[0] || ctx.company.bestFitRole;
   switch (tone) {
     case "direct":
-      return `Would you be open to a 15-minute call about a ${role} internship?`;
+      return `Would you be open to a 15-minute call about how I could help as a ${role}?`;
     case "curious":
       return `Could I ask you two questions about how the team works, over a 15-minute call?`;
     case "builder":
-      return `Happy to send the work first; if it's useful, I'd love to talk about a ${role} internship.`;
+      return `If it's useful, I'd love to talk about contributing as a ${role}.`;
   }
 }
 
 function subjectLine(ctx: EmailContext): string {
   const { reasons, company, profile } = ctx;
   const top = reasons[0];
-  const role = profile.targetRoles[0] || company.bestFitRole;
-  if (top?.kind === "school") return `${top.label} student, ${role} at ${company.name}?`;
-  if (top?.kind === "company") return `${top.label}: ${role} at ${company.name}`;
-  return `${role} internship at ${company.name}`;
+  const opening = verifiedOpening(reasons);
+  if (opening) return `${opening} at ${company.name}`;
+  if (top?.kind === "school") return `${top.label}, and ${company.name}`;
+  if (top?.kind === "company") return `${top.label}: a note about ${company.name}`;
+  return `A note about ${company.name}`;
 }
 
 function signature(ctx: EmailContext): string {
@@ -173,10 +137,10 @@ export function renderTemplate(ctx: EmailContext, tone: Tone, kind: DraftKind): 
 
   if (kind === "follow_up") {
     subject = `Re: ${subjectLine(ctx)}`;
-    core = `Following up on my note about a ${role} internship at ${ctx.company.name}. ${offer(ctx) || "I'm still keen to help."} A short reply either way would help me plan.`;
+    core = `Following up on my note about joining ${ctx.company.name} as a ${role}. ${offer(ctx) || "I'm still keen to help."} A short reply either way would help me plan.`;
   } else if (kind === "thank_you") {
     subject = `Thank you, ${name}`;
-    core = `Thank you for the time and the candid answers about ${ctx.company.name}. I'll send over what we discussed this week. ${offer(ctx)}`.trim();
+    core = `Thank you for the time and the candid answers about ${ctx.company.name}. I'll follow up on what we discussed this week.`;
   } else {
     subject = subjectLine(ctx);
     core = outreachBody(tone, ctx);

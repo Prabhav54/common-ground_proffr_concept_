@@ -47,15 +47,20 @@ export async function saveDraft(sessionId: string, input: DraftInput) {
   return id;
 }
 
-export async function markTestSent(
-  sessionId: string,
-  id: string,
-  sent: { testRecipient: string; messageId: string; previewUrl: string | null },
-) {
+/** Records a real send: who it went to, the Gmail thread, and a follow-up date five days out. */
+export async function markSent(sessionId: string, id: string, sent: { recipient: string; messageId: string; threadUrl: string }) {
   const ts = now();
   await db
     .update(schema.outreach)
-    .set({ ...sent, status: "test_sent", sentAt: ts, followUpOn: addDays(ts, 5), updatedAt: ts })
+    .set({
+      testRecipient: sent.recipient,
+      messageId: sent.messageId,
+      previewUrl: sent.threadUrl,
+      status: "sent",
+      sentAt: ts,
+      followUpOn: addDays(ts, 5),
+      updatedAt: ts,
+    })
     .where(and(eq(schema.outreach.id, id), eq(schema.outreach.sessionId, sessionId)));
 }
 
@@ -96,7 +101,7 @@ export async function listOutreach(sessionId: string) {
   const today = new Date().toISOString().slice(0, 10);
   return rows.map((r) => {
     const o = r.outreach;
-    const overdue = o.status === "test_sent" && o.followUpOn !== null && o.followUpOn <= today;
+    const overdue = (o.status === "sent" || o.status === "test_sent") && o.followUpOn !== null && o.followUpOn <= today;
     return {
       id: o.id,
       personId: o.personId,
@@ -107,8 +112,8 @@ export async function listOutreach(sessionId: string) {
       subject: o.subject,
       status: (overdue ? "follow_up_due" : o.status) as OutreachStatus,
       sentAt: o.sentAt,
-      previewUrl: o.previewUrl,
-      testRecipient: o.testRecipient,
+      threadUrl: o.previewUrl,
+      recipient: o.testRecipient,
       followUpOn: o.followUpOn,
       notes: o.notes,
       updatedAt: o.updatedAt,

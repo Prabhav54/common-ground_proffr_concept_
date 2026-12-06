@@ -1,6 +1,9 @@
 import type { ProfileFacts } from "@/types/profile";
 import type { FactUsed } from "@/types/outreach";
 import type { MatchReason } from "@/modules/matching";
+import { WEIGHTS } from "@/modules/matching/score";
+
+const HIRING_EXACT_POINTS = WEIGHTS.hiring;
 
 export type EmailCompany = {
   name: string;
@@ -34,6 +37,16 @@ export function relevantProject(ctx: EmailContext) {
   return named ?? ctx.profile.projects[0];
 }
 
+/**
+ * The open role an email may name: only an exact match against a role the
+ * company actually lists. A near match ("analyst" in "Business Analyst") is
+ * good for ranking but not something to claim in an email.
+ */
+export function verifiedOpening(reasons: EmailContext["reasons"]): string | null {
+  const hiring = reasons.find((r) => r.kind === "hiring" && r.points >= HIRING_EXACT_POINTS);
+  return hiring ? hiring.label.replace(/^Hiring: /, "") : null;
+}
+
 export function firstName(full: string): string {
   return full.split(/\s+/)[0] ?? full;
 }
@@ -63,15 +76,12 @@ export function collectFacts(ctx: EmailContext): FactUsed[] {
   for (const r of reasons.filter((r) => r.kind === "school" || r.kind === "company")) {
     facts.push({ key: `them.${r.kind}`, side: "them", text: r.detail, source: person.sources[0] });
   }
-  const hiring = reasons.find((r) => r.kind === "hiring");
+  const hiring = reasons.find((r) => r.kind === "hiring" && r.points >= HIRING_EXACT_POINTS);
   if (hiring) facts.push({ key: "company.hiring", side: "company", text: hiring.detail, source: hiring.source });
   facts.push({ key: "them.role", side: "them", text: `${person.name}, ${person.role} at ${company.name}`, source: person.sources[0] });
   if (company.milestones[0]) {
     facts.push({ key: "company.milestone", side: "company", text: company.milestones[0], source: company.sources[1] ?? company.sources[0] });
   }
   facts.push({ key: "company.product", side: "company", text: `${company.name}: ${company.product}`, source: company.sources[0] });
-  if (company.teardownIdea) {
-    facts.push({ key: "you.offer", side: "you", text: `Offer from your target list: ${company.teardownIdea}` });
-  }
   return facts;
 }

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Crumbs, TopBar } from "@/components/ui";
-import { getSessionId } from "@/lib/session";
+import { requireProfile } from "@/lib/require-profile";
 import { listOutreach } from "@/modules/outreach";
 import { TrackerTable } from "@/features/tracker/tracker-table";
 
 export const metadata: Metadata = { title: "Outreach" };
 
 export default async function TrackerPage() {
-  const items = await listOutreach(await getSessionId());
+  const { sessionId } = await requireProfile();
+  const items = await listOutreach(sessionId);
   return (
     <>
       <TopBar>

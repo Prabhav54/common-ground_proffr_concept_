@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
 import { Crumbs, TopBar } from "@/components/ui";
-import { getSessionId } from "@/lib/session";
-import { getProfile } from "@/modules/profile";
+import { getUserId } from "@/lib/session";
+import { requireProfile } from "@/lib/require-profile";
+import { currentSender } from "@/modules/accounts";
 import { loadQueue } from "@/modules/queue";
 import { QueueReview } from "@/features/queue/queue-review";
+import { profileText } from "@/modules/email-generator/grounding";
 
 export const metadata: Metadata = { title: "Review queue" };
 
 export default async function QueuePage() {
-  const sessionId = await getSessionId();
-  const profile = await getProfile(sessionId);
-  const items = await loadQueue(sessionId, profile?.facts ?? null);
-  const f = profile?.facts;
-  const userAllowed = f
-    ? [f.name, ...f.education.map((e) => `${e.institution} ${e.degree ?? ""} ${e.field ?? ""}`), ...f.targetRoles].join(" ")
-    : "";
+  const { sessionId, profile } = await requireProfile();
+  const [items, sender] = await Promise.all([loadQueue(sessionId, profile.facts), getUserId().then(currentSender)]);
+  const userAllowed = profileText(profile.facts);
 
   return (
     <div className="flex h-screen flex-col">
       <TopBar>
         <Crumbs items={[{ label: "Review queue" }]} />
       </TopBar>
-      <QueueReview key={items.map((i) => i.id).join(",")} items={items} testEmail={profile?.testEmail ?? null} userAllowed={userAllowed} />
+      <QueueReview key={items.map((i) => i.id).join(",")} items={items} sender={sender} userAllowed={userAllowed} />
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { profileFactsSchema } from "@/types/profile";
 import type { EmailContext } from "./facts";
-import { offerSentence, renderTemplate, toFounderVoice, wordCount, MAX_WORDS } from "./template";
-import { unsupportedTerms } from "./grounding";
+import { renderTemplate, wordCount, MAX_WORDS } from "./template";
+import { unbackedOffers, unsupportedTerms } from "./grounding";
 
 const ctx: EmailContext = {
   profile: profileFactsSchema.parse({
@@ -42,9 +42,20 @@ describe("renderTemplate", () => {
     }
   });
 
-  it("rewrites the target-list note into second person", () => {
+  it("offers only work from the profile, never the company's research notes", () => {
     const d = renderTemplate(ctx, "builder", "outreach");
-    expect(d.body).toContain("benchmark your latency");
+    expect(d.body).not.toContain("latency");
+    const profileText = "Rainfall Forecaster: Forecast district rainfall from IMD data.";
+    expect(unbackedOffers(d.body, profileText)).toEqual([]);
+  });
+
+  it("names an opening only when the company lists that exact role", () => {
+    const near = { ...ctx, reasons: [{ kind: "hiring" as const, label: "Hiring: Data Analyst", detail: "", points: 6 }] };
+    expect(renderTemplate(near, "direct", "outreach").body).not.toContain("opening");
+    const exact = { ...ctx, reasons: [{ kind: "hiring" as const, label: "Hiring: Data Scientist", detail: "", points: 10 }] };
+    const d = renderTemplate(exact, "direct", "outreach");
+    expect(d.body).toContain("Data Scientist opening");
+    expect(d.subject).toBe("Data Scientist at Smallest.ai");
   });
 
   it("lists every fact it relies on, with sources for founder and company facts", () => {
@@ -79,33 +90,13 @@ describe("unsupportedTerms", () => {
   });
 });
 
-describe("offerSentence", () => {
-  it("turns a labelled note into an offer", () => {
-    expect(offerSentence("Review teardown: Play Store reviews vs Zepto.")).toBe(
-      "Before asking for anything, I'd like to send you a short review teardown: Play Store reviews vs Zepto.",
-    );
+describe("unbackedOffers", () => {
+  const profile = "Quick-commerce delivery time teardown: compared promised vs actual delivery times. SQL, Python, dashboards.";
+  it("passes an offer the profile backs", () => {
+    expect(unbackedOffers("Happy to walk you through my delivery time teardown work.", profile)).toEqual([]);
   });
-
-  it("keeps instructions as instructions, in second person", () => {
-    expect(offerSentence("Back-test their trigger logic for 10 districts.")).toBe(
-      "Before asking for anything, I'd like to back-test your trigger logic for 10 districts and send you what I find.",
-    );
-  });
-
-  it("offers nothing when the note says cold note only", () => {
-    expect(offerSentence("Cold note only until you have read their product page: name one metric.")).toBe("");
-  });
-});
-
-describe("toFounderVoice", () => {
-  it("swaps the note's reader and subject", () => {
-    expect(toFounderVoice("Cold note only until you have read their product page")).toBe("Cold note only until I have read your product page");
-    expect(toFounderVoice("if you are in their city")).toBe("if I am in your city");
-  });
-
-  it("drops trailing advice to the user", () => {
-    expect(offerSentence("Play Store review mining: complaints vs Groww; IPO-bound, so check for an intern programme.")).toBe(
-      "Before asking for anything, I'd like to send you a short Play Store review mining: complaints vs Groww.",
-    );
+  it("flags work the profile does not contain", () => {
+    const flagged = unbackedOffers("I built a churn model for fintech lenders. I'd like to send you a pricing audit.", profile);
+    expect(flagged).toHaveLength(2);
   });
 });

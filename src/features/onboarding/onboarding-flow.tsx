@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FileText, UploadCloud } from "lucide-react";
+import { Check, FileText, Mail, UploadCloud } from "lucide-react";
 import { Button, Field, Input, Notice, Textarea } from "@/components/ui";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { RowsEditor } from "@/components/ui/rows-editor";
@@ -12,7 +12,9 @@ import type { OnboardingAnswers, ProfileFacts } from "@/types/profile";
 type Props = {
   initialFacts: ProfileFacts | null;
   initialRawText: string;
-  initialTestEmail: string;
+  /** The Gmail address sending is connected to, if any. */
+  sender: string | null;
+  authEnabled: boolean;
 };
 
 function answersFrom(f: ProfileFacts | null): OnboardingAnswers {
@@ -49,14 +51,13 @@ function Step({ n, done, title, meta, id, children, footer }: { n: number; done?
 
 const splitList = (s: string) => s.split(/\n|,/).map((x) => x.trim()).filter(Boolean);
 
-export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail }: Props) {
+export function OnboardingFlow({ initialFacts, initialRawText, sender, authEnabled }: Props) {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [pasted, setPasted] = useState("");
   const [answers, setAnswers] = useState<OnboardingAnswers>(answersFrom(initialFacts));
   const [facts, setFacts] = useState<ProfileFacts | null>(initialFacts);
   const [rawText, setRawText] = useState(initialRawText);
-  const [testEmail, setTestEmail] = useState(initialTestEmail);
   const [busy, setBusy] = useState<"extract" | "save" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,17 +94,6 @@ export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail 
     if (!put.ok) {
       setBusy(null);
       return setError((await put.json()).error);
-    }
-    if (testEmail.trim()) {
-      const patch = await fetch("/api/profile", {
-        method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ testEmail }),
-      });
-      if (!patch.ok) {
-        setBusy(null);
-        return setError((await patch.json()).error);
-      }
     }
     router.push("/discover");
     router.refresh();
@@ -142,6 +132,16 @@ export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail 
         <div className="grid gap-4 p-4">
           <Field label="Roles">
             <ToggleGroup options={ROLE_OPTIONS} value={answers.targetRoles} onChange={(v) => setAnswer("targetRoles", v)} />
+          </Field>
+          <Field label="Other roles" hint="Anything not listed above, comma-separated.">
+            <Input
+              defaultValue={answers.targetRoles.filter((r) => !(ROLE_OPTIONS as readonly string[]).includes(r)).join(", ")}
+              onBlur={(e) => {
+                const listed = answers.targetRoles.filter((r) => (ROLE_OPTIONS as readonly string[]).includes(r));
+                setAnswer("targetRoles", [...listed, ...splitList(e.target.value)]);
+              }}
+              placeholder="e.g. Solutions Engineer, Community Manager"
+            />
           </Field>
           <Field label="Sectors">
             <ToggleGroup options={SECTORS} value={answers.preferredSectors} onChange={(v) => setAnswer("preferredSectors", v)} />
@@ -228,13 +228,19 @@ export function OnboardingFlow({ initialFacts, initialRawText, initialTestEmail 
             </div>
           </Step>
 
-          <Step id="test-inbox" n={4} done={!!testEmail.trim()} title="Your test inbox" meta="Every test send goes here and nowhere else. Startup domains are refused.">
-            <div className="flex items-end gap-3 p-4">
-              <div className="w-80">
-                <Field label="Your email">
-                  <Input type="email" value={testEmail} onChange={(e) => setTestEmail(e.target.value)} placeholder="you@gmail.com" />
-                </Field>
-              </div>
+          <Step id="send" n={4} done={!!sender} title="Send from your Gmail" meta="Emails go out from your own address, so replies land in your inbox. Nothing sends without your click.">
+            <div className="flex flex-wrap items-center gap-3 p-4">
+              {sender ? (
+                <span className="flex items-center gap-2 text-[13px]">
+                  <Check size={15} className="text-good" /> Connected as <span className="font-mono">{sender}</span>
+                </span>
+              ) : authEnabled ? (
+                <a href="/api/auth/google?next=/onboarding%23send" className="press inline-flex items-center gap-2 rounded-md border border-line-strong bg-card px-3 py-1.5 text-[13px] font-medium shadow-card hover:bg-raised">
+                  <Mail size={14} /> Continue with Google
+                </a>
+              ) : (
+                <span className="text-[13px] text-muted">Sending isn&apos;t available right now. You can still draft and copy emails.</span>
+              )}
               <div className="ml-auto">
                 <Button variant="primary" onClick={save} disabled={busy !== null || facts.education.some((e) => e.institution.length < 2)}>
                   {busy === "save" ? "Saving…" : "Save and see people"}

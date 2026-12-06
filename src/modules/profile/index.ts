@@ -18,4 +18,4 @@ export function buildProfile(text: string, answers: OnboardingAnswers): ProfileF
     interests: [...new Set([...facts.interests, ...answers.interests])],
   };
 }
-export { getProfile, saveProfile, setTestEmail, type StoredProfile } from "./store";
+export { getProfile, saveProfile, type StoredProfile } from "./store";

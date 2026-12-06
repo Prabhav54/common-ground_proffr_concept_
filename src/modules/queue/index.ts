@@ -6,6 +6,7 @@ import { generateDraft, type GeneratorOptions } from "@/modules/email-generator"
 import { getOutreachForPerson, listOutreach, saveDraft } from "@/modules/outreach";
 import { hiringFor } from "@/modules/hiring";
 import type { MatchReason } from "@/modules/matching";
+import { generateCandidates } from "@/modules/email-verifier";
 
 export const MAX_BATCH = 25;
 
@@ -74,7 +75,8 @@ export type QueueItem = {
   city: string | null;
   openRoles: { title: string; url: string }[];
   careersUrl: string | null;
-  previewUrl: string | null;
+  /** Best-guess founder address from the company's email pattern; the user can change it. */
+  suggestedTo: string;
 };
 
 /** Every unsent draft, in match order, with what the reviewer needs beside the email. */
@@ -113,7 +115,7 @@ export async function loadQueue(sessionId: string, profile: ProfileFacts | null)
         city: row.company.city,
         openRoles: hiring?.roles.slice(0, 6).map((r) => ({ title: r.title, url: r.url })) ?? [],
         careersUrl: hiring?.careersUrl ?? null,
-        previewUrl: o.previewUrl,
+        suggestedTo: row.company.domain ? (generateCandidates(row.person.name, row.company.domain)[0]?.address ?? "") : "",
       };
       return item;
     })

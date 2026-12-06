@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Bell, Building2, ListChecks, Send, UserRound, Users } from "lucide-react";
+import { Bell, Building2, ListChecks, LogOut, Send, UserRound, Users } from "lucide-react";
 import { Monogram } from "@/components/ui";
-import { getSessionId } from "@/lib/session";
+import { getSessionId, getUserId } from "@/lib/session";
+import { getUser } from "@/modules/accounts";
 import { getProfile } from "@/modules/profile";
 import { listOutreach } from "@/modules/outreach";
 import { NavLink } from "./nav-link";
@@ -10,9 +11,10 @@ import { SearchButton } from "./command-palette";
 
 async function loadShellState() {
   try {
-    const sessionId = await getSessionId();
-    const [profile, outreach] = await Promise.all([getProfile(sessionId), listOutreach(sessionId)]);
+    const [sessionId, userId] = await Promise.all([getSessionId(), getUserId()]);
+    const [profile, outreach, user] = await Promise.all([getProfile(sessionId), listOutreach(sessionId), userId ? getUser(userId) : null]);
     return {
+      email: user?.email ?? null,
       name: profile?.facts.name ?? "",
       school: profile?.facts.education[0]?.institution ?? "",
       drafts: outreach.filter((o) => o.status === "draft").length,
@@ -20,7 +22,7 @@ async function loadShellState() {
       due: outreach.filter((o) => o.status === "follow_up_due").length,
     };
   } catch {
-    return { name: "", school: "", drafts: 0, active: 0, due: 0 };
+    return { email: null, name: "", school: "", drafts: 0, active: 0, due: 0 };
   }
 }
 
@@ -66,7 +68,8 @@ export async function Sidebar() {
       </nav>
 
 
-      <Link href="/onboarding" className="flex items-center gap-2.5 border-t border-line px-4 py-3 hover:bg-raised">
+      <div className="flex items-center border-t border-line">
+      <Link href="/onboarding" className="flex min-w-0 flex-1 items-center gap-2.5 px-4 py-3 hover:bg-raised">
         {s.name ? (
           <Monogram name={s.name} size={28} rounded="rounded-full" />
         ) : (
@@ -76,9 +79,17 @@ export async function Sidebar() {
         )}
         <div className="min-w-0">
           <div className="truncate text-[13px] font-medium">{s.name || "Add your background"}</div>
-          <div className="truncate text-xs text-muted">{s.school || "Upload your resume to start"}</div>
+          <div className="truncate text-xs text-muted">{s.email ?? (s.school || "Upload your resume to start")}</div>
         </div>
       </Link>
+      {s.email && (
+        <form action="/api/auth/signout" method="post">
+          <button className="mr-2 rounded-md p-2 text-faint hover:bg-raised hover:text-ink" aria-label="Sign out" title="Sign out">
+            <LogOut size={14} />
+          </button>
+        </form>
+      )}
+      </div>
     </aside>
   );
 }
