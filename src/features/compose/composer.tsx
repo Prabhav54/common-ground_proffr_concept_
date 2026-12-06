@@ -240,7 +240,7 @@ export function Composer({ personId, personName, companyName, testEmail, allowed
       <aside className="self-start rounded-lg border border-line bg-card">
         <div className="border-b border-line px-4 py-3">
           <h2 className="text-[13px] font-semibold">What the draft is allowed to say</h2>
-          <p className="mt-0.5 text-xs text-muted">The writer only uses these. Facts about them link to the source.</p>
+          <p className="mt-0.5 text-xs text-muted">The draft only uses these.</p>
         </div>
         {grouped.length === 0 && <p className="px-4 py-6 text-center text-muted">Write a draft to see its facts.</p>}
         {grouped.map((g) => (
@@ -254,11 +254,6 @@ export function Composer({ personId, personName, companyName, testEmail, allowed
               {g.items.map((f) => (
                 <li key={f.key} className="text-[13px] leading-snug">
                   {f.text}
-                  {f.source && (
-                    <div className="mt-0.5">
-                      <SourceLink href={f.source} />
-                    </div>
-                  )}
                 </li>
               ))}
             </ul>

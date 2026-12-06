@@ -7,8 +7,7 @@ import { getSessionId } from "@/lib/session";
 import { getProfile } from "@/modules/profile";
 import { loadDirectory, rankDirectory } from "@/modules/directory";
 import { DEMO_PROFILE } from "@/modules/directory/demo-profile";
-import { verificationSummary } from "@/modules/directory/report";
-import { hiringSummary } from "@/modules/hiring";
+import { hiringFor } from "@/modules/hiring";
 import { renderTemplate } from "@/modules/email-generator";
 import { ReasonChips } from "@/features/discover/reason-chips";
 import { Reveal } from "@/components/motion/reveal";
@@ -22,20 +21,12 @@ const FAQ = [
     a: "You upload your resume and answer a few questions. It ranks founders of Indian startups that raised recently by what you actually share with them (college, past employer, work in their space, an open role that fits) and drafts a short email for each, built only from those facts.",
   },
   {
-    q: "Will it email founders for me?",
-    a: "No. Every email is reviewed by you, and in this version sends go only to your own test inbox. The send route refuses any address at a startup's domain.",
-  },
-  {
-    q: "Where do the founders come from?",
-    a: "Funding news, company sites and investor portfolios. Each fact on a profile links to the page it came from. LinkedIn is not scraped, and careers pages are read only where robots.txt allows.",
-  },
-  {
-    q: "How are founder emails found, and what does it cost?",
-    a: "Name patterns, then a DNS check that the company domain takes mail, then the mail provider, which tells you how far a mailbox check can be trusted. That runs for about $0 per 1,000 founders; a paid verifier adds roughly $4–9.",
+    q: "Does it send emails without me?",
+    a: "Only when you press send. Every email is a draft you review and edit first, and it goes out from your own Gmail, so replies land in your inbox.",
   },
   {
     q: "Does an AI write the emails?",
-    a: "A template writes them from your facts, and an optional local open-source model can rewrite the wording. Either way a checker flags any name or number in the email that no fact backs.",
+    a: "Drafts are written from your background and the founder's, and a checker flags any name, number or offer in the email that your profile doesn't back up, before you send.",
   },
 ];
 
@@ -43,15 +34,13 @@ const DIFF: { what: string; usual: boolean; here: string }[] = [
   { what: "Ranks people by what you share", usual: true, here: "Same college, employer, or your work in their space, each with evidence" },
   { what: "Knows if they are hiring for your role", usual: false, here: "Reads their careers page and matches open roles to the role you want" },
   { what: "Flags claims the email can't back", usual: false, here: "Every name and number in a draft is checked against your facts" },
-  { what: "Shows where each fact came from", usual: false, here: "Source link on every founder fact and on every email" },
   { what: "Review many drafts quickly", usual: true, here: "A keyboard queue: read, edit, send a test, next" },
 ];
 
 export default async function Landing() {
   const sessionId = await getSessionId();
   const [profile, { companies, people }] = await Promise.all([getProfile(sessionId), loadDirectory()]);
-  const v = verificationSummary();
-  const h = hiringSummary();
+  const hiringNow = companies.filter((c) => (hiringFor(c.id)?.roles.length ?? 0) > 0).length;
 
   // The example below always uses the made-up student, so the page reads the same for everyone.
   const ranked = await rankDirectory(DEMO_PROFILE);
@@ -94,8 +83,7 @@ export default async function Landing() {
           <nav className="hidden items-center gap-7 text-[13px] text-muted md:flex">
             <a href="#how" className="hover:text-ink">How it works</a>
             <Link href="/database" className="hover:text-ink">Startups</Link>
-            <Link href="/method" className="hover:text-ink">Email method</Link>
-            <a href="#faq" className="hover:text-ink">Questions</a>
+            <a href="#faq" className="hover:text-ink">FAQ</a>
           </nav>
           <ButtonLink href={cta.href} variant="primary">{profile ? "Open the app" : "Get started"}</ButtonLink>
         </div>
@@ -120,9 +108,9 @@ export default async function Landing() {
           <ButtonLink href={cta.href} variant="primary" className="px-5 py-2.5 text-[14px]">
             {cta.label} <ArrowRight size={16} />
           </ButtonLink>
-          <ButtonLink href="/method" className="px-5 py-2.5 text-[14px]">How emails are found</ButtonLink>
+          <ButtonLink href="/database" className="px-5 py-2.5 text-[14px]">Browse startups</ButtonLink>
         </div>
-        <p className="mt-4 text-xs text-faint">Free. No account. Test sends go to your own inbox only.</p>
+        <p className="mt-4 text-xs text-faint">Free. Sign in with Google. Emails go out from your own Gmail.</p>
       </div>
       </section>
 
@@ -133,7 +121,7 @@ export default async function Landing() {
             <div className="overflow-hidden rounded-xl border border-line bg-card">
               <div className="flex items-center gap-2 border-b border-line bg-panel px-4 py-2.5 text-xs text-muted">
                 <span className="flex gap-1.5" aria-hidden><i className="h-2.5 w-2.5 rounded-full bg-line-strong" /><i className="h-2.5 w-2.5 rounded-full bg-line-strong" /><i className="h-2.5 w-2.5 rounded-full bg-line-strong" /></span>
-                <span className="ml-3">Ranked for an example student: B.Tech at IIT BHU, Product Analyst intern at Practo</span>
+                <span className="ml-3">Ranked for a sample profile: B.Tech at IIT BHU, Product Analyst intern at Practo</span>
               </div>
               <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
                 <ul className="divide-y divide-line border-b border-line md:border-b-0 md:border-r">
@@ -154,7 +142,7 @@ export default async function Landing() {
                   <div className="mt-1 text-[15px] font-semibold">{draft.subject}</div>
                   <p className="mt-3 whitespace-pre-line text-[13px] leading-[1.7] text-ink">{draft.body}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3 text-xs">
-                    <span className="flex items-center gap-1 text-good"><Check size={13} /> Every claim backed by a fact</span>
+                    <span className="flex items-center gap-1 text-good"><Check size={13} /> Nothing your profile can&apos;t back up</span>
                     <span className="text-muted">{draft.wordCount} words</span>
                   </div>
                 </div>
@@ -213,7 +201,7 @@ export default async function Landing() {
               <span className="font-display text-[22px] text-muted">startups</span>
             </div>
             <p className="mt-3 text-[14px] text-muted">
-              {people.length} founders researched by hand from public sources · {h.counts.roles_listed} with open roles read from their careers page
+              {people.length} founders · {hiringNow} with open roles listed
             </p>
             <ButtonLink href="/database" className="mt-6">Browse the database <ArrowRight size={14} /></ButtonLink>
           </div>
@@ -228,36 +216,6 @@ export default async function Landing() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-      </Reveal>
-
-      {/* Email method */}
-      <Reveal>
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <div>
-            <h2 className="font-display text-[44px] leading-[1.08]">Finding the email is cheap. Finding the right founder is the work.</h2>
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
-              Each founder gets ranked address patterns, a DNS check that the company domain accepts mail, and a read of the mail provider, which says how far a mailbox check can be trusted.
-            </p>
-            <Link href="/method" className="mt-5 inline-flex items-center gap-1 text-[14px] font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
-              Read the method and costs <ArrowRight size={14} />
-            </Link>
-          </div>
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
-            {[
-              { v: `${v.foundersWithSendableGuess}/${v.founders}`, l: "founders with an address guess on a domain that takes mail" },
-              { v: `${v.dnsOutcome.mx ?? 0}/${v.domainsChecked}`, l: "company domains with working MX records" },
-              { v: "≈ $0", l: "per 1,000 founders for patterns and DNS checks" },
-              { v: "$4–9", l: "per 1,000 if you add a paid verifier" },
-            ].map((s) => (
-              <div key={s.l} className="bg-card p-5">
-                <dt className="font-display text-[40px] leading-none">{s.v}</dt>
-                <dd className="mt-2 text-xs leading-snug text-muted">{s.l}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
       </Reveal>
@@ -316,8 +274,11 @@ export default async function Landing() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-xs text-muted">
           <Wordmark />
-          <span>Built for the Proofr founding internship take-home. Founders are never emailed from this site.</span>
-          <a href="https://github.com/Prabhav54/founder-outreach" target="_blank" rel="noreferrer" className="hover:text-ink">Source on GitHub</a>
+          <span>© 2026 Common Ground</span>
+          <nav className="flex gap-5">
+            <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+            <Link href="/terms" className="hover:text-ink">Terms</Link>
+          </nav>
         </div>
       </footer>
     </div>

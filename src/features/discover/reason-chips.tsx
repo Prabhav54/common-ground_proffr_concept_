@@ -58,7 +58,7 @@ export function ReasonList({ reasons }: { reasons: MatchReason[] }) {
               <>
                 {" "}
                 <a href={r.source} target="_blank" rel="noreferrer" className="text-ink underline decoration-line-strong underline-offset-2 hover:text-accent">
-                  See it
+                  View role
                 </a>
               </>
             )}

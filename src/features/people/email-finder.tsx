@@ -88,7 +88,7 @@ export function EmailFinder({ personId, domain, initial }: { personId: string; d
             <Mail size={14} className="text-accent" />
             Email finder
           </h2>
-          <p className="mt-0.5 text-xs text-muted">How the address would be found. Nothing is ever sent to it.</p>
+          <p className="mt-0.5 text-xs text-muted">Most likely address, ranked by how the company formats email.</p>
         </div>
         {domain && (
           <Button variant="ghost" onClick={() => run({ fresh: true })} disabled={loading} aria-label="Re-check">
@@ -168,7 +168,7 @@ export function EmailFinder({ personId, domain, initial }: { personId: string; d
           <details className="text-[13px]">
             <summary className="cursor-pointer text-muted hover:text-ink">Know a real address at this company?</summary>
             <p className="mt-2 text-xs text-muted">
-              One public address (a blog post, GitHub commit or press release) shows the pattern the company uses. It&apos;s used for this check only and not saved.
+              One known address at the company reveals the format it uses. It isn&apos;t saved.
             </p>
             <div className="mt-2 grid gap-2">
               <Input placeholder="Their name" value={evidence.name} onChange={(e) => setEvidence({ ...evidence, name: e.target.value })} />

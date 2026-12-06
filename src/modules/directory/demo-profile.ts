@@ -7,13 +7,13 @@ import { profileFactsSchema, type ProfileFacts } from "@/types/profile";
  * and the page says so.
  */
 export const DEMO_PROFILE: ProfileFacts = profileFactsSchema.parse({
-  name: "Aarav (example)",
+  name: "Aarav Mehta",
   headline: "Final-year B.Tech, data and product analytics",
   education: [{ institution: "IIT BHU", degree: "B.Tech", field: "Mining Engineering", years: "2023–2027" }],
   experience: [{ company: "Practo", role: "Product Analyst Intern" }],
   skills: ["SQL", "Python", "A/B testing", "dashboards"],
   projects: [{ name: "Quick-commerce delivery time teardown", summary: "Compared promised vs actual delivery times across three quick-commerce apps in Bengaluru." }],
   targetRoles: ["Product Analyst"],
-  preferredSectors: ["Quick Commerce", "AI Apps & B2B SaaS"],
+  preferredSectors: ["Quick Commerce", "AI & SaaS"],
   preferredCities: ["Bengaluru"],
 });

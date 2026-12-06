@@ -4,11 +4,10 @@ import { loadDirectory } from "@/modules/directory";
 
 const PAGES: PaletteItem[] = [
   { kind: "page", label: "People", hint: "Founders ranked by what you share", href: "/discover" },
-  { kind: "page", label: "Startups", hint: "All 250 funded startups, filterable", href: "/database" },
+  { kind: "page", label: "Startups", hint: "Funded Indian startups, filterable", href: "/database" },
   { kind: "page", label: "Review queue", hint: "Read, edit and test-send drafts", href: "/queue" },
   { kind: "page", label: "Outreach", hint: "Sent emails and follow-ups due", href: "/tracker" },
   { kind: "page", label: "Your background", hint: "Resume, college, past work, target role", href: "/onboarding" },
-  { kind: "page", label: "How emails are found", hint: "Patterns, DNS checks and providers", href: "/method" },
 ];
 
 async function paletteItems(): Promise<PaletteItem[]> {

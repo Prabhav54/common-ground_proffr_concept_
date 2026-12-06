@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   applicationName: "Common Ground",
   openGraph: {
     title: "Common Ground",
-    description: "Cold emails to Indian startup founders, with a reason to reply. 250 funded startups, 428 founders, every claim sourced.",
+    description: "Cold emails to Indian startup founders, with a reason to reply. Founders of recently funded Indian startups, ranked by what you share with them.",
     type: "website",
   },
 };

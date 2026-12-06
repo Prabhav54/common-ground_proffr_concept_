@@ -166,7 +166,6 @@ export function DiscoverBoard({
         <TabPill active={tab === "ties"} count={counts.ties} icon={<Sparkles size={14} />} onClick={() => switchTab("ties")}>Shared ties</TabPill>
         <TabPill active={tab === "hiring"} count={counts.hiring} icon={<BriefcaseBusiness size={14} />} onClick={() => switchTab("hiring")}>Hiring now</TabPill>
         <TabPill active={tab === "drafted"} count={counts.drafted} icon={<PenLine size={14} />} onClick={() => switchTab("drafted")}>Contacted</TabPill>
-        <TabPill active={tab === "pending"} count={counts.pending} icon={<Building2 size={14} />} onClick={() => switchTab("pending")}>No founder yet</TabPill>
       </TopBar>
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px]">

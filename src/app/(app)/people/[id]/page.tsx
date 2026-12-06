@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Briefcase, Building2, Calendar, Globe, GraduationCap, Layers, Link2, MapPin, PenLine, Sparkles, Star, Target, Wallet, BriefcaseBusiness } from "lucide-react";
-import { ButtonLink, Chip, Crumbs, Monogram, Fit, Property, SourceLink, TopBar } from "@/components/ui";
+import { Briefcase, Building2, Calendar, Globe, GraduationCap, Layers, MapPin, PenLine, Sparkles, Star, Target, Wallet, BriefcaseBusiness } from "lucide-react";
+import { ButtonLink, Chip, Crumbs, Monogram, Fit, Property, TopBar } from "@/components/ui";
 import { Cover } from "@/components/ui/cover";
 import { getSessionId } from "@/lib/session";
 import { getProfile } from "@/modules/profile";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/people/[id]">): P
   return { title: found ? `${found.person.name}, ${found.company.name}` : "Not found" };
 }
 
-function Missing({ children = "Not found" }: { children?: string }) {
+function Missing({ children = "—" }: { children?: string }) {
   return <span className="text-faint">{children}</span>;
 }
 
@@ -105,13 +105,9 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
                 <Missing />
               )}
             </Property>
-            <Property icon={<Star size={14} />} label="Notable">{person.notable.length ? person.notable.join(" · ") : <Missing>Nothing recorded</Missing>}</Property>
+            <Property icon={<Star size={14} />} label="Notable">{person.notable.length ? person.notable.join(" · ") : <Missing>—</Missing>}</Property>
             <Property icon={<MapPin size={14} />} label="City">{company.city ?? <Missing>Not stated</Missing>}</Property>
-            <Property icon={<Link2 size={14} />} label="Sources">
-              <span className="flex flex-wrap gap-x-3">{person.sources.map((s) => <SourceLink key={s} href={s} />)}</span>
-            </Property>
           </div>
-          <p className="mt-2 text-xs text-faint">Only facts with a public source are recorded. &ldquo;Not found&rdquo; means I couldn&apos;t source it, not that it doesn&apos;t exist.</p>
 
           <div className="mt-6 grid gap-4">
             <Section title="Why you two" icon={<Sparkles size={14} />}>
@@ -127,11 +123,9 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
                 <Property icon={<Calendar size={14} />} label="Announced">{company.roundDate}</Property>
                 <Property icon={<Layers size={14} />} label="Investors">{company.investors || <Missing>Not listed</Missing>}</Property>
                 <Property icon={<Target size={14} />} label="Best-fit role">{company.bestFitRole}</Property>
-                <Property icon={<Globe size={14} />} label="Domain">
+                <Property icon={<Globe size={14} />} label="Website">
                   {company.domain ? (
-                    <span className="font-mono text-xs">
-                      {company.domain} {!company.domainVerified && <Chip tone="warn">unconfirmed</Chip>}
-                    </span>
+                    <a href={`https://${company.domain}`} target="_blank" rel="noreferrer" className="font-mono text-xs hover:text-accent hover:underline">{company.domain}</a>
                   ) : (
                     <Missing />
                   )}
@@ -150,22 +144,6 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
                   </ol>
                 </div>
               )}
-            </Section>
-
-            <Section title="Your angle" icon={<PenLine size={14} />}>
-              <div className="grid gap-3 text-[13px] md:grid-cols-2">
-                <div className="rounded-md border border-line bg-panel p-3">
-                  <div className="mb-1 text-xs font-medium text-muted">Hook from my target list</div>
-                  {company.hook}
-                </div>
-                <div className="rounded-md border border-dashed border-accent/40 bg-accent-soft p-3">
-                  <div className="mb-1 text-xs font-medium text-accent">Work to offer first</div>
-                  {company.teardownIdea}
-                </div>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-x-3">
-                {company.sources.map((s) => <SourceLink key={s} href={s} />)}
-              </div>
             </Section>
           </div>
         </div>

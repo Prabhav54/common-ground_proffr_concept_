@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDownUp, Search, X } from "lucide-react";
-import { Chip, Monogram, SourceLink } from "@/components/ui";
+import { ArrowDownUp, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { Chip, Monogram } from "@/components/ui";
+
+const PAGE_SIZE = 25;
 
 export type StartupRow = {
   id: string;
@@ -17,8 +19,6 @@ export type StartupRow = {
   city: string | null;
   domain: string | null;
   domainVerified: boolean;
-  researched: boolean;
-  source: string | null;
   founders: { id: string; name: string }[];
   careers: { url: string; roles: number } | null;
 };
@@ -36,7 +36,8 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
   const [q, setQ] = useState(initialQuery);
   const [sector, setSector] = useState("");
   const [stage, setStage] = useState("");
-  const [onlyFounders, setOnlyFounders] = useState(false);
+  const [onlyHiring, setOnlyHiring] = useState(false);
+  const [paging, setPaging] = useState({ key: "", page: 0 });
   const [sort, setSort] = useState<Sort>("name");
 
   const sectors = useMemo(() => {
@@ -51,7 +52,7 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
     const out = rows.filter((r) => {
       if (sector && r.sector !== sector) return false;
       if (stage && r.stage !== stage) return false;
-      if (onlyFounders && r.founders.length === 0) return false;
+      if (onlyHiring && !r.careers?.roles) return false;
       if (!words.length) return true;
       const hay = `${r.name} ${r.product} ${r.city ?? ""} ${r.domain ?? ""} ${r.founders.map((f) => f.name).join(" ")}`.toLowerCase();
       return words.every((w) => hay.includes(w));
@@ -63,18 +64,26 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
           ? dateValue(b.roundDate) - dateValue(a.roundDate) || a.name.localeCompare(b.name)
           : a.name.localeCompare(b.name),
     );
-  }, [rows, q, sector, stage, onlyFounders, sort]);
+  }, [rows, q, sector, stage, onlyHiring, sort]);
 
-  const filtered = q || sector || stage || onlyFounders;
+  // Any change to the filters starts from the first page again.
+  const filterKey = [q, sector, stage, onlyHiring, sort].join("|");
+  const page = paging.key === filterKey ? paging.page : 0;
+  const setPage = (next: (p: number) => number) => setPaging({ key: filterKey, page: next(page) });
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  const pageRows = shown.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+
+  const filtered = q || sector || stage || onlyHiring;
 
   return (
     <section className="mt-4">
       <div className="sticky top-12 z-10 -mx-1 flex flex-wrap items-center gap-2 bg-page/90 px-1 py-2 backdrop-blur">
-        <label className="flex h-9 min-w-64 flex-1 items-center gap-2 rounded-md border border-line bg-card px-3 shadow-card focus-within:border-accent">
+        <label className="flex h-9 min-w-0 basis-full flex-1 sm:basis-auto sm:min-w-64 items-center gap-2 rounded-md border border-line bg-card px-3 shadow-card focus-within:border-accent">
           <Search size={14} className="text-faint" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            aria-label="Search startups"
             placeholder="Search name, product, city or founder"
             className="flex-1 bg-transparent text-sm outline-none placeholder:text-faint"
           />
@@ -84,17 +93,18 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
             </button>
           )}
         </label>
-        <select value={stage} onChange={(e) => setStage(e.target.value)} className="h-9 rounded-md border border-line bg-card px-2 text-sm shadow-card">
+        <select aria-label="Stage" value={stage} onChange={(e) => setStage(e.target.value)} className="h-9 rounded-md border border-line bg-card px-2 text-sm shadow-card">
           <option value="">Any stage</option>
           {stages.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
         <button
-          onClick={() => setOnlyFounders((v) => !v)}
-          className={`h-9 rounded-md border px-3 text-sm shadow-card ${onlyFounders ? "border-accent bg-accent-soft text-ink" : "border-line bg-card text-muted hover:text-ink"}`}
+          onClick={() => setOnlyHiring((v) => !v)}
+          aria-pressed={onlyHiring}
+          className={`press h-9 rounded-md border px-3 text-sm shadow-card ${onlyHiring ? "border-accent bg-accent-soft text-ink" : "border-line bg-card text-muted hover:text-ink"}`}
         >
-          With founders
+          Hiring now
         </button>
         <button
           onClick={() => setSort((s) => (s === "name" ? "recent" : s === "recent" ? "founders" : "name"))}
@@ -126,7 +136,7 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
       <div className="overflow-hidden rounded-lg border border-line bg-card shadow-card">
         <div className="flex items-center justify-between border-b border-line bg-panel px-4 py-2 text-xs text-muted">
           <span>
-            Showing <span className="font-mono text-ink">{shown.length}</span> of {rows.length}
+            {shown.length === 0 ? "No results" : <>Showing <span className="font-mono text-ink">{page * PAGE_SIZE + 1}–{Math.min(shown.length, (page + 1) * PAGE_SIZE)}</span> of {shown.length}</>}
           </span>
           {filtered && (
             <button
@@ -134,7 +144,7 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
                 setQ("");
                 setSector("");
                 setStage("");
-                setOnlyFounders(false);
+                setOnlyHiring(false);
               }}
               className="hover:text-accent"
             >
@@ -143,23 +153,26 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
           )}
         </div>
         {shown.length === 0 ? (
-          <div className="px-4 py-16 text-center text-sm text-muted">No startup matches these filters.</div>
+          <div className="px-4 py-16 text-center">
+            <div className="font-display text-2xl">Nothing matches</div>
+            <p className="mt-1 text-sm text-muted">Try a different search, or clear the filters.</p>
+          </div>
         ) : (
-          <table className="w-full text-left">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] text-left">
             <thead className="border-b border-line text-xs text-muted">
               <tr>
                 <th className="px-4 py-2 font-normal">Company</th>
                 <th className="py-2 font-normal">Sector</th>
                 <th className="py-2 font-normal">Round</th>
-                <th className="py-2 font-normal">City</th>
-                <th className="py-2 font-normal">Domain</th>
+                <th className="hidden py-2 font-normal lg:table-cell">City</th>
+                <th className="hidden py-2 font-normal md:table-cell">Website</th>
                 <th className="py-2 font-normal">Founders</th>
-                <th className="py-2 font-normal">Open roles</th>
-                <th className="py-2 pr-4 font-normal">Source</th>
+                <th className="py-2 pr-4 font-normal">Open roles</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {shown.map((c, i) => (
+              {pageRows.map((c, i) => (
                 <tr key={c.id} style={i < 20 ? { animationDelay: `${i * 15}ms` } : undefined} className="row-in group align-top transition-colors hover:bg-panel/70">
                   <td className="px-4 py-2.5">
                     <div className="flex items-start gap-2.5">
@@ -175,25 +188,20 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
                     <span className="font-mono">{c.raise}</span>
                     <div className="text-muted">{c.stageRaw} · {c.roundDate}</div>
                   </td>
-                  <td className="py-2.5 pr-3 text-xs">{c.city ?? <span className="text-faint">—</span>}</td>
-                  <td className="py-2.5 pr-3 font-mono text-xs">
+                  <td className="hidden py-2.5 pr-3 text-xs lg:table-cell">{c.city ?? <span className="text-faint">—</span>}</td>
+                  <td className="hidden py-2.5 pr-3 font-mono text-xs md:table-cell">
                     {c.domain ? (
                       <a href={`https://${c.domain}`} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">{c.domain}</a>
                     ) : (
                       <span className="text-faint">—</span>
                     )}
-                    {c.domain && !c.domainVerified && <Chip tone="warn" className="ml-1">?</Chip>}
                   </td>
                   <td className="py-2.5 pr-3 text-xs">
-                    {c.founders.length === 0 ? (
-                      <span className="text-faint">{c.researched ? "None found" : "Not researched"}</span>
-                    ) : (
-                      c.founders.map((p) => (
-                        <Link key={p.id} href={`/people/${p.id}`} className="block hover:text-accent">{p.name}</Link>
-                      ))
-                    )}
+                    {c.founders.map((p) => (
+                      <Link key={p.id} href={`/people/${p.id}`} className="block hover:text-accent">{p.name}</Link>
+                    ))}
                   </td>
-                  <td className="py-2.5 pr-3 text-xs">
+                  <td className="py-2.5 pr-4 text-xs">
                     {c.careers ? (
                       <a href={c.careers.url} target="_blank" rel="noreferrer" className="hover:text-accent hover:underline">
                         {c.careers.roles ? `${c.careers.roles} listed` : "Careers page"}
@@ -202,11 +210,24 @@ export function StartupTable({ rows, initialQuery = "" }: { rows: StartupRow[]; 
                       <span className="text-faint">—</span>
                     )}
                   </td>
-                  <td className="py-2.5 pr-4">{c.source && <SourceLink href={c.source} />}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
+        )}
+        {pages > 1 && (
+          <nav className="flex items-center justify-between border-t border-line bg-panel px-4 py-2 text-xs text-muted" aria-label="Pages">
+            <button onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} className="press flex items-center gap-1 rounded px-2 py-1 hover:text-ink disabled:opacity-40">
+              <ChevronLeft size={14} /> Previous
+            </button>
+            <span>
+              Page <span className="font-mono text-ink">{page + 1}</span> of {pages}
+            </span>
+            <button onClick={() => setPage((p) => Math.min(pages - 1, p + 1))} disabled={page >= pages - 1} className="press flex items-center gap-1 rounded px-2 py-1 hover:text-ink disabled:opacity-40">
+              Next <ChevronRight size={14} />
+            </button>
+          </nav>
         )}
       </div>
     </section>

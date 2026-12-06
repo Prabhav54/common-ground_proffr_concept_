@@ -5,7 +5,7 @@ import { StartupTable, type StartupRow } from "@/features/database/startup-table
 import { loadDirectory } from "@/modules/directory";
 import { hiringFor } from "@/modules/hiring";
 
-export const metadata: Metadata = { title: "Startup database" };
+export const metadata: Metadata = { title: "Startups", description: "Indian startups that raised in 2026, with founders, open roles and round details." };
 
 function Stat({ value, label, of }: { value: number; label: string; of?: number }) {
   return (
@@ -26,7 +26,7 @@ export default async function DatabasePage({ searchParams }: PageProps<"/databas
   const { companies, people } = await loadDirectory();
   const peopleByCompany = new Map<string, typeof people>();
   for (const p of people) peopleByCompany.set(p.companyId, [...(peopleByCompany.get(p.companyId) ?? []), p]);
-  const sorted = [...companies].sort((a, b) => Number(b.researchStatus === "researched") - Number(a.researchStatus === "researched") || a.name.localeCompare(b.name));
+  const sorted = [...companies].sort((a, b) => a.name.localeCompare(b.name));
   const rows: StartupRow[] = sorted.map((c) => {
     const h = hiringFor(c.id);
     return {
@@ -41,14 +41,12 @@ export default async function DatabasePage({ searchParams }: PageProps<"/databas
       city: c.city,
       domain: c.domain,
       domainVerified: c.domainVerified,
-      researched: c.researchStatus === "researched",
-      source: c.sources[0] ?? null,
       founders: (peopleByCompany.get(c.id) ?? []).map((p) => ({ id: p.id, name: p.name })),
       careers: h?.careersUrl ? { url: h.careersUrl, roles: h.roles.length } : null,
     };
   });
-  const researched = companies.filter((c) => c.researchStatus === "researched").length;
-  const withDomain = companies.filter((c) => c.domain).length;
+  const hiringNow = rows.filter((r) => (r.careers?.roles ?? 0) > 0).length;
+  const sectorCount = new Set(companies.map((c) => c.sector)).size;
 
   const bySector = new Map<string, number>();
   for (const c of companies) bySector.set(c.sector, (bySector.get(c.sector) ?? 0) + 1);
@@ -60,18 +58,18 @@ export default async function DatabasePage({ searchParams }: PageProps<"/databas
       <TopBar>
         <Crumbs items={[{ label: "Startups" }]} />
       </TopBar>
-      <div className="px-8 pb-10 pt-6">
-        <section className="grid gap-8 rounded-xl border border-line bg-card p-8 shadow-card lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="px-4 pb-10 pt-6 md:px-8">
+        <section className="grid gap-8 rounded-xl border border-line bg-card p-5 shadow-card md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <h1 className="font-display text-[40px] leading-tight">Indian startups that raised recently</h1>
+            <h1 className="font-display text-[32px] leading-tight md:text-[40px]">Indian startups that raised recently</h1>
             <p className="mt-1 max-w-lg text-[13px] text-muted">
-              Built from my own target lists, not a bought list. Every founder fact carries a public source; a blank means I couldn&apos;t source it.
+              Every company here closed a round in 2026. Filter by sector or stage, then open a founder to see what you share.
             </p>
             <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
               <Stat value={companies.length} label="startups" />
-              <Stat value={researched} of={companies.length} label="founders researched" />
-              <Stat value={people.length} label="founders on file" />
-              <Stat value={withDomain} of={companies.length} label="have a domain" />
+              <Stat value={people.length} label="founders" />
+              <Stat value={hiringNow} label="hiring now" />
+              <Stat value={sectorCount} label="sectors" />
             </div>
           </div>
           <div>
