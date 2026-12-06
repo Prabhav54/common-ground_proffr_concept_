@@ -7,9 +7,15 @@ export type { CompanyHiring, OpenRole } from "@/types/hiring";
 const file = HiringFileSchema.parse(data);
 const byCompany = new Map(file.companies.map((h) => [h.companyId, h]));
 
+/** Links that aren't a careers page: email addresses, LinkedIn and form builders. */
+const NOT_A_CAREERS_PAGE = /^mailto:|linkedin\.com|forms\.gle|docs\.google\.com\/forms|forms\.office\.com|typeform\.com/i;
+
 /** Result of the last `npx tsx scripts/fetch-hiring.ts` run for one company, if it was checked. */
 export function hiringFor(companyId: string): CompanyHiring | null {
-  return byCompany.get(companyId) ?? null;
+  const h = byCompany.get(companyId);
+  if (!h) return null;
+  if (h.careersUrl && NOT_A_CAREERS_PAGE.test(h.careersUrl)) return { ...h, careersUrl: null, roles: [] };
+  return { ...h, roles: h.roles.filter((r) => !NOT_A_CAREERS_PAGE.test(r.url)) };
 }
 
 export function hiringSummary() {

@@ -18,7 +18,7 @@ const profile = profileFactsSchema.parse({
 const company = (over: Partial<MatchCompany>): MatchCompany => ({
   id: "c",
   name: "Co",
-  sector: "FinTech",
+  sector: "Fintech & Insurance",
   stage: "Seed",
   city: null,
   product: "Lending platform",
@@ -107,7 +107,7 @@ describe("generic institutions", () => {
     const { scoreCandidate, buildContext } = await import("./index");
     const { profileFactsSchema } = await import("@/types/profile");
     const me = profileFactsSchema.parse({ education: [{ institution: "IIT BHU", degree: "B.Tech" }] });
-    const company = { id: "c", name: "C", sector: "Consumer", stage: "Seed", city: null, product: "", hook: "", teardownIdea: "", bestFitRole: "", milestones: [] };
+    const company = { id: "c", name: "C", sector: "Consumer Brands", stage: "Seed", city: null, product: "", hook: "", teardownIdea: "", bestFitRole: "", milestones: [] };
     const founder = { id: "p", companyId: "c", name: "Asha Rao", role: "Founder", education: ["IIT"], priorCompanies: [], notable: [] };
     const r = scoreCandidate(me, company, founder, buildContext(me, [company]));
     expect(r.reasons.some((x) => x.kind === "school")).toBe(false);

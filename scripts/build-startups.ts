@@ -8,7 +8,8 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { companySeedSchema, startupsFileSchema, type CompanySeed, type StageBucket } from "../src/types/startup";
+import { companySeedSchema, startupsFileSchema, type CompanySeed } from "../src/types/startup";
+import { cleanCompany, isListed } from "../src/modules/directory/clean";
 
 type RawListItem = {
   id: string;
@@ -55,18 +56,6 @@ const KNOWN_CITIES = [
   "Bengaluru", "Mumbai", "Gurugram", "Pune", "New Delhi", "Delhi NCR", "Delhi", "Noida",
   "Hyderabad", "Chennai", "Ahmedabad", "Kolkata", "Jaipur", "Chandigarh", "Dehradun",
 ];
-
-function stageBucket(raw: string): StageBucket {
-  const s = raw.toLowerCase();
-  if (s.includes("pre-seed")) return "Pre-Seed";
-  if (s.includes("pre-series a")) return "Pre-Series A";
-  if (s.includes("pre-series b")) return "Series A";
-  if (s.startsWith("seed")) return "Seed";
-  if (s.includes("series a")) return "Series A";
-  if (s.includes("series b")) return "Series B";
-  if (/series [c-z]/.test(s)) return "Series C+";
-  return "Other";
-}
 
 function cityFrom(hq: string): string | null {
   if (hq.toLowerCase().startsWith("not stated")) return null;
@@ -117,14 +106,13 @@ function build(): CompanySeed[] {
 
     const sources = [item.src, ...(r?.companySrc ?? [])].filter((u, i, a) => a.indexOf(u) === i);
 
-    out.push(
-      companySeedSchema.parse({
+    const row = {
         id: item.id,
         name: item.name,
         domain: r?.domain ?? domains[item.id] ?? null,
         domainVerified: r?.domain ? r.domainVerified : Boolean(domains[item.id]),
         sector: item.sector,
-        stage: stageBucket(item.stage),
+        stage: item.stage,
         stageRaw: item.stage,
         raise: item.raise,
         roundDate: item.date,
@@ -143,8 +131,9 @@ function build(): CompanySeed[] {
         sources,
         researchStatus: people.length > 0 ? "researched" : "pending",
         people,
-      }),
-    );
+    };
+    // Only real startups with founders on file and a 2026 round make it into the product, normalised.
+    if (isListed(row)) out.push(companySeedSchema.parse(cleanCompany(row)));
   }
 
   for (const id of research.keys()) {

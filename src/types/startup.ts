@@ -7,21 +7,22 @@ export const STAGE_BUCKETS = [
   "Series A",
   "Series B",
   "Series C+",
+  "Growth",
+  "Strategic",
   "Other",
+  "Undisclosed",
 ] as const;
 export type StageBucket = (typeof STAGE_BUCKETS)[number];
 
 export const SECTORS = [
-  "AI Apps & B2B SaaS",
-  "AI Infrastructure",
+  "AI & SaaS",
+  "AI & Deep Tech",
+  "Fintech & Insurance",
+  "Health",
   "Quick Commerce",
-  "FinTech",
-  "Insurance",
-  "Health Tech",
-  "Logistics",
-  "eCommerce",
-  "Consumer",
+  "Consumer Brands",
   "Consumer Apps & Gaming",
+  "Logistics & Mobility",
   "Climate & Industrial",
 ] as const;
 export type Sector = (typeof SECTORS)[number];

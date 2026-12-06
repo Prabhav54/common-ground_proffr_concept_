@@ -96,16 +96,14 @@ export const SKILLS: string[] = [
 /** Words that tie a person's own work to a sector, used for "you've built in this space" reasons. */
 export const SECTOR_KEYWORDS: Record<string, string[]> = {
   "Quick Commerce": ["quick-commerce", "quick commerce", "q-commerce", "dark store", "blinkit", "zepto", "instamart", "10-minute", "delivery"],
-  FinTech: ["upi", "payments", "npci", "lending", "credit", "fintech", "bank", "trading", "stock"],
-  Insurance: ["insurance", "claims", "underwriting", "parametric", "weather"],
-  "Health Tech": ["drug", "chembl", "clinical", "health", "patient", "medical", "molecule"],
-  "Climate & Industrial": ["air quality", "aqi", "climate", "emissions", "weather", "water", "energy", "ev"],
-  Logistics: ["logistics", "freight", "fleet", "route", "supply chain", "warehouse"],
-  eCommerce: ["e-commerce", "ecommerce", "price", "listings", "catalog", "d2c", "store pages"],
-  Consumer: ["consumer", "d2c", "brand", "app reviews", "reviews"],
-  "Consumer Apps & Gaming": ["app reviews", "play store", "gaming", "consumer app", "retention"],
-  "AI Apps & B2B SaaS": ["llm", "saas", "automation", "nlp", "machine learning"],
-  "AI Infrastructure": ["llm", "inference", "gpu", "model serving", "satellite", "embeddings", "hnsw"],
+  "Fintech & Insurance": ["upi", "payments", "npci", "lending", "credit", "fintech", "bank", "trading", "stock", "insurance", "claims", "underwriting"],
+  Health: ["drug", "chembl", "clinical", "health", "patient", "medical", "molecule"],
+  "Climate & Industrial": ["air quality", "aqi", "climate", "emissions", "weather", "water", "energy", "manufacturing", "robotics"],
+  "Logistics & Mobility": ["logistics", "freight", "fleet", "route", "supply chain", "warehouse", "ev", "mobility"],
+  "Consumer Brands": ["e-commerce", "ecommerce", "d2c", "brand", "catalog", "store pages", "consumer"],
+  "Consumer Apps & Gaming": ["app reviews", "play store", "gaming", "consumer app", "retention", "edtech"],
+  "AI & SaaS": ["llm", "saas", "automation", "nlp", "machine learning", "agents"],
+  "AI & Deep Tech": ["llm", "inference", "gpu", "model serving", "satellite", "embeddings", "semiconductor", "hardware"],
 };
 
 export const ROLE_FAMILIES: Record<string, string[]> = {
