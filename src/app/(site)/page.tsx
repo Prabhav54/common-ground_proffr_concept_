@@ -273,6 +273,7 @@ export default async function Landing() {
           <nav className="flex gap-5">
             <Link href="/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/terms" className="hover:text-ink">Terms</Link>
+            <a href="https://github.com/Prabhav54/common-ground_proffr_concept_" target="_blank" rel="noreferrer" className="hover:text-ink">Source code</a>
           </nav>
         </div>
       </footer>

@@ -4,7 +4,7 @@ Methodology · Prabhav Khare · December 2026
 
 App: https://getcommonground.vercel.app · Code: https://github.com/Prabhav54/common-ground_proffr_concept_
 
-220 Indian startups that raised in 2026, with 416 founders. I started with 250: 153 from target lists I built for my own internship search, 8 from my outreach tracker and 89 from October and November funding news (Inc42, Entrackr, YourStory). I kept the ones whose founders I could research from public pages and whose last round was in 2026. To find a founder's email, the app tries the usual address patterns, checks that the company's domain accepts mail, reads the mail provider and flags catch-all risk. One real address from the company fixes the pattern. 404 of the 428 founders I researched get a guess on a domain that accepts mail. Cost per 1,000 founders: close to ₹0 as built, or ₹2,200 to ₹3,300 with a paid finder.
+220 Indian startups that raised in 2026, with 416 founders. I started with 250: 153 from target lists I built for my own internship search, 8 from my outreach tracker and 89 from October and November funding news (Inc42, Entrackr, YourStory). I kept the ones whose founders I could research from public pages and whose last round was in 2026. To find a founder's email, the app tries the usual address patterns, checks that the company's domain accepts mail, reads the mail provider and flags catch-all risk. One real address from the company fixes the pattern. 392 of the 416 founders get a guess on a domain that accepts mail. Cost per 1,000 founders: close to ₹0 as built, or ₹2,200 to ₹3,300 with a paid finder.
 
 ## 1. Approach
 
@@ -27,12 +27,12 @@ Open roles come from each company's careers page, after checking robots.txt, or 
 ## 3. Email-finding method
 
 1. Guess the address. Try first, first.last, firstlast, flast, f.last and a few others, ranked by how common they are at small Indian startups. The ranking is my own judgement, not measured data.
-2. Check the domain. Look up its MX records, falling back to DNS over HTTPS when DNS is blocked. A domain can accept mail, have no mail server, or say outright that it takes no mail.
+2. Check the domain. Look up its MX records, falling back to DNS over HTTPS when DNS is blocked. A domain can accept mail, have no mail server, or publish a Null MX record (RFC 7505) refusing mail.
 3. Read the provider. Microsoft 365 often accepts any address, so a check there proves little. Google usually answers honestly.
 4. Use real evidence. One real address from the company (a blog post, a GitHub commit, a press release) shows its pattern. That guess goes to 90% confidence and the rest drop to 5%.
 5. Check the inbox (optional). A script asks the mail server whether the address exists and stops before sending anything. It needs port 25, which Vercel and home connections block, so it runs from a small VPS.
 
-On the real sample of 428 founders and 223 domains: 214 domains accept mail, 8 have no mail server and 1 refuses all mail. 170 use Google Workspace, 26 Microsoft 365 and 8 Zoho. 404 founders get a guess on a working domain. That proves the domain takes mail, not that the inbox exists. I haven't measured a hit rate yet; checking 20 guesses against public addresses is next.
+Across the final 220 startups (416 founders, 218 company domains): 208 domains accept mail, 8 have no mail server, 1 refuses all mail and 1 doesn't resolve. 164 use Google Workspace, 26 Microsoft 365, 8 Zoho and 10 something else. 392 founders get a guess on a domain that accepts mail. That proves the domain takes mail, not that the inbox exists. I haven't measured a hit rate yet; checking 20 guesses against public addresses is next.
 
 | Route | Cost per 1,000 founders |
 |---|---|
@@ -66,21 +66,39 @@ The email opens with the strongest shared fact, mentions the company's recent ro
 
 ## 5. Tools and AI used
 
-The product has no hosted AI. The resume parser, ranking and writer are rule based, so they're free, fast and give the same answer every time. If you run an open-source model locally (Qwen 2.5 7B through Ollama), it can rewrite the draft, and the rewrite is kept only if it passes the same checker.
+The product doesn't call any hosted AI. Reading the resume, scoring founders and writing the draft are rule based. That keeps them instant and free, and they can't make up a claim.
 
-I used Claude Code as a pair programmer for scaffolding, tests and refactors, and reviewed each change before keeping it. For founder research I used web search (Parallel, through Composio) to find pages, and recorded only what those pages said. I planned to use Crustdata for enrichment, but the account had no credits. Everything else is free: Next.js, Drizzle, Turso, unpdf, Zod, Vitest, Cloudflare DNS and Vercel's free tier.
+A local open-source model (Qwen 2.5 7B through Ollama) is optional. If it's running, it rewrites the draft's tone, and the rewrite is kept only if it passes the same claim checker.
+
+While building, I used Claude Code to help write code and tests, and reviewed each change before keeping it. For founder research I used web search (Parallel, through Composio) to find public pages and noted only what they said. I planned to use Crustdata for enrichment, but the account had no credits.
+
+Free tools: Next.js, Drizzle, Turso, unpdf, Zod, Vitest, Cloudflare DNS and Vercel.
 
 ## 6. Tech stack and architecture
 
-Next.js with TypeScript and Tailwind on Vercel. The database is SQLite through libSQL: a local file in development, Turso in production. All logic sits in plain TypeScript modules with their own tests (resume parsing, matching, email finding, email writing, tracking, accounts, Gmail). Routes only validate input, call a module and return JSON, so the logic can move to a background worker without changes.
+Next.js and TypeScript, deployed on Vercel. The database is SQLite through libSQL: a local file in development and Turso in production.
 
-The flow: resume PDF, then facts you can edit, then ranked founders, then a draft, the claim checker, a send guard, Gmail, and a tracker row with a follow-up date. Signing in with Google is optional. Signed in, the app sends through Gmail with send-only access, so it can't read your inbox, and tokens are encrypted before they're stored. Without signing in, each email opens in Gmail ready to send. During the assignment I only sent test emails to myself.
+`Resume PDF → Editable Facts → Rule-Based Scorer → Grounded Draft → Claim Checker → Send Guard → Gmail / Tracker`
 
-I picked this stack because one person can run it for free, SQLite is enough for this much data, and keeping logic out of React keeps it testable.
+The logic lives in src/modules, one folder per job, each with its own tests: profile, matching, email-generator, email-verifier, outreach, queue, hiring, directory, accounts and gmail. Pages and API routes only check the input and call these modules.
+
+Signing in with Google is optional. Signed in, emails go through Gmail with send-only access, and tokens are stored encrypted. Without signing in, each email opens in Gmail ready to send. During the assignment I only sent test emails to myself.
+
+I chose this stack because it runs for free, one person can maintain it, and SQLite is enough for this much data.
 
 ## 7. Costs
 
-Running it today costs nothing: Vercel and Turso free tiers, free DNS lookups, no paid APIs. At 10,000 users, hosting and the database would still cost a few thousand rupees a month. The real cost at scale is founder data and verification: ₹350 to ₹800 per 1,000 addresses to verify, and research time per company, which is what the funding-news pipeline in section 9 cuts.
+Running it today costs nothing: Vercel and Turso free tiers, free DNS lookups and no paid APIs. As it grows, the cost follows the size of the founder database more than the number of users, because email checks are cached and shared. The real cost is keeping founder data fresh.
+
+| Monthly cost | Current MVP | 1,000 users | 10,000 users |
+|---|---|---|---|
+| Hosting (Vercel) | ₹0 (Hobby) | ₹1,800 (Pro) | ₹4,500 (Pro + usage) |
+| Database | ₹0 (Turso free) | ₹450 (Turso) | ₹2,200 (Postgres) |
+| Email verification (₹350 to ₹800 per 1k) | ₹0 (DNS only) | ₹1,800 to ₹4,000 (5k founders) | ₹7,000 to ₹16,000 (20k founders) |
+| Founder data refresh | Manual | ₹500 (scheduled jobs) | ₹2,000 (worker server) |
+| Total | ₹0 | About ₹4,500 to ₹7,000 | About ₹16,000 to ₹25,000 |
+
+_Estimates at ₹88 to the dollar, assuming the founder database grows to about 5,000 and 20,000 founders, each re-verified once a month._
 
 ## 8. Limitations and trade-offs
 
@@ -98,10 +116,10 @@ Running it today costs nothing: Vercel and Turso free tiers, free DNS lookups, n
 3. Follow-ups that stop on a reply. Two nudges at most, cancelled when the founder answers.
 4. Learn from replies. Record which reasons led to replies and re-weight the ranking per user. Published reply-rate benchmarks disagree by about ten times, so I'd trust tests on our own sends.
 5. Proof of work in the email. Attach a one-page teardown of the founder's product built from public reviews, so the email gives something before it asks.
-6. Measured email patterns and send limits. Every reply and bounce updates the pattern odds, and a daily cap keeps users well under Gmail's spam limits.
+6. Measured email patterns and send limits. Every reply and bounce updates the pattern odds, and a daily cap keeps users well under the spam limits in Google's email sender guidelines.
 
 To scale it, I'd move research and enrichment into background workers, switch to Postgres with pgvector, cache DNS results and rate-limit Gmail per user. I'd track two numbers: replies and interviews per ten emails.
 
 As the product owner, I'd keep it narrow: students and early-career people writing to Indian startups, with interviews per ten emails as the main metric. The next side to build is the founder's: a ranked list of the people who wrote in, each with the reason they fit. That's where it meets what Proofr does, helping startups hire from a community.
 
-_References: Carbonell and Goldstein, The Use of MMR (SIGIR 1998); Google, Email sender guidelines; Jobright, Job referrals; TalentCLEF 2026 system papers (CEUR-WS Vol. 4283); Revelio Labs, Startups are hiring less and raising more (2025)._
+_References: Carbonell and Goldstein, The Use of MMR, Diversity-Based Reranking (SIGIR 1998); Google, Email sender guidelines; Jobright, Job referrals._

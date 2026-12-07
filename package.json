@@ -40,5 +40,10 @@
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Prabhav54/common-ground_proffr_concept_.git"
+  },
+  "homepage": "https://getcommonground.vercel.app"
 }

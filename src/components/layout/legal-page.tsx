@@ -23,6 +23,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
           <span>© 2026 Common Ground</span>
           <Link href="/privacy" className="hover:text-ink">Privacy</Link>
           <Link href="/terms" className="hover:text-ink">Terms</Link>
+            <a href="https://github.com/Prabhav54/common-ground_proffr_concept_" target="_blank" rel="noreferrer" className="hover:text-ink">Source code</a>
         </div>
       </footer>
     </div>
