@@ -2,7 +2,7 @@
 
 Methodology · Prabhav Khare · December 2026
 
-App: https://getcommonground.vercel.app · Code: https://github.com/Prabhav54/founder-outreach
+App: https://getcommonground.vercel.app · Code: https://github.com/Prabhav54/common-ground_proffr_concept_
 
 220 Indian startups that raised in 2026, with 416 founders. I started with 250: 153 from target lists I built for my own internship search, 8 from my outreach tracker and 89 from October and November funding news (Inc42, Entrackr, YourStory). I kept the ones whose founders I could research from public pages and whose last round was in 2026. To find a founder's email, the app tries the usual address patterns, checks that the company's domain accepts mail, reads the mail provider and flags catch-all risk. One real address from the company fixes the pattern. 404 of the 428 founders I researched get a guess on a domain that accepts mail. Cost per 1,000 founders: close to ₹0 as built, or ₹2,200 to ₹3,300 with a paid finder.
 

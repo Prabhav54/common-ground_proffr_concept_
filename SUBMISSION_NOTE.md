@@ -1,6 +1,6 @@
 # Submission note
 
-**Links:** app https://getcommonground.vercel.app · code https://github.com/Prabhav54/founder-outreach · methodology `[ME: Google Doc URL]`
+**Links:** app https://getcommonground.vercel.app · code https://github.com/Prabhav54/common-ground_proffr_concept_ · methodology `[ME: Google Doc URL]`
 
 **Database.** 250 Indian startups that raised between April and November 2026: three target lists and the outreach dashboard I made for my own job search, plus 89 from October–November funding roundups. For 226 of them I researched the founders: 428 people, with education, prior companies and notable facts, and every fact linked to a public source. Domains were confirmed with DNS. Nothing was scraped from sites that forbid it; LinkedIn was not used. Careers pages were read where robots.txt allows: 12 startups list 89 open roles, which feed ranking ("hiring for the role you want") and the email's ask. The app lists the 220 of these that have researched founders and a 2026 round (416 founders); the rest are left out rather than shown half-empty.
 

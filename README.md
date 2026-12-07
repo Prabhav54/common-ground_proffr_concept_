@@ -5,7 +5,7 @@ Find Indian startup founders you have a real connection with, and write them a s
 You add your resume and say what you want. The app ranks founders of recently funded startups by actual overlap with you, with the evidence behind every score. You open a founder, write or edit a draft, and send it from your own Gmail after confirming the address. Drafts only say what your profile backs up: a checker flags any name, number or offered piece of work that isn't in your profile, and an open role is named only when the company actually lists it.
 
 - Live: https://getcommonground.vercel.app
-- Code: https://github.com/Prabhav54/founder-outreach
+- Code: https://github.com/Prabhav54/common-ground_proffr_concept_
 - Methodology doc: `[ME: add public Google Doc link]`
 
 ## What's in it
