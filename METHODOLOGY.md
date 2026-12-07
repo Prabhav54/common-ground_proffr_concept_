@@ -1,120 +1,123 @@
 # Common Ground: methodology
 
-Draft for the public Google Doc. The headings are the nine the brief asks for, in order. Lines marked `[ME: …]` are mine to fill in or confirm before publishing.
+Live app: https://getcommonground.vercel.app · Code: https://github.com/Prabhav54/founder-outreach
+
+**At a glance (database and founder emails).** 220 Indian startups that raised in 2026, with 416 founders. I started from 250 companies: 153 from target lists I built for my own internship search, 8 from my outreach tracker and 89 from October and November 2026 funding coverage (Inc42, Entrackr, YourStory, press releases). I kept the ones whose founders I could research from public pages and whose last round was in 2026. To find a founder's email, the app generates the usual address patterns, checks that the company domain accepts mail (MX lookup), identifies the mail provider and flags catch-all risk. One real address from the company pins the pattern. 404 of the 428 researched founders get a best guess on a domain that accepts mail. A mailbox-level SMTP check exists as a script. Cost: about $0 per 1,000 founders the way I built it, or $25 to $40 per 1,000 with a paid finder.
 
 ## 1. Approach
 
-The problem with cold emails to founders isn't writing them. It's that most say nothing the founder can check. So I built the tool around one rule: every claim in an email must trace back to a fact, and every fact must trace back to either my resume or a public source.
+Most cold emails to founders fail because they say nothing the founder can check or care about. I set one rule and built around it: every line in an email must trace back to a fact in the sender's resume or a public fact about the founder.
 
-That rule decided the rest:
+That rule shaped each part:
 
-- **Ranking** is a sum of explainable overlaps (same school, same employer, work in their space, the role I want, an open role on their careers page, sector, stage, city), so the reason a person is ranked high is also the opening line of the email.
-- **Writing** starts from a template filled with those facts, not from a free-form model, so it can't invent a mutual friend or a funding figure.
-- **Email finding** is shown as a method with its confidence, not as a magic answer.
-- **Sending** happens from the user's own Gmail, only after they review the draft and confirm the recipient.
+- The ranking adds up overlaps you can name (same college, same past employer, your work in their space, an open role that fits), so the reason someone ranks high is also the first line of the email.
+- The writer fills a template from those facts instead of free-generating, so it cannot invent a mutual friend, a number or a project.
+- A checker reads the final draft, including your own edits, and flags any name, number or offer your profile doesn't back.
+- Email finding shows its confidence instead of a fake "verified" badge.
+- Sending goes from your own Gmail, one email at a time, after you read it.
 
-`[ME: one or two lines on why this matters to you personally, e.g. how you've been doing outreach for your own search]`
+From the brief I built the five screens it asks for (background, ranked people, profile, review and send, tracking), then spent the remaining time on what decides whether a founder replies: who you pick, why now, and whether the email is true. `[ME: one or two lines on why this matters to you, e.g. your own outreach this year]`
 
 ## 2. Data sourcing
 
-**Companies (220 listed).** The raw set has 250 rows. 153 come from three target lists I built for my own internship search: Indian startups that raised mostly between April and October 2026, each with round, amount, investors, product, a best-fit role and a teardown idea. I merged the three lists, de-duplicated by company (215 rows became 153), bucketed stages and normalised cities. The build script is `scripts/build-startups.ts`, and the merged file is validated with Zod before seeding. Eight more (Cent, RevRag AI, Beco, Clinikally, Ownly, Peakflo, Third Wave Coffee, Weekday) come from my own outreach dashboard and live in a separate source file so their origin stays visible. The last 89 come from October–November 2026 funding coverage (Inc42 weekly funding reports, Entrackr, YourStory, company press releases); each row keeps the deal URL it came from. The build then keeps only startups whose founders are researched and whose last round is in 2026, and drops two that aren't startups (a restaurant and a rental platform). That leaves 220. It also maps stages to one list, converts every amount to ₹ crore (USD at ₹88 per $1), maps sectors to nine categories and rewrites each description as one line (`src/modules/directory/clean.ts`).
+I wanted startups I would actually apply to, so I began with my own target lists: Indian startups that raised between April and October 2026, each with round, investors, product, a role that would fit me and an idea for a teardown I could send. `[ME: one line on how you chose them: sectors, stage, what made you want to work there]` I added 89 companies from October and November 2026 funding reports so the set covers the latest rounds.
 
-**Founders (416 across the 220 listed companies; 428 researched in total).** These were researched from public pages, using web search (Parallel, through Composio) to find them and reading the pages themselves: company "about" pages, funding announcements in Indian startup media, incubator and investor portfolio pages, and university pages. For each person I recorded name, role, education, prior companies and notable facts, with at least one source URL. If I couldn't find something, it stays empty. The UI says "not found", never "none".
+For each company I researched founders from public pages: the company site, funding announcements, incubator and investor pages. I recorded name, role, education, past companies and notable facts, each with a source URL. Anything I couldn't find stays empty. I didn't scrape LinkedIn or any site whose terms forbid it, and I used no paid enrichment.
 
-**Domains.** I checked each with DNS-over-HTTPS. Several obvious guesses turned out to belong to unrelated businesses (for example, `oorjaa.in` is a lighting company and `homerun.co` is an HR tool), so I corrected them from the company's own site. Three domains I couldn't confirm are flagged in the UI.
+A build script merges the sources, removes duplicates, validates every row and cleans it: one list of stages, amounts in ₹ crore (dollars converted at ₹88), nine sectors and a one-line description per company. It drops companies without researched founders, rounds before 2026 and two businesses that aren't startups. That leaves 220 startups and 416 founders.
 
-**Open roles.** `scripts/fetch-hiring.ts` reads each researched company's homepage and the careers page it links to, after checking robots.txt, and lists roles from a job board's public postings API when the site links one (Lever, Greenhouse, Ashby, Workable; a slug is never guessed). Otherwise it reads short role titles from the careers page HTML. Of 70 domains, 12 list readable roles (89 in total), 21 more have a careers page that needs JavaScript, 5 disallow crawling and 31 have no careers link. One board returned 1,361 roles: that was Weekday, a hiring marketplace, so boards over 150 roles are treated as not the company's own.
-
-**What I did not do.** I didn't scrape LinkedIn or any site whose terms forbid it, and I didn't use paid enrichment APIs. I meant to use Crustdata for enrichment, but the account had no credits, so every fact here comes from open pages. That limits depth: of the 416 listed founders, 323 have no prior-company data I could source publicly, and 363 have no education on record. Company websites missing from the news coverage were found by search and recorded in `data/source/domains.json`. Fewer known schools and employers means fewer "same college" and "same employer" matches, so most ranking leans on your work and preferences. `[ME: confirm this matches how you sourced the target lists]`
+Open roles come from each company's careers page, after checking robots.txt, or from a job board's public API (Lever, Greenhouse, Ashby, Workable). Of 70 domains, 12 list readable roles (89 in total), 21 need JavaScript, 5 disallow crawling and 31 have no careers link. One board returned 1,361 roles. That was a hiring marketplace, not the company, so boards above 150 roles are ignored.
 
 ## 3. Email-finding method
 
-For a founder at a company domain:
+1. Patterns. Generate `first`, `first.last`, `firstlast`, `flast`, `f.last`, `firstl`, `first_last` and `last`, each with a prior. `first@` is the most common at small Indian startups in the addresses I've seen. These priors are my assumption, not a measured dataset.
+2. Domain check. Look up MX records through the system resolver, falling back to DNS over HTTPS when port 53 is blocked. Outcomes: MX found, A record only, null MX (accepts no mail) or no domain.
+3. Provider and risk. The MX host names the provider. Microsoft 365 tenants often accept any recipient, so a probe there proves little; Google usually answers honestly.
+4. Evidence. One real address at the company (a blog post, a GitHub commit, a press release) shows the pattern. The matching guess goes to 90 confidence and the rest drop to 5.
+5. Mailbox probe. A script asks the mail server whether the address and a random address exist, and stops before sending anything. If both are accepted, the domain is catch-all and the result is "unknown". It needs outbound port 25, which Vercel and most home connections block, so it runs from a small VPS.
 
-1. **Patterns.** Generate the usual local parts (`first`, `first.last`, `firstlast`, `flast`, `f.last`, `firstl`, `first_last`, `last`), each with a prior. The priors are my working assumption from public addresses at small Indian startups, where `first@` is the most common. They are not a measured dataset.
-2. **Domain check.** Look up MX records. The system resolver is tried first; if port 53 is blocked, it falls back to DNS-over-HTTPS (Cloudflare), which sends only the domain name. Outcomes: MX found, A record only, null MX (RFC 7505: the domain accepts no mail), or no such domain.
-3. **Provider and risk.** The MX host identifies the provider (Google Workspace, Microsoft 365, Zoho, forwarders, shared hosting). Microsoft 365 tenants often accept any recipient (catch-all), so a mailbox probe there proves little. Google usually answers honestly.
-4. **Evidence.** One real address at the company, from a blog post, GitHub commit, press release or podcast notes, tells you the pattern. When the user supplies one, the matching guess goes to 90 confidence and the others drop to 5.
-5. **Mailbox probe (optional).** `scripts/smtp-probe.ts` connects to the MX on port 25 and asks `RCPT TO` for the address and for a random address at the same domain. It stops before `DATA`, so nothing is sent. If both are accepted, the domain is catch-all and the result is "unknown". This needs outbound port 25, which Vercel and most home ISPs block, so it is a local or VPS script, not a feature of the hosted app.
+Results on the real sample (428 researched founders, 223 domains): 214 domains have MX records, 8 have only an A record and 1 publishes a null MX. Providers: 170 Google Workspace, 26 Microsoft 365, 8 Zoho, 10 other. 404 founders get a best guess on a domain that accepts mail. That proves the domain takes mail, not that the mailbox exists. `[ME: if you check 10 to 20 guesses against public addresses, add the hit rate here]`
 
-**Results on the real sample** (`data/email-verification-report.json`, run over all 428 researched founders and 223 domains, before the listing filter above):
-
-| | |
-| --- | --- |
-| Domains with MX | 214 |
-| A record only | 8 |
-| Null MX | 1 |
-| Google Workspace / Microsoft 365 / Zoho / other | 170 / 26 / 8 / 10 |
-| Founders with a best guess on a mail-accepting domain | 404 of 428 |
-
-"MX verified" here means the domain takes mail, not that the mailbox exists. `[ME: if you test a few guesses by sending to yourself from a VPS, or confirm patterns from public addresses, add the hit rate here; that is the number reviewers will care about]`
+Cost per 1,000 founders: about $0 for this pipeline; about $5 a month for a VPS to add SMTP probing; about $25 to find and $37 to find and verify with Hunter's Starter plan (about $49 a month for 2,000 credits); $4 to $9 for verification alone with MillionVerifier, NeverBounce or ZeroBounce. `[ME: re-check these prices]` Founder research costs far more than email finding. It took me about `[ME]` minutes per company.
 
 ## 4. Matching and personalisation
 
-**Matching.** This is deterministic and explainable. Points per signal add up to 100:
+Every founder gets points for overlaps with you, and the score is the sum. Each point shows up in the UI as a chip with its evidence, so no part of a score is hidden.
 
-| Signal | Points | Example evidence shown |
+| Signal | Points | Rule |
 | --- | --- | --- |
-| Same school | 25 | "You: B.Tech at IIT Guwahati. Sudarshan also studied there." |
-| Same school network (IIT↔IIT, IIM↔IIM) | 8 | |
-| Same prior employer | 20 | names normalised ("Flipkart (VP)" = "Flipkart") |
-| Your work in their space | 15 | a project or job mentioning a sector keyword |
-| Role you want | 12 | the roles you pick (or type) vs the company's best-fit role |
-| Open role that fits | 10 (6 if only the head noun matches) | "Runable's careers page lists \"Product Designer\"", with a link to the posting |
-| Preferred sector / stage / city | 5 / 3 / 3 | |
-| Text similarity | up to 7 | TF-IDF cosine between resume and company text, with the shared terms shown |
+| Same college | 25 | exact campus; "IIT" alone counts only as the same network (8) |
+| Same past employer | 20 | names normalised, so "Flipkart (VP)" matches "Flipkart" |
+| Your work in their space | 15 | one specific word (UPI, dark store, LLM) or two common ones (delivery, stock) in your projects or jobs |
+| Role you want | 12 | the role you picked against the role the company most likely needs |
+| Open role that fits | 10 | a listed opening close to your target role, linked to the posting |
+| Raised recently | 5 | round in the last two months (3 within four months), when teams hire most |
+| Sector, stage, city you chose | 4, 2, 2 | your stated preferences |
+| Shared skills | up to 5 | TF-IDF similarity between your resume and what the company does, shown only when the shared words are real skills or domain terms |
 
-"IIT" or "NIT" on its own names a family, not a campus, so it only ever counts as the same network, never the same school. A founder with no overlap scores 0 and the UI says so. Because few people share everything, the UI shows the score as a five-bar meter with a word (Strong, Good, Fair, Light) instead of a bare "32/100". On my own resume nobody shares my school (no NIT Rourkela founders in the set), so my top matches are driven by sector work and role fit. I'd rather show that honestly than inflate it.
+Three rules keep the list reliable:
 
-**Review at speed.** You can tick founders (or take the top 10) and draft all their emails at once. Drafts land in a review queue that works like an inbox: edit the address and the email in place, send a test to yourself or send for real, skip or discard, with the founder's background and open roles beside the email. A batch never overwrites a draft you have edited and skips anyone already contacted.
+- Weak evidence doesn't count. A project that mentions "stock" once is not fintech experience, so common words need a second hit. Filler words like "research" or "intern" are never shown as shared terms, and the comparison uses what the company does, not my research notes.
+- The right person first. For engineering and data roles the CTO ranks first within a company; for other roles, the CEO.
+- Variety at the top. A second founder from the same startup drops a few places, a light version of maximal marginal relevance re-ranking (Carbonell and Goldstein, 1998), so the top ten covers ten companies instead of three.
 
-**Personalisation.** The draft opens with the strongest shared fact (school, then employer, then my most relevant project), references the company's most recent milestone if it's from this year or last, offers to walk the founder through the user's most relevant project, and ends with one specific ask. An opening is named in the subject or ask only when the company's careers page lists that role; otherwise the email is general. Drafts stay under 130 words. A grounding check flags any proper noun or number in the subject or body that isn't in the listed facts, and any offer or claim of work the user's profile doesn't contain, for both model rewrites and the user's own edits. A rewrite that fails is discarded.
+Few founders share a college or employer with any one student, so the score is shown as a five-bar meter with a word (Strong, Good, Fair, Light), and a founder with no overlap scores zero instead of a guessed number. `[ME: one line on what your own top matches look like, e.g. "On my resume nobody shares NIT Rourkela, so my top matches come from sector work and role fit."]`
+
+Personalisation. The email opens with the strongest shared fact, mentions the company's latest round if it's recent, offers to walk the founder through your most relevant project and ends with one ask. It names an opening only when the careers page lists that role; otherwise it's a general note. Drafts stay under 130 words. Before sending, a checker flags any name, number or offer the profile doesn't support, in both the generated text and your edits.
 
 ## 5. Tools and AI used
 
-- **In the product:** no hosted AI. The parser, matcher and writer are rule-based. Optionally, a local open-source model through Ollama (`qwen2.5:7b-instruct` by default) rewrites the template; its output is accepted only if it passes the grounding check and the word limit.
-- **Libraries:** Next.js, Drizzle ORM, libSQL/Turso, unpdf (PDF text), Zod, Vitest, lucide-react. Google sign-in (OAuth 2.0 with PKCE) and Gmail sending are written directly against Google's endpoints with Web Crypto, so no auth or mail library.
-- **While building:** I used Claude Code as a coding assistant for scaffolding, tests and some of the founder research lookups. I reviewed the output and kept only facts with a source. `[ME: say this in your own words and how you checked its work]`
+The product has no hosted AI. The resume parser, ranking and writer are rule based, so they're free, fast and give the same answer twice. An open-source model (Qwen 2.5 7B through Ollama) can rewrite the draft when run locally; its rewrite is kept only if it passes the same checker and word limit.
+
+While building, I used Claude Code for scaffolding, tests and refactors, and web search (Parallel, through Composio) to find public pages for founder research. I planned to use Crustdata for enrichment, but the account had no credits, so every fact comes from open pages. `[ME: in your own words, how you checked the AI's work]`
+
+Free tools: Next.js, Drizzle ORM, libSQL and Turso, unpdf for PDF text, Zod, Vitest, Cloudflare DNS over HTTPS, Vercel's free tier.
 
 ## 6. Tech stack and architecture
 
-Next.js App Router with TypeScript and Tailwind, deployed on Vercel. The database is SQLite via libSQL: a local file in development and Turso in production, with one schema and migrations through Drizzle.
+Next.js (App Router) with TypeScript and Tailwind, deployed on Vercel. SQLite via libSQL: a local file in development and Turso in production, with Drizzle migrations.
 
-The logic lives in `src/modules/*` as plain TypeScript with no React, each module with its own tests: profile, matching, email-verifier, email-generator, outreach, directory, accounts and gmail. Route handlers only validate input with Zod, call a module and return JSON. Pages are server components that call the modules directly, and client components handle editing.
+All logic lives in plain TypeScript modules with their own tests: profile parsing, matching, email finding, email writing, outreach tracking, accounts and Gmail. Route handlers only validate input, call a module and return JSON, so the logic can move to a worker or another frontend unchanged.
 
-Data flow: resume PDF → text (unpdf) → facts (rule-based) → user edits → saved per session (moved to the account on Google sign-in) → ranked against companies/people → draft from facts → grounding check → send guard → Gmail (API when signed in, otherwise Gmail's compose window) → tracker row with a follow-up date.
+Flow: resume PDF → text → facts → your edits → ranked founders → draft from facts → claim checker → send guard → Gmail → tracker row with a follow-up date.
 
-The send guard runs before every in-app send: nothing goes out without a connected Gmail; a test always goes to the user's own address, whatever was typed; a real send needs a well-formed address (no header injection) and an explicit confirmation step. Gmail tokens are encrypted (AES-GCM) before they are stored, and the app asks only for `gmail.send`, so it can't read the mailbox.
+Sending. Signed in with Google, the app sends through the Gmail API with only the `gmail.send` permission, so it can't read your mailbox; tokens are encrypted before they're stored. Without signing in, each email opens in Gmail's compose window, filled in, and you mark it as sent. Sign-in is optional and free, and nothing else needs a key. During the assignment I sent only test emails to myself.
+
+I chose this stack because one person can run it for free, SQLite is enough for this data, and keeping logic out of React makes it testable.
 
 ## 7. Costs
 
-For 1,000 founders. Vendor prices are from their public pricing as I understood it in December 2026. `[ME: re-check each vendor's pricing page before publishing]`
+Running it today costs nothing: Vercel and Turso free tiers, DNS over HTTPS, no paid APIs.
 
-| Route | Software cost per 1,000 | Notes |
-| --- | --- | --- |
-| This build (DIY) | ~$0 | DoH lookups are free; Vercel hobby + Turso free tier cover a demo |
-| + SMTP probing | ~$5/month VPS | needs port 25 and a clean IP; throttle to avoid blocklists |
-| Hunter (Starter, ~$49/mo for 2,000 credits) | ~$25 to find, ~$37 to find + verify | 1 credit per found email, 0.5 per verification |
-| Verification only (MillionVerifier / NeverBounce / ZeroBounce) | ~$4 / ~$8 / ~$9 | after you have guesses |
-
-The cost that dominates is founder research, not email finding. By hand it took me about `[ME: minutes]` minutes per company, so 1,000 founders (~500 companies) is about `[ME: hours]` hours. The way to bring that down without breaking site terms is the funding-news pipeline in section 9.
+At 10,000 users, hosting and the database would still be small (a few tens of dollars a month). The real costs would be founder data and email verification. Buying verification costs $4 to $9 per 1,000 addresses. Founder research is the expensive part, and the funding-news pipeline in section 9 is how I'd cut it. `[ME: adjust after re-checking prices]`
 
 ## 8. Limitations and trade-offs
 
-- **Rule-based parsing over an LLM parser.** It is predictable and free, but brittle on unusual resume layouts. I made every fact editable instead of trusting extraction.
-- **DNS-level, not mailbox-level, verification on the hosted app.** Being honest about "domain accepts mail" beats a fake "verified" badge. Mailbox checks need port 25, so they live in a script.
-- **Pattern priors are assumptions.** Without a measured dataset, confidence numbers are relative, not calibrated probabilities.
-- **Coverage.** Only startups with researched founders and a 2026 round are listed (220 of 250). The rest are left out rather than shown half-empty.
-- **Google sign-in is optional.** Without it, the app works on an anonymous session and sends through Gmail's compose window, so the tracker relies on the user clicking "Mark as sent". Signed in, sends go through the Gmail API and are tracked automatically, but while the OAuth app is unverified only listed test users can sign in.
-- **Template voice.** Template emails read a bit uniform. The Ollama rewrite helps when available, and the user is expected to edit.
+- Thin founder data. 323 of 416 founders have no past companies on record and 363 have no education, so college and employer matches are rare. I'd rather leave a field empty than guess it.
+- The "role the company likely needs" comes from my own target lists, so it leans toward the roles I was looking for. Open roles from careers pages are the better signal, but only 12 companies list them in a readable way.
+- Email checks stop at the domain. Mailbox checks need port 25, so they live in a script.
+- The pattern priors are my assumption, so confidence numbers compare guesses with each other; they aren't calibrated probabilities.
+- The resume parser is rule based. It's predictable and free but misses unusual layouts, which is why every fact is editable.
+- The Google sign-in app is unverified, so only listed test users can sign in, and Google expires their access after 7 days. The compose-window path works for everyone.
+- Template emails can read alike. The local model helps, and you're expected to edit.
 
-`[ME: add the trade-off you'd revisit first with more time]`
+`[ME: the trade-off you'd revisit first with more time]`
 
 ## 9. Beyond the product
 
-`[ME: pick the ones you believe in and rewrite in your words]`
+What I'd add, in order:
 
-- **Funding-news pipeline.** Pull new rounds from RSS feeds of Indian startup media and investor blogs, extract company, round and founders, and queue them for a quick human check. That keeps the database fresh without scraping anything that forbids it.
-- **Pattern learning across companies.** Every confirmed address (a reply, a bounce, a public address) updates pattern priors by company size and mail provider, turning my assumed priors into measured ones.
-- **Reply-aware follow-ups.** Connect the user's inbox read-only, mark replies automatically, and suggest a follow-up only when there has been no reply.
-- **Warm paths.** Use the same overlap engine to find a second-degree route (alumni of your college who work at the startup) before cold-emailing the founder.
+1. Follow-ups that stop on a reply. Two follow-ups, then stop, cancelled automatically when the founder replies. That needs read access to the thread, which I left out on purpose. Similar tools such as Lynx Reach already automate follow-ups.
+2. Warm paths before cold emails. Use the same overlap engine to find alumni or former colleagues at the startup and ask them for a referral first, as Jobright does with LinkedIn contacts.
+3. Funding alerts. Watch Indian startup news for new rounds, add the company, and notify users whose profile matches, since the weeks after a round are when teams hire.
+4. Learn from outcomes. Record which reasons led to replies and use that to re-weight the ranking per user. Vendor reply-rate statistics disagree by an order of magnitude, so I'd trust a holdout test on our own sends over published numbers.
+5. Measured email patterns. Every reply, bounce and public address updates the pattern priors by company size and mail provider, turning my assumptions into data.
+6. Better matching for free. Hybrid scoring (BM25 plus local open-source embeddings plus the ESCO skills taxonomy), the approach strong systems used in TalentCLEF 2026, still running without paid APIs.
+7. Proof of work in the email. Generate a short teardown of the founder's product from public reviews and attach it, so the email offers something before it asks. That fits Proofr's community: candidates show their work, and startups see why each one fits.
+8. Guardrails that protect replies: a daily cap per sender, spaced sends and a warning when a draft looks like a template. Small, targeted sends do better than bulk ones, and Gmail penalises senders whose spam-report rate passes 0.3%.
+
+To scale it, I'd move research and enrichment into a queue of background workers, use Postgres with pgvector for search, cache DNS results, rate-limit Gmail per user, and track reply rate and interviews per 10 emails as the two numbers that matter.
+
+As product owner, I'd keep it narrow: students and early-career people writing to startups in India. I'd make "interviews per 10 emails" the headline metric and build the startup side next, so founders who get these emails can see a ranked list of people who wrote with a real reason. `[ME: rewrite this paragraph in your own words]`
+
+Sources I checked: Carbonell and Goldstein, MMR (https://www.cs.cmu.edu/~jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf); Google's email sender guidelines (https://support.google.com/mail/answer/14229414); Jobright referrals (https://jobright.ai/job-referral); TalentCLEF 2026 system papers (https://ceur-ws.org/Vol-4283/paper480.pdf, https://ceur-ws.org/Vol-4283/paper487.pdf); Revelio Labs on post-funding hiring (https://www.reveliolabs.com/news/business/startups-are-hiring-less-and-raising-more/).
