@@ -2,6 +2,7 @@ import type { ProfileFacts } from "@/types/profile";
 import { ROLE_FAMILIES, SECTOR_KEYWORDS, matchInstitution, normalizeOrg } from "@/lib/vocab";
 import { buildIdf, cosine, tokenize, topSharedTerms, vectorize, type Idf } from "./tfidf";
 import { matchOpenRoles } from "@/modules/hiring";
+import { likelyRoles } from "./roles";
 import type { MatchCompany, MatchPerson, MatchReason, MatchResult } from "./types";
 
 /**
@@ -39,7 +40,7 @@ const GENERIC_TERMS = new Set(
   ("research question turn intern internship learning pro project projects team work worked working analytic analysis analyst " +
     "engineer engineering developer development student university college india indian company startup product products " +
     "platform solution solutions service services business user users customer customers data tool tools system systems " +
-    "help helping make making based end time year month day high low large small real world top best key good")
+    "digital online help helping make making based end time year month day high low large small real world top best key good")
     .split(" "),
 );
 
@@ -62,7 +63,6 @@ export function companyDocument(c: MatchCompany, person?: MatchPerson): string {
   return [
     c.product,
     c.milestones.join(" "),
-    c.bestFitRole,
     person ? [person.role, ...person.priorCompanies, ...person.notable].join(" ") : "",
   ].join(" ");
 }
@@ -161,19 +161,36 @@ function domainWorkReason(profile: ProfileFacts, company: MatchCompany): MatchRe
   }];
 }
 
+const GENERIC_ROLE_WORDS = new Set(["engineer", "analyst", "product", "design", "developer", "api"]);
+
+/** Whether a role you want is one this company is likely to need, from its hiring, product and sector. */
 function roleFitReason(profile: ProfileFacts, company: MatchCompany): MatchReason[] {
-  const family = ROLE_FAMILIES[company.bestFitRole];
-  if (!family) return [];
-  const wanted = profile.targetRoles.map((r) => r.toLowerCase());
-  const exact = wanted.find((r) => r === company.bestFitRole.toLowerCase());
-  const near = exact ?? wanted.find((r) => family.some((f) => r.includes(f) || f.includes(r)));
-  if (!near) return [];
-  return [{
-    kind: "role_fit",
-    label: company.bestFitRole,
-    detail: `You are targeting ${near}; ${company.name} is a fit for a ${company.bestFitRole} role.`,
-    points: exact ? WEIGHTS.roleFit : Math.round(WEIGHTS.roleFit * 0.6),
-  }];
+  const { roles, fromHiring, fromProduct } = likelyRoles(company);
+  for (const wanted of profile.targetRoles) {
+    const w = wanted.toLowerCase();
+    const exact = roles.find((r) => r.toLowerCase() === w);
+    // "Engineer" or "analyst" alone says nothing; a near match needs a specific word in common.
+    const specific = (terms: string[]) => terms.filter((t) => !GENERIC_ROLE_WORDS.has(t));
+    const near =
+      exact ??
+      roles.find(
+        (r) =>
+          specific(ROLE_FAMILIES[wanted] ?? []).some((t) => r.toLowerCase().includes(t)) ||
+          specific(ROLE_FAMILIES[r] ?? []).some((t) => w.includes(t)),
+      );
+    if (!near) continue;
+    // Hiring and product evidence are firmer than a sector-wide guess, so they weigh more.
+    const firm = fromHiring.has(near) || fromProduct.has(near);
+    const why = fromHiring.has(near) ? "it is hiring for that kind of role" : fromProduct.has(near) ? "it fits what they build" : `${company.sector} teams commonly hire one`;
+    const full = firm ? WEIGHTS.roleFit : Math.round(WEIGHTS.roleFit * 0.65);
+    return [{
+      kind: "role_fit",
+      label: near,
+      detail: `You want a ${wanted} role, and ${company.name} is likely to need a ${near}: ${why}.`,
+      points: exact ? full : Math.round(full * 0.6),
+    }];
+  }
+  return [];
 }
 
 /** An open role on their careers page that fits what you are looking for. */

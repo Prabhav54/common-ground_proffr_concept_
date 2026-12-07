@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { likelyRoles } from "@/modules/matching";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Briefcase, Building2, Calendar, Globe, GraduationCap, Layers, MapPin, PenLine, Sparkles, Star, Target, Wallet, BriefcaseBusiness } from "lucide-react";
@@ -121,7 +122,7 @@ export default async function PersonPage({ params }: PageProps<"/people/[id]">) 
                 </Property>
                 <Property icon={<Calendar size={14} />} label="Announced">{company.roundDate}</Property>
                 <Property icon={<Layers size={14} />} label="Investors">{company.investors || <Missing>Not listed</Missing>}</Property>
-                <Property icon={<Target size={14} />} label="Best-fit role">{company.bestFitRole}</Property>
+                <Property icon={<Target size={14} />} label="Often hires">{likelyRoles({ ...company, openRoles: hiringFor(company.id)?.roles }).roles.slice(0, 3).join(", ")}</Property>
                 <Property icon={<Globe size={14} />} label="Website">
                   {company.domain ? (
                     <a href={`https://${company.domain}`} target="_blank" rel="noreferrer" className="font-mono text-xs hover:text-accent hover:underline">{company.domain}</a>

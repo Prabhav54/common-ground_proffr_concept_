@@ -4,8 +4,9 @@ import type { MatchCompany, MatchPerson, MatchResult } from "./types";
 
 export type { MatchCompany, MatchPerson, MatchReason, MatchResult, ReasonKind } from "./types";
 export { WEIGHTS, scoreCandidate, buildContext } from "./score";
+export { likelyRoles } from "./roles";
 
-const SAME_COMPANY_PENALTY = 6;
+const SAME_COMPANY_PENALTY = 10;
 const TECH_ROLE = /engineer|developer|data|machine learning|\bml\b|devops|scientist|sre|architect/i;
 
 /** Higher is a better first contact for this kind of role. */

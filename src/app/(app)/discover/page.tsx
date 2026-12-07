@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { likelyRoles } from "@/modules/matching";
 import { requireProfile } from "@/lib/require-profile";
 import { rankDirectory } from "@/modules/directory";
 import { listOutreach } from "@/modules/outreach";
@@ -35,7 +36,7 @@ export default async function DiscoverPage() {
       product: r.company.product,
       raise: r.company.raise,
       roundDate: r.company.roundDate,
-      bestFitRole: r.company.bestFitRole,
+      bestFitRole: likelyRoles({ ...r.company, openRoles: hiringFor(r.company.id)?.roles }).roles.slice(0, 3).join(", "),
       hook: r.company.hook,
       domain: r.company.domain,
     },

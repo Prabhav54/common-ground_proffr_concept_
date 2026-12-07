@@ -49,7 +49,7 @@ Every founder gets points for overlaps with you, and the score is the sum. Each 
 | Same college | 25 | exact campus; "IIT" alone counts only as the same network (8) |
 | Same past employer | 20 | names normalised, so "Flipkart (VP)" matches "Flipkart" |
 | Your work in their space | 15 | one specific word (UPI, dark store, LLM) or two common ones (delivery, stock) in your projects or jobs |
-| Role you want | 12 | the role you picked against the role the company most likely needs |
+| Role you want | 12 | a role the company likely needs, read from its open roles and what it builds (8 when only its sector suggests it) |
 | Open role that fits | 10 | a listed opening close to your target role, linked to the posting |
 | Raised recently | 5 | round in the last two months (3 within four months), when teams hire most |
 | Sector, stage, city you chose | 4, 2, 2 | your stated preferences |
@@ -59,6 +59,7 @@ Three rules keep the list reliable:
 
 - Weak evidence doesn't count. A project that mentions "stock" once is not fintech experience, so common words need a second hit. Filler words like "research" or "intern" are never shown as shared terms, and the comparison uses what the company does, not my research notes.
 - The right person first. For engineering and data roles the CTO ranks first within a company; for other roles, the CEO.
+- No one's job search baked in. Role fit comes from each company's own hiring and product, never from a hand-picked role, so every user is ranked on the same evidence.
 - Variety at the top. A second founder from the same startup drops a few places, a light version of maximal marginal relevance re-ranking (Carbonell and Goldstein, 1998), so the top ten covers ten companies instead of three.
 
 Few founders share a college or employer with any one student, so the score is shown as a five-bar meter with a word (Strong, Good, Fair, Light), and a founder with no overlap scores zero instead of a guessed number. `[ME: one line on what your own top matches look like, e.g. "On my resume nobody shares NIT Rourkela, so my top matches come from sector work and role fit."]`
@@ -94,7 +95,7 @@ At 10,000 users, hosting and the database would still be small (a few tens of do
 ## 8. Limitations and trade-offs
 
 - Thin founder data. 323 of 416 founders have no past companies on record and 363 have no education, so college and employer matches are rare. I'd rather leave a field empty than guess it.
-- The "role the company likely needs" comes from my own target lists, so it leans toward the roles I was looking for. Open roles from careers pages are the better signal, but only 12 companies list them in a readable way.
+- The roles a company likely needs are inferred from its open roles, its product and its sector. Only 12 companies list roles in a readable way, so for the rest it's an informed guess, and it scores lower.
 - Email checks stop at the domain. Mailbox checks need port 25, so they live in a script.
 - The pattern priors are my assumption, so confidence numbers compare guesses with each other; they aren't calibrated probabilities.
 - The resume parser is rule based. It's predictable and free but misses unusual layouts, which is why every fact is editable.

@@ -166,3 +166,14 @@ describe("ranking reliability", () => {
     expect(order.slice(0, 2)).toContain("b-ceo");
   });
 });
+
+describe("likely roles", () => {
+  it("ignores the hand-picked best-fit role and reads hiring, product and sector", async () => {
+    const { likelyRoles } = await import("./index");
+    const snacks = company({ sector: "Consumer Brands", product: "D2C snacks brand", bestFitRole: "Data Engineer" });
+    expect(likelyRoles(snacks).roles).not.toContain("Data Engineer");
+    expect(likelyRoles(snacks).roles).toContain("Growth");
+    const hiring = company({ sector: "Health", product: "Clinic software", openRoles: [{ title: "Senior Backend Engineer", url: "x" }] });
+    expect(likelyRoles(hiring).roles[0]).toBe("Backend Engineer");
+  });
+});

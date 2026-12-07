@@ -1,4 +1,6 @@
 import type { ProfileFacts } from "@/types/profile";
+import { hiringFor } from "@/modules/hiring";
+import { likelyRoles } from "@/modules/matching";
 import type { EmailContext } from "@/modules/email-generator";
 import { getPersonWithCompany, matchForPerson } from "./index";
 
@@ -18,7 +20,7 @@ export async function buildEmailContext(profile: ProfileFacts, personId: string)
       raise: company.raise,
       roundDate: company.roundDate,
       stageRaw: company.stageRaw,
-      bestFitRole: company.bestFitRole,
+      bestFitRole: likelyRoles({ ...company, openRoles: hiringFor(company.id)?.roles }).roles[0] ?? "",
       teardownIdea: company.teardownIdea,
       milestones: company.milestones,
       sources: company.sources,

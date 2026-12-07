@@ -353,7 +353,7 @@ function Detail({ row }: { row: DiscoverRow }) {
         </Property>
         <Property icon={<Calendar size={14} />} label="Announced">{company.roundDate}</Property>
         <Property icon={<MapPin size={14} />} label="City">{company.city ?? <span className="text-faint">Not stated</span>}</Property>
-        <Property icon={<Target size={14} />} label="Best-fit role">{company.bestFitRole}</Property>
+        <Property icon={<Target size={14} />} label="Often hires">{company.bestFitRole}</Property>
       </div>
 
       <div className="p-5">

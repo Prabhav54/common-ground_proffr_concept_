@@ -35,7 +35,7 @@ export default async function ComposePage({ params }: PageProps<"/compose/[perso
   );
 
   const f = profile.facts;
-  const allowedExtra = [person.name, company.name, profileText(f), company.bestFitRole].join(" ");
+  const allowedExtra = [person.name, company.name, profileText(f)].join(" ");
 
   let initial;
   if (saved) {
