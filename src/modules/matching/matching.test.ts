@@ -126,3 +126,43 @@ describe("hiring signal", () => {
     expect(matchOpenRoles(roles, ["Data Scientist"])).toBeNull();
   });
 });
+
+describe("ranking reliability", () => {
+  it("does not count one common word as domain work", async () => {
+    const { scoreCandidate, buildContext } = await import("./index");
+    const me = profileFactsSchema.parse({ name: "A", projects: [{ name: "Rapid Prototypes", summary: "Built 4 apps, one tracks stock prices." }] });
+    const fin = company({ id: "f", name: "FinCo", sector: "Fintech & Insurance" });
+    const r = scoreCandidate(me, fin, person({}), buildContext(me, [fin]));
+    expect(r.reasons.some((x) => x.kind === "domain_work")).toBe(false);
+  });
+
+  it("counts a specific word on its own", async () => {
+    const { scoreCandidate, buildContext } = await import("./index");
+    const me = profileFactsSchema.parse({ name: "A", projects: [{ name: "UPI fraud model", summary: "Flagged risky UPI payments." }] });
+    const fin = company({ id: "f", name: "FinCo", sector: "Fintech & Insurance" });
+    const r = scoreCandidate(me, fin, person({}), buildContext(me, [fin]));
+    expect(r.reasons.find((x) => x.kind === "domain_work")?.detail).toContain("upi");
+  });
+
+  it("boosts a recent round and ignores an old one", async () => {
+    const { scoreCandidate, buildContext } = await import("./index");
+    const now = Date.UTC(2026, 11, 7);
+    const recent = company({ id: "r", roundDate: "Nov 2026" });
+    const old = company({ id: "o", roundDate: "Apr 2026" });
+    const ctx = buildContext(profile, [recent, old], now);
+    expect(scoreCandidate(profile, recent, person({}), ctx).reasons.some((x) => x.kind === "timing")).toBe(true);
+    expect(scoreCandidate(profile, old, person({}), ctx).reasons.some((x) => x.kind === "timing")).toBe(false);
+  });
+
+  it("spreads the top of the list across companies and puts the CTO first for technical roles", () => {
+    const cos = [company({ id: "a", name: "A", sector: "Quick Commerce" }), company({ id: "b", name: "B", sector: "Quick Commerce" })];
+    const ppl = [
+      person({ id: "a-ceo", companyId: "a", role: "Co-founder & CEO" }),
+      person({ id: "a-cto", companyId: "a", role: "Co-founder & CTO" }),
+      person({ id: "b-ceo", companyId: "b", role: "Founder & CEO" }),
+    ];
+    const order = rankPeople(profile, cos, ppl).map((r) => r.personId);
+    expect(order.indexOf("a-cto")).toBeLessThan(order.indexOf("a-ceo"));
+    expect(order.slice(0, 2)).toContain("b-ceo");
+  });
+});

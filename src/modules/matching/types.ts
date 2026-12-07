@@ -9,6 +9,8 @@ export type MatchCompany = {
   teardownIdea: string;
   bestFitRole: string;
   milestones: string[];
+  /** Month of the last round, e.g. "Nov 2026". */
+  roundDate?: string | null;
   /** Open roles read from the company's careers page or job board, when known. */
   openRoles?: { title: string; url: string }[];
 };
@@ -33,6 +35,7 @@ export type ReasonKind =
   | "stage"
   | "city"
   | "hiring"
+  | "timing"
   | "text";
 
 export type MatchReason = {

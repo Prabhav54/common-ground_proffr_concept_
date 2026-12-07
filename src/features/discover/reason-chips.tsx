@@ -1,4 +1,4 @@
-import { GraduationCap, Briefcase, Hammer, Target, Tag, Layers, MapPin, Type, BriefcaseBusiness } from "lucide-react";
+import { GraduationCap, Briefcase, Hammer, Target, Tag, Layers, MapPin, Type, BriefcaseBusiness, Clock } from "lucide-react";
 import { Chip, type Tone } from "@/components/ui";
 import type { MatchReason, ReasonKind } from "@/modules/matching";
 
@@ -12,6 +12,7 @@ export const REASON_STYLE: Record<ReasonKind, { tone: Tone; icon: React.ReactNod
   role_fit: { tone: "neutral", icon: <Target size={12} />, bar: "bg-ink" },
   sector: { tone: "neutral", icon: <Tag size={12} />, bar: "bg-muted" },
   stage: { tone: "neutral", icon: <Layers size={12} />, bar: "bg-muted" },
+  timing: { tone: "neutral", icon: <Clock size={12} />, bar: "bg-muted" },
   city: { tone: "neutral", icon: <MapPin size={12} />, bar: "bg-muted" },
   text: { tone: "neutral", icon: <Type size={12} />, bar: "bg-faint" },
 };
